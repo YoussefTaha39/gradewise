@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** step 1 is next.
+**Status:** step 1 is done. Step 2 is next.
 
 ## Overview
 
@@ -58,15 +58,17 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `notebooks/01_data_exploration.ipynb`, `src/gradewise/data/scientsbank.py`, `src/gradewise/data/checks.py`
 
-- [ ] Load SciEntsBank with its official splits
-- [ ] Read real answers for every label
-- [ ] Count the labels and find the rarest class
-- [ ] Check duplicates and overlap between training and test data
-- [ ] Set aside validation data by question, taken from training only
+- [x] Load SciEntsBank with its official splits
+- [x] Read real answers for every label
+- [x] Count the labels and find the rarest class
+- [x] Check duplicates and overlap between training and test data
+- [x] Set aside validation data by question, taken from training only
 
 **Done when:** The notebook runs from top to bottom and the leakage check is written down.
 
 **Keep for the discussion:** One example with its label, the label chart and the leakage check.
+
+**Documentation:** [steps/step-01.md](steps/step-01.md)
 
 ### Step 2: Prepare the text
 
@@ -315,7 +317,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Files created, code not started |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Step 1 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

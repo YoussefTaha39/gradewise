@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-planning-orange" alt="Status: planning">
+  <img src="https://img.shields.io/badge/status-in%20development-orange" alt="Status: in development">
   <img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white" alt="Python 3.11">
   <img src="https://img.shields.io/badge/spaCy-NLP-09A3D5?logo=spacy&logoColor=white" alt="spaCy">
   <img src="https://img.shields.io/badge/Transformers-encoder%20%2B%20decoder-FFD21E?logo=huggingface&logoColor=white" alt="Transformers: encoder and decoder">
@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: planning.** The design, tools and datasets are chosen. Grading code and results are not available yet.
+> **Current stage: early development.** The short-answer data is loaded and checked ([step 1](docs/steps/step-01.md)). Grading code and results are not available yet.
 
 ## Contents
 
@@ -131,7 +131,7 @@ The feedback decoder never sets the grade. Generated text can contain mistakes, 
 
 | Dataset | Used for | Size |
 |---|---|---|
-| [SciEntsBank](https://huggingface.co/datasets/nkazi/SciEntsBank) | Short answers, five correctness labels | 10,804 answers |
+| [SciEntsBank](https://github.com/myrosia/semeval-2013-task7) | Short answers, five correctness labels | 10,804 answers |
 | [ASAP-AES](https://www.kaggle.com/c/asap-aes) | Essays, eight prompts | 12,978 training essays |
 
 Both contain text only, with no photos, so the team will also build a small set of photographed handwritten answers to test the photo step.
@@ -153,7 +153,7 @@ Every model will be compared with a baseline on the same held-out test data. For
 
 | Area | Tools |
 |---|---|
-| Data and charts | pandas, NumPy, Hugging Face Datasets, Matplotlib, Seaborn, Jupyter |
+| Data and charts | pandas, NumPy, Matplotlib, Seaborn, Jupyter |
 | Photo to text | OpenCV, docTR, TrOCR |
 | NLP | spaCy, Sentence Transformers |
 | Transformers | Hugging Face Transformers, PyTorch, Accelerate |
@@ -235,6 +235,7 @@ gradewise/
 ├── tests/                     Automated tests
 └── docs/
     ├── plan.md                Step-by-step project plan
+    ├── steps/                 What was done in each step, and why
     ├── architecture.md        Components and data model
     ├── methodology.md         NLP method and evaluation design
     ├── photo_to_text.md       Reading handwritten answers
@@ -247,6 +248,7 @@ The Python files describe their job, input and output. Their code is added step 
 ## Roadmap
 
 - [x] Design and file structure
+- [x] Short-answer data loaded and checked
 - [ ] **Milestone A:** grading model works from the command line
 - [ ] **Milestone B:** online exams work from start to finish
 - [ ] **Milestone C:** paper exams work from photos
