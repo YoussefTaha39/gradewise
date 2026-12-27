@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/PostgreSQL-database-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
 </p>
 
-GradeWise helps teachers grade written exam answers. It compares a student's answer with the teacher's reference answer and rubric, then suggests a grade and explains it. The teacher always makes the final decision.
+GradeWise helps teachers grade handwritten exam answers. The teacher uploads a photo of the paper and the system reads it. It then compares the answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
 > **Current stage: planning.** The design, tools and datasets are chosen. Grading code and results are not available yet.
@@ -49,25 +49,30 @@ GradeWise helps teachers grade written exam answers. It compares a student's ans
 **First version**
 
 - Exam setup with questions, reference answers and rubrics
-- Typed student submissions in English
+- Photo upload of handwritten English answers
+- Handwriting converted to text, which the teacher checks before grading
 - Suggested grades for short answers and essays
 - Feedback on covered and missing concepts
 - Teacher review, with the option to change any grade
 
-**Later:** Arabic answers and typed math, followed by tables, handwriting and graphs.
+**Later:** Arabic handwriting and math, followed by tables and graphs.
 
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Teacher sets questions and rubric] --> C{Question type}
-    B[Student submits answers] --> C
-    C -->|Short answer| D[Compare meaning and check concepts]
-    C -->|Essay| E[Extract features and predict score]
-    D --> F[Suggested grade and feedback]
-    E --> F
-    F --> G[Teacher approves or changes]
+flowchart TD
+    A[Student writes answers on paper] --> B[Teacher photographs and uploads them]
+    B --> C[TrOCR reads the handwriting]
+    C --> D[Teacher checks the text]
+    D --> E{Question type}
+    E -->|Short answer| F[Compare meaning and check concepts]
+    E -->|Essay| G[Extract features and predict score]
+    F --> H[Suggested grade and feedback]
+    G --> H
+    H --> I[Teacher approves or changes the grade]
 ```
+
+The teacher is involved twice: once to confirm the text, and once to confirm the grade. A misread word could otherwise cost a student marks. See [docs/photo_to_text.md](docs/photo_to_text.md) for the photo steps.
 
 Short answers and essays use separate engines. A short answer can be checked against one reference answer, while an essay score depends on many features. The full design is in [docs/architecture.md](docs/architecture.md).
 
@@ -87,26 +92,29 @@ Similarity alone never decides a grade. "The current increases" and "the current
 
 ## Transformer models
 
-GradeWise uses both halves of the Transformer, each for the job it suits.
+GradeWise uses Transformers for three jobs: reading handwriting, understanding answers and writing feedback.
 
 ```mermaid
 flowchart LR
-    A[Reference answer and student answer] --> B[DistilBERT encoder]
+    P[Answer photo] --> Q[TrOCR encoder and decoder]
+    Q --> A[Student answer text]
+    R[Reference answer] --> B[DistilBERT encoder]
+    A --> B
     B --> C[Correctness label]
     C --> D[Rubric and concept check]
     D --> E[Suggested marks]
     D --> F[Covered and missing concepts]
-    F --> G[FLAN-T5 encoder]
-    G --> H[FLAN-T5 decoder]
+    F --> H[FLAN-T5 encoder and decoder]
     H --> I[Feedback text]
 ```
 
 | Part | Model | Job | How it is used |
 |---|---|---|---|
+| Encoder and decoder | [TrOCR](https://huggingface.co/microsoft/trocr-base-handwritten), about 0.3B parameters | Read each line of handwriting | Pretrained on English handwriting |
 | Encoder | [DistilBERT](https://huggingface.co/distilbert/distilbert-base-uncased), 67M parameters | Understand the answer and predict its label | Fine-tuned on SciEntsBank |
 | Encoder and decoder | [FLAN-T5 small](https://huggingface.co/google/flan-t5-small), 77M parameters | Generate feedback one token at a time | Pretrained, guided by a prompt |
 
-The decoder never sets the grade. Generated text can contain mistakes, so marks come only from the classifier, the rubric and the teacher. Settings are in [configs/models.yaml](configs/models.yaml).
+The feedback decoder never sets the grade. Generated text can contain mistakes, so marks come only from the classifier, the rubric and the teacher. Settings are in [configs/models.yaml](configs/models.yaml).
 
 ## Datasets
 
@@ -115,12 +123,15 @@ The decoder never sets the grade. Generated text can contain mistakes, so marks 
 | [SciEntsBank](https://huggingface.co/datasets/nkazi/SciEntsBank) | Short answers, five correctness labels | 10,804 answers |
 | [ASAP-AES](https://www.kaggle.com/c/asap-aes) | Essays, eight prompts | 12,978 training essays |
 
+Both contain text only, with no photos, so the team will also build a small set of photographed handwritten answers to test the photo step.
+
 The files are not stored in this repository. See [data/README.md](data/README.md) for access and license notes.
 
 ## Evaluation
 
 | Task | Main metric | Also reported |
 |---|---|---|
+| Handwriting reading | Character Error Rate | Word Error Rate, effect on grades |
 | Short answers | Macro-F1 | Precision, recall, accuracy |
 | Essays | Quadratic Weighted Kappa | Mean Absolute Error, Pearson correlation |
 | Feedback | Factual accuracy, scored with written rules | Coverage of missing concepts |
@@ -132,6 +143,7 @@ Every model will be compared with a baseline on the same held-out test data. For
 | Area | Tools |
 |---|---|
 | Data and charts | pandas, NumPy, Hugging Face Datasets, Matplotlib, Seaborn, Jupyter |
+| Photo to text | OpenCV, docTR, TrOCR |
 | NLP | spaCy, Sentence Transformers |
 | Transformers | Hugging Face Transformers, PyTorch, Accelerate |
 | Machine learning | scikit-learn, XGBoost, joblib |
@@ -177,6 +189,8 @@ There is no application to run yet. The run command will be added with the short
 
 | Field | Meaning |
 |---|---|
+| `read_text` | Text read from the photo |
+| `confirmed_text` | Text after the teacher's check |
 | `label` | One of the five correctness labels |
 | `suggested_marks` | Marks out of the question's maximum |
 | `covered_concepts` | Rubric concepts found in the answer |
@@ -198,6 +212,7 @@ gradewise/
 │   └── README.md              Dataset sources and checks
 └── docs/
     ├── architecture.md        Components and data model
+    ├── photo_to_text.md       Reading handwritten answers
     ├── methodology.md         NLP method and evaluation design
     ├── tools.md               Tool choices and reasons
     ├── roadmap.md             Phases and checklists
@@ -214,6 +229,7 @@ gradewise/
 - [ ] Preprocessing
 - [ ] Short-answer engine with a Transformer encoder
 - [ ] Feedback with a Transformer decoder
+- [ ] Photo to text
 - [ ] Essay engine
 - [ ] Web application
 - [ ] Integration and testing
@@ -223,6 +239,7 @@ Detailed checklists are in [docs/roadmap.md](docs/roadmap.md).
 
 ## Limitations
 
+- Unclear handwriting or poor photos can lead to misread answers.
 - A wrong answer can use nearly the same words as the correct one.
 - Both datasets contain school-level writing, so results may not carry over to university exams.
 - Human scores used for training may be inconsistent.
@@ -242,6 +259,7 @@ Detailed checklists are in [docs/roadmap.md](docs/roadmap.md).
 
 - Dzikovska et al. (2013). [SemEval-2013 Task 7: The Joint Student Response Analysis and 8th Recognizing Textual Entailment Challenge](https://aclanthology.org/S13-2045/).
 - Reimers and Gurevych (2019). [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084).
+- Li et al. (2021). [TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models](https://arxiv.org/abs/2109.10282).
 - Vaswani et al. (2017). [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
 - Sanh et al. (2019). [DistilBERT, a distilled version of BERT](https://arxiv.org/abs/1910.01108).
 - Chung et al. (2022). [Scaling Instruction-Finetuned Language Models](https://arxiv.org/abs/2210.11416).
