@@ -1,0 +1,320 @@
+# Project plan
+
+Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
+
+**Status:** step 1 is next.
+
+## Overview
+
+| Step | What we build | Estimate |
+|---|---|---|
+| 0 | Repository, design and file structure | Done |
+| 1 | [Explore the data](#step-1-explore-the-data) | 2 days |
+| 2 | [Prepare the text](#step-2-prepare-the-text) | 1 day |
+| 3 | [Try reading handwriting](#step-3-try-reading-handwriting) | 1 day |
+| 4 | [Build the baselines](#step-4-build-the-baselines) | 2 days |
+| 5 | [Add Sentence-BERT](#step-5-add-sentence-bert) | 1 day |
+| 6 | [Fine-tune the Transformer encoder](#step-6-fine-tune-the-transformer-encoder) | 3 days |
+| 7 | [Turn labels into marks](#step-7-turn-labels-into-marks) | 2 days |
+| 8 | [Generate feedback](#step-8-generate-feedback) | 2 days |
+| 9 | [Set up the website](#step-9-set-up-the-website) | 2 days |
+| 10 | [Build online exams](#step-10-build-online-exams) | 3 days |
+| 11 | [Connect grading and review](#step-11-connect-grading-and-review) | 2 days |
+| 12 | [Read answers from photos](#step-12-read-answers-from-photos) | 3 days |
+| 13 | [Build paper exams](#step-13-build-paper-exams) | 2 days |
+| 14 | [Score essays](#step-14-score-essays) | 3 days |
+| 15 | [Run the final evaluation](#step-15-run-the-final-evaluation) | 2 days |
+| 16 | [Finish and rehearse](#step-16-finish-and-rehearse) | 3 days |
+
+The rough total is **34 working days** if everything is done in order. These are planning guesses and will be corrected after the first few steps.
+
+## Working in parallel
+
+With four people, two tracks can run side by side after step 2:
+
+| Track | Steps |
+|---|---|
+| Models | 4 to 8, then 12 and 14 |
+| Website | 9 and 10, using a fixed fake grade until step 7 is ready |
+
+The two tracks meet in step 11. This works only if the request and result format in `schema.py` is agreed in step 2 and does not change without telling everyone.
+
+## Routine for every step
+
+1. Create a branch, such as `step-01-data`.
+2. Write the code and its tests.
+3. Commit from your own GitHub account, so the history shows who did what.
+4. Open a pull request and ask one teammate to review it.
+5. Merge, tick the boxes below and update the status line above.
+
+## Steps
+
+### Step 1: Explore the data
+
+**Goal:** Know exactly what the short-answer data contains.
+
+**Files:** `notebooks/01_data_exploration.ipynb`, `src/gradewise/data/scientsbank.py`, `src/gradewise/data/checks.py`
+
+- [ ] Load SciEntsBank with its official splits
+- [ ] Read real answers for every label
+- [ ] Count the labels and find the rarest class
+- [ ] Check duplicates and overlap between training and test data
+- [ ] Set aside validation data by question, taken from training only
+
+**Done when:** The notebook runs from top to bottom and the leakage check is written down.
+
+**Keep for the discussion:** One example with its label, the label chart and the leakage check.
+
+### Step 2: Prepare the text
+
+**Goal:** Clean the text without changing its meaning.
+
+**Files:** `notebooks/02_text_preprocessing.ipynb`, `src/gradewise/preprocessing/text.py`, `src/gradewise/schema.py`
+
+- [ ] Write one cleaning function and test it
+- [ ] Show the same answer before and after cleaning
+- [ ] Show the tokens for one answer
+- [ ] Agree on the request and result format in `schema.py`
+
+**Done when:** Tests pass and "not" is never removed.
+
+**Keep for the discussion:** Before-and-after example and the two token lists.
+
+### Step 3: Try reading handwriting
+
+**Goal:** Learn early whether paper exams are realistic.
+
+**Files:** `notebooks/03_handwriting_trial.ipynb`, `src/gradewise/config.py`
+
+- [ ] Photograph about 10 short handwritten answers from several people
+- [ ] Write down the exact text of each one
+- [ ] Run TrOCR on cropped lines
+- [ ] Measure character and word error rates
+
+**Done when:** The team has decided to keep TrOCR or try another reader.
+
+**Keep for the discussion:** One photo, the text the model read and its error rate.
+
+### Step 4: Build the baselines
+
+**Goal:** Have simple scores that later models must beat.
+
+**Files:** `notebooks/04_short_answer_models.ipynb`, `src/gradewise/short_answer/baseline.py`, `src/gradewise/evaluation/metrics.py`
+
+- [ ] Majority-class baseline
+- [ ] TF-IDF with Logistic Regression and SVM
+- [ ] Macro-F1, checked on a small example by hand
+
+**Done when:** Validation scores for each baseline are in `results/README.md`.
+
+**Keep for the discussion:** The Macro-F1 calculation and the baseline table.
+
+### Step 5: Add Sentence-BERT
+
+**Goal:** Test whether meaning helps more than word overlap.
+
+**Files:** `notebooks/04_short_answer_models.ipynb`, `src/gradewise/short_answer/embeddings.py`
+
+- [ ] Create embeddings for both answers
+- [ ] Train the same classifiers on them
+- [ ] Compare with TF-IDF on the same data
+
+**Done when:** The comparison table has a Sentence-BERT row.
+
+**Keep for the discussion:** An embedding's shape and one similarity score explained.
+
+### Step 6: Fine-tune the Transformer encoder
+
+**Goal:** Train DistilBERT to predict the label.
+
+**Files:** `scripts/train_encoder.py`, `src/gradewise/short_answer/encoder.py`, `configs/models.yaml`
+
+- [ ] Encode the reference and student answers as a pair
+- [ ] Fine-tune on a GPU, such as Google Colab
+- [ ] Tune on validation data only
+- [ ] Change one setting and compare both runs
+- [ ] Save the model outside Git and write down how to get it
+
+**Done when:** DistilBERT is compared fairly with every earlier model, whether or not it wins.
+
+**Keep for the discussion:** Token IDs, attention, and the two-run comparison.
+
+### Step 7: Turn labels into marks
+
+**Goal:** Grade one new answer from start to finish.
+
+**Files:** `src/gradewise/short_answer/concepts.py`, `src/gradewise/short_answer/marks.py`, `src/gradewise/pipeline.py`, `scripts/grade_example.py`
+
+- [ ] Write rubrics with concepts for 5 to 10 questions, because SciEntsBank has none
+- [ ] Match concepts in the answer, including negated ones
+- [ ] Write a clear rule from label and concepts to marks
+- [ ] Grade a new answer from the command line
+
+**Done when:** One command grades a new answer and prints the full result.
+
+**Keep for the discussion:** A live run on an answer nobody prepared.
+
+### Step 8: Generate feedback
+
+**Goal:** Explain the grade in readable sentences.
+
+**Files:** `notebooks/05_feedback.ipynb`, `src/gradewise/feedback/template.py`, `src/gradewise/feedback/generator.py`
+
+- [ ] Write the template version first
+- [ ] Write the FLAN-T5 prompt
+- [ ] Compare greedy decoding with beam search
+- [ ] Score both versions with the same written rules
+
+**Done when:** Feedback works, and the template is used if generation fails.
+
+**Keep for the discussion:** How the decoder produces text one token at a time.
+
+> **Milestone A:** the grading model works from the command line.
+
+### Step 9: Set up the website
+
+**Goal:** Have a running site with accounts.
+
+**Files:** `app/__init__.py`, `app/models.py`, `app/auth.py`, `.env.example`
+
+- [ ] Create the PostgreSQL tables
+- [ ] Teacher and student login
+- [ ] Shared page layout with Bootstrap
+
+**Done when:** A teacher and a student can log in and see different pages.
+
+**Keep for the discussion:** The database tables and how they connect.
+
+### Step 10: Build online exams
+
+**Goal:** Let students answer on the platform.
+
+**Files:** `app/exams.py`, `app/online.py`
+
+- [ ] Teacher creates an exam, its questions and rubrics
+- [ ] Teacher chooses online or paper mode
+- [ ] Student types answers, saves drafts and submits
+- [ ] Students cannot open another student's answers
+
+**Done when:** A student can complete and submit an online exam.
+
+**Keep for the discussion:** The path of an answer from the page to the database.
+
+### Step 11: Connect grading and review
+
+**Goal:** Complete the online system.
+
+**Files:** `app/review.py`, `src/gradewise/pipeline.py`
+
+- [ ] Grade each answer after submission
+- [ ] Show the suggested grade, concepts and feedback
+- [ ] Teacher approves or changes the grade
+- [ ] Student sees approved grades only
+
+**Done when:** An online exam works from creation to approved grade.
+
+**Keep for the discussion:** The full online demo.
+
+> **Milestone B:** the online exam system is complete. This is the smallest version worth presenting.
+
+### Step 12: Read answers from photos
+
+**Goal:** Turn a photo into text.
+
+**Files:** `src/gradewise/handwriting/quality.py`, `src/gradewise/handwriting/cleanup.py`, `src/gradewise/handwriting/lines.py`, `src/gradewise/handwriting/reader.py`
+
+- [ ] Reject unclear photos
+- [ ] Straighten and clean the photo
+- [ ] Find the lines and keep their order
+- [ ] Read each line and mark uncertain ones
+
+**Done when:** Error rates are measured on the team's own photo test set.
+
+**Keep for the discussion:** A photo at every stage, from upload to text.
+
+### Step 13: Build paper exams
+
+**Goal:** Let the teacher upload paper answers.
+
+**Files:** `app/paper.py`
+
+- [ ] Upload photos for a student and question
+- [ ] Show the photo beside the text for correction
+- [ ] Send confirmed text to the same grading pipeline
+- [ ] Accept image files only, with a size limit
+
+**Done when:** A photographed answer reaches an approved grade.
+
+**Keep for the discussion:** The full paper demo.
+
+> **Milestone C:** paper exams work too.
+
+### Step 14: Score essays
+
+**Goal:** Add the second question type.
+
+**Files:** `notebooks/06_essay_scoring.ipynb`, `src/gradewise/data/asap.py`, `src/gradewise/essay/features.py`, `src/gradewise/essay/scorer.py`
+
+- [ ] Accept the Kaggle rules and download ASAP-AES
+- [ ] Build the features
+- [ ] Compare a regression baseline with XGBoost
+- [ ] Report Kappa and mean absolute error per prompt
+
+**Done when:** Essay scores are compared with a baseline and connected to the site.
+
+**Keep for the discussion:** Kappa explained with one example.
+
+### Step 15: Run the final evaluation
+
+**Goal:** Measure the finished system honestly.
+
+**Files:** `scripts/evaluate.py`, `notebooks/07_error_analysis.ipynb`, `src/gradewise/evaluation/errors.py`, `results/README.md`
+
+- [ ] Run the test splits once, after all choices are fixed
+- [ ] Report unseen answers, questions and domains separately
+- [ ] Read real errors and group them
+- [ ] Measure how reading errors change grades
+
+**Done when:** Every number in the README matches a saved result.
+
+**Keep for the discussion:** One real error, its likely cause and a test for that cause.
+
+### Step 16: Finish and rehearse
+
+**Goal:** Be ready to present.
+
+**Files:** `README.md`, Report and slides
+
+- [ ] Add a real example, screenshots and results to the README
+- [ ] Write the report, including limits and AI assistance
+- [ ] Prepare the slides
+- [ ] Ask a teammate to set up the project from a fresh copy
+- [ ] Rehearse with unfamiliar questions, so everyone can explain every part
+
+**Done when:** A teammate can run the project using only the README.
+
+**Keep for the discussion:** The complete project.
+
+> **Milestone D:** the project is ready to submit.
+
+## If time runs short
+
+| Situation | What to do |
+|---|---|
+| Very little time | Finish step 7 and show the model from a notebook or the command line |
+| Enough for a website | Reach Milestone B, then go to steps 15 and 16 |
+| Handwriting is read badly | Keep paper mode, but let the teacher correct or type the text |
+| Essays do not fit | Leave out step 14 and list it as future work |
+
+Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of the first version.
+
+## Repository deliverables
+
+| Required item | Where | Status |
+|---|---|---|
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Files created, code not started |
+| Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
+| Model configurations | `configs/models.yaml` | Starting values set |
+| Dataset access instructions | `data/README.md` | Ready |
+| README with execution instructions | `README.md` | Setup ready, run command pending |
+| Expected outputs | `README.md` | Format set, real example pending |

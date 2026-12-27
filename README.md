@@ -187,6 +187,7 @@ source .venv/bin/activate     # macOS or Linux
 
 ```bash
 pip install -r requirements-dev.txt
+pip install -e .
 python -m spacy download en_core_web_sm
 ```
 
@@ -215,39 +216,43 @@ A real example will replace this table once the system can produce one.
 
 ```text
 gradewise/
-├── README.md
-├── requirements.txt           Libraries the system needs
-├── requirements-dev.txt       Adds notebook, chart and test tools
-├── configs/
-│   └── models.yaml            Model names and settings
-├── data/
-│   └── README.md              Dataset sources and checks
+├── src/gradewise/             Grading engine
+│   ├── data/                  Load and check datasets
+│   ├── preprocessing/         Prepare text
+│   ├── short_answer/          Baselines, encoder, concepts and marks
+│   ├── feedback/              Template and FLAN-T5 feedback
+│   ├── handwriting/           Read photos of paper exams
+│   ├── essay/                 Essay features and scoring
+│   ├── evaluation/            Metrics and error analysis
+│   ├── schema.py              Format shared with the website
+│   └── pipeline.py            Grade one answer from start to finish
+├── app/                       Flask website
+├── notebooks/                 Experiments, numbered in order
+├── scripts/                   Train, evaluate and grade from the command line
+├── configs/models.yaml        Model names and settings
+├── data/                      Dataset instructions, no data files
+├── results/                   Measured results
+├── tests/                     Automated tests
 └── docs/
+    ├── plan.md                Step-by-step project plan
     ├── architecture.md        Components and data model
-    ├── photo_to_text.md       Reading handwritten answers
     ├── methodology.md         NLP method and evaluation design
+    ├── photo_to_text.md       Reading handwritten answers
     ├── tools.md               Tool choices and reasons
-    ├── roadmap.md             Phases and checklists
-    ├── GradeWise_Project_Plan.pdf
-    └── assets/                Images used in the documentation
+    └── GradeWise_Project_Plan.pdf  Original proposal, replaced by plan.md
 ```
 
-`notebooks/`, `src/`, `app/`, `results/` and `tests/` will be added with their first files.
+The Python files describe their job, input and output. Their code is added step by step.
 
 ## Roadmap
 
-- [x] Project plan and repository
-- [ ] Data exploration
-- [ ] Preprocessing
-- [ ] Short-answer engine with a Transformer encoder
-- [ ] Feedback with a Transformer decoder
-- [ ] Photo to text
-- [ ] Essay engine
-- [ ] Web application
-- [ ] Integration and testing
-- [ ] Final report and demo
+- [x] Design and file structure
+- [ ] **Milestone A:** grading model works from the command line
+- [ ] **Milestone B:** online exams work from start to finish
+- [ ] **Milestone C:** paper exams work from photos
+- [ ] **Milestone D:** essays, final evaluation and report
 
-Detailed checklists are in [docs/roadmap.md](docs/roadmap.md).
+[docs/plan.md](docs/plan.md) lists all 16 steps with their files, tasks and checks.
 
 ## Limitations
 
