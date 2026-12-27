@@ -1,0 +1,12 @@
+# Tests
+
+Tests are added in the same step as the code they check. Run them with `pytest`.
+
+| File to add | Step | Checks |
+|---|---|---|
+| `test_data.py` | 1 | No answer appears in both training and test data |
+| `test_text.py` | 2 | "not" is kept; empty text does not crash |
+| `test_metrics.py` | 4 | Scores match small examples worked out by hand |
+| `test_marks.py` | 7 | Marks stay between 0 and the maximum |
+| `test_app.py` | 9 to 13 | Login, submission, review and upload pages |
+| `test_handwriting.py` | 12 | Blurred photos are rejected; lines keep their order |
