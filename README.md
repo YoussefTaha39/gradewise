@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/PostgreSQL-database-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
 </p>
 
-GradeWise helps teachers grade handwritten exam answers. The teacher uploads a photo of the paper and the system reads it. It then compares the answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
+GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
 > **Current stage: planning.** The design, tools and datasets are chosen. Grading code and results are not available yet.
@@ -49,8 +49,8 @@ GradeWise helps teachers grade handwritten exam answers. The teacher uploads a p
 **First version**
 
 - Exam setup with questions, reference answers and rubrics
-- Photo upload of handwritten English answers
-- Handwriting converted to text, which the teacher checks before grading
+- **Online exams:** students type their answers on the platform
+- **Paper exams:** the teacher uploads photos, and the system reads the handwriting
 - Suggested grades for short answers and essays
 - Feedback on covered and missing concepts
 - Teacher review, with the option to change any grade
@@ -61,10 +61,12 @@ GradeWise helps teachers grade handwritten exam answers. The teacher uploads a p
 
 ```mermaid
 flowchart TD
-    A[Student writes answers on paper] --> B[Teacher photographs and uploads them]
+    M{Exam mode} -->|Online| A[Student answers on the platform]
+    M -->|Paper| B[Teacher uploads photos of the paper]
     B --> C[TrOCR reads the handwriting]
     C --> D[Teacher checks the text]
-    D --> E{Question type}
+    A --> E{Question type}
+    D --> E
     E -->|Short answer| F[Compare meaning and check concepts]
     E -->|Essay| G[Extract features and predict score]
     F --> H[Suggested grade and feedback]
@@ -72,7 +74,15 @@ flowchart TD
     H --> I[Teacher approves or changes the grade]
 ```
 
-The teacher is involved twice: once to confirm the text, and once to confirm the grade. A misread word could otherwise cost a student marks. See [docs/photo_to_text.md](docs/photo_to_text.md) for the photo steps.
+| | Online exam | Paper exam |
+|---|---|---|
+| Who enters the answers | The student | The teacher |
+| Input | Typed text | Photos of the paper |
+| Handwriting reading | Not needed | TrOCR, then a teacher check |
+| Grading | Starts after the student submits | Starts after the text is confirmed |
+| Final grade | Teacher approves | Teacher approves |
+
+Both modes use the same grading engines, so the same answer text gets the same suggested grade. Paper exams need the extra text check because a misread word could cost a student marks. See [docs/photo_to_text.md](docs/photo_to_text.md) for the photo steps.
 
 Short answers and essays use separate engines. A short answer can be checked against one reference answer, while an essay score depends on many features. The full design is in [docs/architecture.md](docs/architecture.md).
 
@@ -96,8 +106,9 @@ GradeWise uses Transformers for three jobs: reading handwriting, understanding a
 
 ```mermaid
 flowchart TD
-    P[Answer photo] --> Q[TrOCR encoder and decoder]
+    P[Paper exam photo] --> Q[TrOCR encoder and decoder]
     Q --> A[Student answer text]
+    O[Online typed answer] --> A
     R[Reference answer] --> B[DistilBERT encoder]
     A --> B
     B --> C[Correctness label]
@@ -189,8 +200,9 @@ There is no application to run yet. The run command will be added with the short
 
 | Field | Meaning |
 |---|---|
-| `read_text` | Text read from the photo |
-| `confirmed_text` | Text after the teacher's check |
+| `mode` | `online` or `paper` |
+| `read_text` | Text read from the photo (paper only) |
+| `answer_text` | Typed answer, or text confirmed by the teacher |
 | `label` | One of the five correctness labels |
 | `suggested_marks` | Marks out of the question's maximum |
 | `covered_concepts` | Rubric concepts found in the answer |
