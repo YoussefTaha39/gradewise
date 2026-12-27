@@ -18,3 +18,6 @@ Every result added here must state:
 | 5 | Sentence-BERT answer only, SVM | Validation | Macro-F1 | 0.332 | 0.351 (TF-IDF with reference, SVM) |
 | 5 | Sentence-BERT with reference, Logistic Regression | Validation | Macro-F1 | 0.299 | 0.351 (TF-IDF with reference, SVM) |
 | 5 | Sentence-BERT with reference, SVM | Validation | Macro-F1 | 0.286 | 0.351 (TF-IDF with reference, SVM) |
+| 6 | DistilBERT, average of 3 runs | Validation | Macro-F1 | 0.309 | 0.351 (TF-IDF with reference, SVM) |
+| 6 | DistilBERT with question, average of 3 runs | Validation | Macro-F1 | 0.262 | 0.351 (TF-IDF with reference, SVM) |
+| 6 | DistilBERT, balanced labels, average of 3 runs | Validation | Macro-F1 | 0.316 | 0.351 (TF-IDF with reference, SVM) |

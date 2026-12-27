@@ -1,0 +1,7 @@
+model,Macro-F1,Accuracy,lowest Macro-F1,highest Macro-F1
+Majority class,0.11,0.38,,
+"Sentence-BERT answer only, SVM",0.332,0.367,,
+"TF-IDF with reference, SVM",0.351,0.432,,
+"DistilBERT without question, average of 3",0.309,0.455,0.29,0.326
+"DistilBERT with question, average of 3",0.262,0.414,0.246,0.271
+"DistilBERT balanced labels, average of 3",0.316,0.448,0.308,0.33

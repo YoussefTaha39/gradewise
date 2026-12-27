@@ -28,7 +28,7 @@
 | Sentence Transformers (`all-MiniLM-L6-v2`) | Turn answers into meaning vectors | Small enough to run on a laptop CPU |
 | Hugging Face Transformers | Fine-tune the DistilBERT encoder and run the FLAN-T5 decoder | One library for tokenizers, models and training |
 | PyTorch | Runs both Transformer models | Required by the libraries above |
-| Accelerate, SentencePiece | Training support and the T5 tokenizer | Needed by the Transformers trainer and T5 |
+| SentencePiece | The T5 tokenizer | Needed by T5 |
 
 spaCy covers what NLTK was listed for in the original proposal, so NLTK is not needed.
 

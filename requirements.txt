@@ -13,8 +13,7 @@ python-doctr==1.2.0
 spacy==3.8.21
 sentence-transformers==6.3.0
 transformers==5.27.1
-torch==2.16.0
-accelerate==1.16.0
+torch==2.16.0  # for an NVIDIA card, see docs/steps/step-06.md
 sentencepiece==0.2.3
 
 # Machine learning

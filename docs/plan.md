@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 5 are done. Step 6 is next.
+**Status:** steps 1 to 6 are done. Step 7 is next.
 
 ## Overview
 
@@ -142,15 +142,17 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `scripts/train_encoder.py`, `src/gradewise/short_answer/encoder.py`, `configs/models.yaml`
 
-- [ ] Encode the reference and student answers as a pair
-- [ ] Fine-tune on a GPU, such as Google Colab
-- [ ] Tune on validation data only
-- [ ] Change one setting and compare both runs
-- [ ] Save the model outside Git and write down how to get it
+- [x] Encode the reference and student answers as a pair
+- [x] Fine-tune on a GPU, an NVIDIA RTX 3050
+- [x] Tune on validation data only
+- [x] Change one setting and compare both runs
+- [x] Save the model outside Git and write down how to get it
 
 **Done when:** DistilBERT is compared fairly with every earlier model, whether or not it wins.
 
 **Keep for the discussion:** Token IDs, attention, and the two-run comparison.
+
+**Documentation:** [steps/step-06.md](steps/step-06.md)
 
 ### Step 7: Turn labels into marks
 
@@ -325,7 +327,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 5 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 6 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

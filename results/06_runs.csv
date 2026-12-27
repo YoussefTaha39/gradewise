@@ -1,0 +1,10 @@
+variant,seed,Macro-F1,Accuracy,minutes
+without question,42,0.326,0.471,3.599
+without question,43,0.29,0.439,2.673
+without question,44,0.311,0.454,2.675
+with question,42,0.269,0.429,3.656
+with question,43,0.271,0.426,3.767
+with question,44,0.246,0.386,3.685
+balanced labels,42,0.308,0.449,2.701
+balanced labels,43,0.309,0.438,2.704
+balanced labels,44,0.33,0.458,2.703
