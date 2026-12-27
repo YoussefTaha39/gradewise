@@ -6,6 +6,7 @@
   <img src="https://img.shields.io/badge/status-planning-orange" alt="Status: planning">
   <img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white" alt="Python 3.11">
   <img src="https://img.shields.io/badge/spaCy-NLP-09A3D5?logo=spacy&logoColor=white" alt="spaCy">
+  <img src="https://img.shields.io/badge/Transformers-encoder%20%2B%20decoder-FFD21E?logo=huggingface&logoColor=white" alt="Transformers: encoder and decoder">
   <img src="https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
   <img src="https://img.shields.io/badge/Flask-web-3BABC3?logo=flask&logoColor=white" alt="Flask">
   <img src="https://img.shields.io/badge/PostgreSQL-database-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
@@ -22,10 +23,12 @@ GradeWise helps teachers grade written exam answers. It compares a student's ans
 - [Features](#features)
 - [How it works](#how-it-works)
 - [NLP approach](#nlp-approach)
+- [Transformer models](#transformer-models)
 - [Datasets](#datasets)
 - [Evaluation](#evaluation)
 - [Tools](#tools)
 - [Getting started](#getting-started)
+- [Expected output](#expected-output)
 - [Repository structure](#repository-structure)
 - [Roadmap](#roadmap)
 - [Limitations](#limitations)
@@ -75,10 +78,35 @@ Short answers and essays use separate engines. A short answer can be checked aga
 | 1. Prepare text | Light cleaning with spaCy, keeping words such as "not" | Removing a negation can reverse the meaning |
 | 2. Set a baseline | Majority class and TF-IDF | Shows whether a more complex model is worth it |
 | 3. Represent meaning | Sentence-BERT embeddings | Can match answers that share few words |
-| 4. Grade short answers | Logistic Regression or SVM, plus concept matching | Works with a few thousand examples and supports partial marks |
-| 5. Score essays | XGBoost on semantic, linguistic and rubric features | Combines different kinds of evidence |
+| 4. Grade short answers | Fine-tuned DistilBERT encoder, compared with Logistic Regression and SVM | Reads the reference and student answer together |
+| 5. Check concepts | Match the answer against the rubric | Supports partial marks |
+| 6. Score essays | XGBoost on semantic, linguistic and rubric features | Combines different kinds of evidence |
+| 7. Write feedback | FLAN-T5 encoder-decoder | Turns the checked concepts into readable sentences |
 
 Similarity alone never decides a grade. "The current increases" and "the current does not increase" look alike but mean the opposite. More detail is in [docs/methodology.md](docs/methodology.md).
+
+## Transformer models
+
+GradeWise uses both halves of the Transformer, each for the job it suits.
+
+```mermaid
+flowchart LR
+    A[Reference answer and student answer] --> B[DistilBERT encoder]
+    B --> C[Correctness label]
+    C --> D[Rubric and concept check]
+    D --> E[Suggested marks]
+    D --> F[Covered and missing concepts]
+    F --> G[FLAN-T5 encoder]
+    G --> H[FLAN-T5 decoder]
+    H --> I[Feedback text]
+```
+
+| Part | Model | Job | How it is used |
+|---|---|---|---|
+| Encoder | [DistilBERT](https://huggingface.co/distilbert/distilbert-base-uncased), 67M parameters | Understand the answer and predict its label | Fine-tuned on SciEntsBank |
+| Encoder and decoder | [FLAN-T5 small](https://huggingface.co/google/flan-t5-small), 77M parameters | Generate feedback one token at a time | Pretrained, guided by a prompt |
+
+The decoder never sets the grade. Generated text can contain mistakes, so marks come only from the classifier, the rubric and the teacher. Settings are in [configs/models.yaml](configs/models.yaml).
 
 ## Datasets
 
@@ -95,8 +123,9 @@ The files are not stored in this repository. See [data/README.md](data/README.md
 |---|---|---|
 | Short answers | Macro-F1 | Precision, recall, accuracy |
 | Essays | Quadratic Weighted Kappa | Mean Absolute Error, Pearson correlation |
+| Feedback | Factual accuracy, scored with written rules | Coverage of missing concepts |
 
-Every model will be compared with a baseline on the same held-out test data. Results will be published here once the experiments have run.
+Every model will be compared with a baseline on the same held-out test data. For feedback, the baseline is a fixed sentence template. Results will be published here once the experiments have run.
 
 ## Tools
 
@@ -104,6 +133,7 @@ Every model will be compared with a baseline on the same held-out test data. Res
 |---|---|
 | Data and charts | pandas, NumPy, Hugging Face Datasets, Matplotlib, Seaborn, Jupyter |
 | NLP | spaCy, Sentence Transformers |
+| Transformers | Hugging Face Transformers, PyTorch, Accelerate |
 | Machine learning | scikit-learn, XGBoost, joblib |
 | Web application | Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF, Bootstrap |
 | Database | PostgreSQL |
@@ -137,7 +167,23 @@ pip install -r requirements-dev.txt
 python -m spacy download en_core_web_sm
 ```
 
-The install includes PyTorch, so the download is large. There is no application to run yet. The run command and a worked example will be added with the short-answer engine.
+The install includes PyTorch, so the download is large. A GPU, such as the one in Google Colab, is recommended for fine-tuning DistilBERT.
+
+There is no application to run yet. The run command will be added with the short-answer engine.
+
+## Expected output
+
+*Planned format.* For each short answer, the system will return:
+
+| Field | Meaning |
+|---|---|
+| `label` | One of the five correctness labels |
+| `suggested_marks` | Marks out of the question's maximum |
+| `covered_concepts` | Rubric concepts found in the answer |
+| `missing_concepts` | Rubric concepts not found |
+| `feedback` | Short text written by the decoder |
+
+A real example will replace this table once the system can produce one.
 
 ## Repository structure
 
@@ -146,6 +192,8 @@ gradewise/
 ├── README.md
 ├── requirements.txt           Libraries the system needs
 ├── requirements-dev.txt       Adds notebook, chart and test tools
+├── configs/
+│   └── models.yaml            Model names and settings
 ├── data/
 │   └── README.md              Dataset sources and checks
 └── docs/
@@ -164,7 +212,8 @@ gradewise/
 - [x] Project plan and repository
 - [ ] Data exploration
 - [ ] Preprocessing
-- [ ] Short-answer engine
+- [ ] Short-answer engine with a Transformer encoder
+- [ ] Feedback with a Transformer decoder
 - [ ] Essay engine
 - [ ] Web application
 - [ ] Integration and testing
@@ -177,6 +226,7 @@ Detailed checklists are in [docs/roadmap.md](docs/roadmap.md).
 - A wrong answer can use nearly the same words as the correct one.
 - Both datasets contain school-level writing, so results may not carry over to university exams.
 - Human scores used for training may be inconsistent.
+- Generated feedback can sound right and still be wrong.
 - A suggested grade can be wrong or unfair, so a teacher must approve it.
 
 ## Team
@@ -192,4 +242,7 @@ Detailed checklists are in [docs/roadmap.md](docs/roadmap.md).
 
 - Dzikovska et al. (2013). [SemEval-2013 Task 7: The Joint Student Response Analysis and 8th Recognizing Textual Entailment Challenge](https://aclanthology.org/S13-2045/).
 - Reimers and Gurevych (2019). [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084).
+- Vaswani et al. (2017). [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
+- Sanh et al. (2019). [DistilBERT, a distilled version of BERT](https://arxiv.org/abs/1910.01108).
+- Chung et al. (2022). [Scaling Instruction-Finetuned Language Models](https://arxiv.org/abs/2210.11416).
 - The Hewlett Foundation (2012). [Automated Essay Scoring](https://www.kaggle.com/c/asap-aes). Kaggle.
