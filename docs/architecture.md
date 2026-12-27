@@ -6,30 +6,44 @@
 
 ```mermaid
 flowchart TD
-    T[Teacher] --> W[Flask web app]
-    S[Student paper] -->|Photographed| T
+    S[Student] -->|Online: types answers| W[Flask web app]
+    T[Teacher] -->|Paper: uploads photos| W
     W <--> DB[(PostgreSQL)]
-    W --> O[Photo-to-text service]
+    W -->|Paper only| O[Photo-to-text service]
     O --> V[Teacher checks text]
-    V --> R{Question type}
+    W -->|Online| R{Question type}
+    V --> R
     R -->|Short answer| SA[Short-answer engine]
     R -->|Essay| ES[Essay engine]
     SA --> G[Suggested grade]
     ES --> G
     G --> FB[Feedback generator]
-    FB --> W
+    FB --> TR[Teacher reviews grade]
 ```
 
 | Component | Responsibility | Planned tools |
 |---|---|---|
-| Web app | Login, exam setup, photo upload, text check, grade review | Flask, Flask-Login, Flask-WTF, Bootstrap |
+| Web app | Login, exam setup, online exam page, photo upload, text check, grade review | Flask, Flask-Login, Flask-WTF, Bootstrap |
 | Photo-to-text service | Clean the photo, find lines, read handwriting ([details](photo_to_text.md)) | OpenCV, docTR, TrOCR |
 | Short-answer engine | Classify correctness, check concepts, suggest marks | DistilBERT encoder, spaCy, scikit-learn |
 | Essay engine | Extract features, predict a score | spaCy, Sentence Transformers, XGBoost |
 | Feedback generator | Turn covered and missing concepts into text | FLAN-T5 encoder-decoder |
 | Database | Store users, exams, answers and grade reviews | PostgreSQL, Flask-SQLAlchemy |
 
-Students do not need an account to submit, because the teacher uploads the papers. A student login is only for viewing approved grades and feedback.
+## Exam modes
+
+The teacher chooses a mode when creating the exam.
+
+| Step | Online | Paper |
+|---|---|---|
+| 1 | Student logs in and opens the exam | Teacher selects the student and question |
+| 2 | Student types answers, which are saved as drafts | Teacher uploads one photo per answer |
+| 3 | Student submits, or time runs out | System reads the text and the teacher confirms it |
+| 4 | Grading starts | Grading starts |
+| 5 | Teacher approves or changes the grade | Teacher approves or changes the grade |
+| 6 | Student sees the approved grade and feedback | Student sees them online, or the teacher shares them |
+
+After step 3 both modes store the same thing: the answer text. Everything that follows is shared.
 
 The grading engines work on text and do not know whether it came from a photo. They stay separate from the web app, so they can be tested from a notebook or script, and the demo does not depend on the website working.
 
@@ -51,12 +65,12 @@ erDiagram
 | Entity | Key information |
 |---|---|
 | Users | Name, email, password hash, role (teacher or student) |
-| Exams | Teacher, title, instructions, status, dates |
+| Exams | Teacher, mode (online or paper), title, instructions, status, dates |
 | Questions | Exam, type, prompt, maximum marks, reference answer |
 | Rubric criteria | Question, description, marks, expected concepts |
-| Submissions | Student, exam, uploading teacher, upload time |
-| Answers | Submission, question, text read by the model, text confirmed by the teacher, predicted score, feedback |
-| Answer images | Answer, file location, page order, quality result |
+| Submissions | Student, exam, status, who submitted it (student or teacher), time |
+| Answers | Submission, question, final answer text, text read from the photo (paper only), predicted score, feedback |
+| Answer images (paper only) | Answer, file location, page order, quality result |
 | Grade reviews | Answer, suggested score, teacher's score, reviewer, time |
 
 Suggested and teacher-approved scores are stored separately. This keeps the teacher's decision final and makes the override rate measurable.

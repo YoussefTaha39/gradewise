@@ -2,7 +2,9 @@
 
 **Status: planned design.** Nothing here is implemented yet.
 
-Students write their answers on paper. The teacher photographs the answers and uploads them. GradeWise must turn each photo into text before it can grade anything, so a reading mistake here can become a grading mistake later.
+This page covers **paper exams** only. In online exams students type their answers, so these steps are skipped.
+
+For a paper exam, the teacher photographs the answers and uploads them. GradeWise must turn each photo into text before it can grade anything, so a reading mistake here can become a grading mistake later.
 
 ## Steps
 

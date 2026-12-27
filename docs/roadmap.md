@@ -45,8 +45,10 @@ The original estimates add up to 24 working days if phases run one after another
 - [ ] Measure error rates and the effect on grades
 
 **5. Web application**
-- [ ] Login and exam setup
-- [ ] Photo upload from phone or computer
+- [ ] Student and teacher login
+- [ ] Exam setup with a choice of online or paper mode
+- [ ] Online exam page with saved drafts and submission
+- [ ] Photo upload for paper exams, from phone or computer
 - [ ] Screen to compare the photo with the text and correct it
 - [ ] Teacher review and override
 
@@ -72,4 +74,4 @@ The original estimates add up to 24 working days if phases run one after another
 
 ## If time runs short
 
-Finish the short-answer engine, including the Transformer encoder, with its evaluation and a runnable demo first. Then add photo to text for short answers, and a simple upload page. The essay engine comes last. Arabic, math, tables and drawings stay out of the first version.
+Finish the short-answer engine, including the Transformer encoder, with its evaluation and a runnable demo first. Then build the online exam page, because it needs no photo reading and gives a complete working system early. Add photo upload for paper exams next. The essay engine comes last. Arabic, math, tables and drawings stay out of the first version.
