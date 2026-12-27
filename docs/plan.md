@@ -6,25 +6,25 @@ Follow the steps in order, or split into the two tracks described below. Each st
 
 ## Overview
 
-| Step | What we build | Estimate |
-|---|---|---|
-| 0 | Repository, design and file structure | Done |
-| 1 | [Explore the data](#step-1-explore-the-data) | 2 days |
-| 2 | [Prepare the text](#step-2-prepare-the-text) | 1 day |
-| 3 | [Try reading handwriting](#step-3-try-reading-handwriting) | 1 day |
-| 4 | [Build the baselines](#step-4-build-the-baselines) | 2 days |
-| 5 | [Add Sentence-BERT](#step-5-add-sentence-bert) | 1 day |
-| 6 | [Fine-tune the Transformer encoder](#step-6-fine-tune-the-transformer-encoder) | 3 days |
-| 7 | [Turn labels into marks](#step-7-turn-labels-into-marks) | 2 days |
-| 8 | [Generate feedback](#step-8-generate-feedback) | 2 days |
-| 9 | [Set up the website](#step-9-set-up-the-website) | 2 days |
-| 10 | [Build online exams](#step-10-build-online-exams) | 3 days |
-| 11 | [Connect grading and review](#step-11-connect-grading-and-review) | 2 days |
-| 12 | [Read answers from photos](#step-12-read-answers-from-photos) | 3 days |
-| 13 | [Build paper exams](#step-13-build-paper-exams) | 2 days |
-| 14 | [Score essays](#step-14-score-essays) | 3 days |
-| 15 | [Run the final evaluation](#step-15-run-the-final-evaluation) | 2 days |
-| 16 | [Finish and rehearse](#step-16-finish-and-rehearse) | 3 days |
+| Step | What we build | Branch | Estimate |
+|---|---|---|---|
+| 0 | Repository, design and file structure | `main` | Done |
+| 1 | [Explore the data](#step-1-explore-the-data) | `step-01-data` | 2 days |
+| 2 | [Prepare the text](#step-2-prepare-the-text) | `step-02-preprocessing` | 1 day |
+| 3 | [Try reading handwriting](#step-3-try-reading-handwriting) | `step-03-handwriting-trial` | 1 day |
+| 4 | [Build the baselines](#step-4-build-the-baselines) | `step-04-baselines` | 2 days |
+| 5 | [Add Sentence-BERT](#step-5-add-sentence-bert) | `step-05-sentence-bert` | 1 day |
+| 6 | [Fine-tune the Transformer encoder](#step-6-fine-tune-the-transformer-encoder) | `step-06-encoder` | 3 days |
+| 7 | [Turn labels into marks](#step-7-turn-labels-into-marks) | `step-07-marks` | 2 days |
+| 8 | [Generate feedback](#step-8-generate-feedback) | `step-08-feedback` | 2 days |
+| 9 | [Set up the website](#step-9-set-up-the-website) | `step-09-website-setup` | 2 days |
+| 10 | [Build online exams](#step-10-build-online-exams) | `step-10-online-exams` | 3 days |
+| 11 | [Connect grading and review](#step-11-connect-grading-and-review) | `step-11-review` | 2 days |
+| 12 | [Read answers from photos](#step-12-read-answers-from-photos) | `step-12-photo-reader` | 3 days |
+| 13 | [Build paper exams](#step-13-build-paper-exams) | `step-13-paper-exams` | 2 days |
+| 14 | [Score essays](#step-14-score-essays) | `step-14-essays` | 3 days |
+| 15 | [Run the final evaluation](#step-15-run-the-final-evaluation) | `step-15-evaluation` | 2 days |
+| 16 | [Finish and rehearse](#step-16-finish-and-rehearse) | `step-16-finish` | 3 days |
 
 The rough total is **34 working days** if everything is done in order. These are planning guesses and will be corrected after the first few steps.
 
@@ -41,11 +41,14 @@ The two tracks meet in step 11. This works only if the request and result format
 
 ## Routine for every step
 
-1. Create a branch, such as `step-01-data`.
+1. Switch to the step's branch and bring it up to date: `git checkout step-02-preprocessing`, then `git merge origin/main`.
 2. Write the code and its tests.
-3. Commit from your own GitHub account, so the history shows who did what.
-4. Open a pull request and ask one teammate to review it.
-5. Merge, tick the boxes below and update the status line above.
+3. Write `docs/steps/step-XX.md`. It explains what was done, why, what we found and what comes next.
+4. Commit from your own GitHub account, so the history shows who did what.
+5. Open a pull request into `main` and ask one teammate to review it.
+6. Merge, tick the boxes below and update the status line above.
+
+A step is not finished until its documentation is written. All branches were created at the start, so the update in point 1 matters: without it, a branch is missing the work of earlier steps.
 
 ## Steps
 
