@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 and 2 are done. Step 3 is next.
+**Status:** steps 1 to 3 are done. Step 4 is next.
 
 ## Overview
 
@@ -93,14 +93,16 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `notebooks/03_handwriting_trial.ipynb`, `src/gradewise/config.py`
 
-- [ ] Photograph about 10 short handwritten answers from several people
-- [ ] Write down the exact text of each one
-- [ ] Run TrOCR on cropped lines
-- [ ] Measure character and word error rates
+- [x] Photograph short handwritten answers from several people (6 photos, 3 writers)
+- [x] Write down the exact text of each one
+- [x] Run TrOCR on cropped lines
+- [x] Measure character and word error rates
 
 **Done when:** The team has decided to keep TrOCR or try another reader.
 
 **Keep for the discussion:** One photo, the text the model read and its error rate.
+
+**Documentation:** [steps/step-03.md](steps/step-03.md)
 
 ### Step 4: Build the baselines
 
@@ -319,7 +321,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 and 2 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 3 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

@@ -1,6 +1,6 @@
 # From photo to text
 
-**Status: planned design.** Nothing here is implemented yet.
+**Status: planned design.** A [small trial](steps/step-03.md) showed that TrOCR can read single lines from our photos. The full process is not implemented yet.
 
 This page covers **paper exams** only. In online exams students type their answers, so these steps are skipped.
 
