@@ -4,7 +4,6 @@
 # Data
 pandas==3.1.2
 numpy==2.4.6
-datasets==5.2.0
 
 # Photo to text (docTR also installs OpenCV)
 pillow==13.0.0

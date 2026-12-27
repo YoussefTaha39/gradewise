@@ -8,7 +8,6 @@
 |---|---|
 | pandas | Load, clean and join the datasets |
 | NumPy | Hold feature arrays and embeddings |
-| Hugging Face Datasets | Download SciEntsBank with its official splits |
 | Matplotlib, Seaborn | Plot label counts, score distributions and confusion matrices |
 | Jupyter | Explore data and record experiments |
 
