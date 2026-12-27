@@ -1,248 +1,195 @@
-# GradeWise
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="GradeWise: suggested grades and feedback for written exam answers" width="100%">
+</p>
 
-**Automated exam grading support using Natural Language Processing**
+<p align="center">
+  <img src="https://img.shields.io/badge/status-planning-orange" alt="Status: planning">
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/spaCy-NLP-09A3D5?logo=spacy&logoColor=white" alt="spaCy">
+  <img src="https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/Flask-web-3BABC3?logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/PostgreSQL-database-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
+</p>
 
-![Status: planning](https://img.shields.io/badge/status-planning-orange)
-![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
-![Course: AIE241](https://img.shields.io/badge/course-AIE241%20NLP-informational)
+GradeWise helps teachers grade written exam answers. It compares a student's answer with the teacher's reference answer and rubric, then suggests a grade and explains it. The teacher always makes the final decision.
 
-GradeWise is a planned web system that suggests grades and feedback for written exam answers. It compares each answer with the teacher's reference answer and rubric. The teacher reviews every suggestion and makes the final decision.
-
-> [!IMPORTANT]
-> **The project is in the planning stage.** This repository contains the design, dataset guide and roadmap. There is no grading code, trained model or measured result yet. Sections marked *planned* describe intentions.
+> [!NOTE]
+> **Current stage: planning.** The design, tools and datasets are chosen. Grading code and results are not available yet.
 
 ## Contents
 
-- [Overview](#overview)
-- [Problem statement](#problem-statement)
-- [Objectives](#objectives)
-- [Scope](#scope)
-- [Key features](#key-features)
-- [Technologies](#technologies)
-- [Workflow](#workflow)
-- [Repository structure](#repository-structure)
+- [Why GradeWise](#why-gradewise)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [NLP approach](#nlp-approach)
 - [Datasets](#datasets)
-- [Preprocessing](#preprocessing)
-- [NLP techniques](#nlp-techniques)
-- [Model development](#model-development)
-- [Evaluation metrics](#evaluation-metrics)
-- [Results](#results)
-- [Setup](#setup)
-- [Running the project](#running-the-project)
-- [Usage example](#usage-example)
-- [Challenges and limitations](#challenges-and-limitations)
-- [Future improvements](#future-improvements)
-- [Team members and work distribution](#team-members-and-work-distribution)
-- [References and acknowledgments](#references-and-acknowledgments)
-- [License](#license)
+- [Evaluation](#evaluation)
+- [Tools](#tools)
+- [Getting started](#getting-started)
+- [Repository structure](#repository-structure)
+- [Roadmap](#roadmap)
+- [Limitations](#limitations)
+- [Team](#team)
+- [References](#references)
 
-## Overview
+## Why GradeWise
 
-GradeWise is a team project for AIE241 Natural Language Processing, Faculty of Computer Science and Engineering. The first version covers English short answers and essays, for teachers and students in schools and universities.
-
-## Problem statement
-
-Grading written answers by hand takes time, and marks can vary between markers. Simple automated graders look for exact keywords, so they miss correct answers written in different words. Students often get a score with no explanation.
-
-## Objectives
-
-- Grade English short answers and essays automatically, as suggestions.
-- Recognize correct answers that use different wording from the reference.
-- Use the teacher's rubric to make each suggestion easier to explain.
-- Tell students which concepts they covered and which they missed.
-- Measure agreement between suggested and human grades.
-
-## Scope
-
-| First version | Possible extensions | Future work |
-|---|---|---|
-| English short answers | Arabic answers | Handwriting recognition |
-| English essays | Typed math answers | Graph and image grading |
-| Teacher review | Analytics | Table grading |
-
-## Key features
-
-| Feature | Status |
+| Problem | What GradeWise aims to do |
 |---|---|
-| Exam, reference answer and rubric setup | Planned |
-| Student submission of typed answers | Planned |
-| Short-answer grading | Planned |
-| Essay grading | Planned |
-| Feedback on covered and missing concepts | Planned |
-| Teacher review, override and approval | Planned |
+| Grading written answers takes a lot of time | Suggest a grade for the teacher to check |
+| Keyword graders reject correct answers in different words | Compare meaning as well as words |
+| Marks vary between markers | Apply the same rubric to every answer |
+| Students get a score with no explanation | Show which concepts were covered and missed |
 
-## Technologies
+## Features
 
-| Layer | Planned tools | Why |
-|---|---|---|
-| Data analysis | pandas, NumPy, Matplotlib, Seaborn | Explore and chart the datasets |
-| NLP | NLTK, Sentence Transformers | Prepare text and represent its meaning |
-| Machine learning | scikit-learn, XGBoost | Train classifiers and regressors on modest hardware |
-| Web app | Flask, Bootstrap | Keep the backend in Python, next to the models |
-| Database | PostgreSQL | Store related exams, answers and reviews |
+**First version**
 
-## Workflow
+- Exam setup with questions, reference answers and rubrics
+- Typed student submissions in English
+- Suggested grades for short answers and essays
+- Feedback on covered and missing concepts
+- Teacher review, with the option to change any grade
 
-*Planned*
+**Later:** Arabic answers and typed math, followed by tables, handwriting and graphs.
+
+## How it works
 
 ```mermaid
-flowchart TD
-    A[Teacher sets questions, reference answers and rubric] --> C{Question type}
-    B[Student submits typed answers] --> C
-    C -->|Short answer| D[Semantic matching and concept check]
-    C -->|Essay| E[Feature extraction and score prediction]
+flowchart LR
+    A[Teacher sets questions and rubric] --> C{Question type}
+    B[Student submits answers] --> C
+    C -->|Short answer| D[Compare meaning and check concepts]
+    C -->|Essay| E[Extract features and predict score]
     D --> F[Suggested grade and feedback]
     E --> F
-    F --> G[Teacher reviews, changes or approves]
-    G --> H[Final grade]
+    F --> G[Teacher approves or changes]
 ```
 
-Short answers and essays use separate engines because the tasks differ. A short answer can be checked against one reference, while an essay needs a score based on many features. See [docs/architecture.md](docs/architecture.md).
+Short answers and essays use separate engines. A short answer can be checked against one reference answer, while an essay score depends on many features. The full design is in [docs/architecture.md](docs/architecture.md).
+
+## NLP approach
+
+| Step | Method | Why |
+|---|---|---|
+| 1. Prepare text | Light cleaning with spaCy, keeping words such as "not" | Removing a negation can reverse the meaning |
+| 2. Set a baseline | Majority class and TF-IDF | Shows whether a more complex model is worth it |
+| 3. Represent meaning | Sentence-BERT embeddings | Can match answers that share few words |
+| 4. Grade short answers | Logistic Regression or SVM, plus concept matching | Works with a few thousand examples and supports partial marks |
+| 5. Score essays | XGBoost on semantic, linguistic and rubric features | Combines different kinds of evidence |
+
+Similarity alone never decides a grade. "The current increases" and "the current does not increase" look alike but mean the opposite. More detail is in [docs/methodology.md](docs/methodology.md).
+
+## Datasets
+
+| Dataset | Used for | Size |
+|---|---|---|
+| [SciEntsBank](https://huggingface.co/datasets/nkazi/SciEntsBank) | Short answers, five correctness labels | 10,804 answers |
+| [ASAP-AES](https://www.kaggle.com/c/asap-aes) | Essays, eight prompts | 12,978 training essays |
+
+The files are not stored in this repository. See [data/README.md](data/README.md) for access and license notes.
+
+## Evaluation
+
+| Task | Main metric | Also reported |
+|---|---|---|
+| Short answers | Macro-F1 | Precision, recall, accuracy |
+| Essays | Quadratic Weighted Kappa | Mean Absolute Error, Pearson correlation |
+
+Every model will be compared with a baseline on the same held-out test data. Results will be published here once the experiments have run.
+
+## Tools
+
+| Area | Tools |
+|---|---|
+| Data and charts | pandas, NumPy, Hugging Face Datasets, Matplotlib, Seaborn, Jupyter |
+| NLP | spaCy, Sentence Transformers |
+| Machine learning | scikit-learn, XGBoost, joblib |
+| Web application | Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF, Bootstrap |
+| Database | PostgreSQL |
+| Quality | pytest, Ruff, GitHub |
+
+[docs/tools.md](docs/tools.md) explains what each tool does and why it was chosen.
+
+## Getting started
+
+You need Git and Python 3.11.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/YoussefTaha39/gradewise.git
+cd gradewise
+```
+
+**2. Create and activate a virtual environment**
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+source .venv/bin/activate     # macOS or Linux
+```
+
+**3. Install the tools**
+
+```bash
+pip install -r requirements-dev.txt
+python -m spacy download en_core_web_sm
+```
+
+The install includes PyTorch, so the download is large. There is no application to run yet. The run command and a worked example will be added with the short-answer engine.
 
 ## Repository structure
 
 ```text
 gradewise/
-├── README.md                       Project guide
-├── requirements.txt                Planned dependencies
-├── .gitignore                      Keeps data, models and secrets out of Git
+├── README.md
+├── requirements.txt           Libraries the system needs
+├── requirements-dev.txt       Adds notebook, chart and test tools
 ├── data/
-│   └── README.md                   Dataset sources, access and checks
+│   └── README.md              Dataset sources and checks
 └── docs/
-    ├── GradeWise_Project_Plan.pdf  Original project plan
-    ├── architecture.md             Components and data model
-    ├── methodology.md              NLP method and evaluation design
-    └── roadmap.md                  Phases and checklists
+    ├── architecture.md        Components and data model
+    ├── methodology.md         NLP method and evaluation design
+    ├── tools.md               Tool choices and reasons
+    ├── roadmap.md             Phases and checklists
+    ├── GradeWise_Project_Plan.pdf
+    └── assets/                Images used in the documentation
 ```
 
-These folders will be added when they have content:
+`notebooks/`, `src/`, `app/`, `results/` and `tests/` will be added with their first files.
 
-| Folder | Purpose |
-|---|---|
-| `notebooks/` | Data exploration and experiments, numbered in order |
-| `src/` | Preprocessing, short-answer engine, essay engine, evaluation |
-| `app/` | Flask web application |
-| `results/` | Measured results and figures |
-| `tests/` | Automated tests |
+## Roadmap
 
-## Datasets
+- [x] Project plan and repository
+- [ ] Data exploration
+- [ ] Preprocessing
+- [ ] Short-answer engine
+- [ ] Essay engine
+- [ ] Web application
+- [ ] Integration and testing
+- [ ] Final report and demo
 
-| Dataset | Task | Size |
-|---|---|---|
-| [SciEntsBank](https://huggingface.co/datasets/nkazi/SciEntsBank) | Short-answer classification, five labels | 10,804 answers |
-| [ASAP-AES](https://www.kaggle.com/c/asap-aes) | Essay scoring, eight prompts | 12,978 training essays |
+Detailed checklists are in [docs/roadmap.md](docs/roadmap.md).
 
-The data is not included here. [data/README.md](data/README.md) explains how to get it and which license or rules apply.
+## Limitations
 
-## Preprocessing
-
-*Planned.* Normalize whitespace, encoding and case, while keeping negation and domain terms. Removing "not" can turn a wrong answer into one that looks correct. Text for Sentence-BERT gets only light cleaning because the model expects natural sentences.
-
-## NLP techniques
-
-*Planned*
-
-| Technique | How it will be used | Why |
-|---|---|---|
-| TF-IDF | Represent answers as weighted words | A simple baseline to beat |
-| Sentence-BERT | Turn sentences into vectors | Can match paraphrases |
-| Cosine similarity | Compare an answer with its reference | One feature, never the grade itself |
-| Concept matching | Check for ideas the rubric expects | Supports partial marks and feedback |
-| Linguistic features | Measure essay length, sentences and vocabulary | Inputs for essay scoring |
-
-## Model development
-
-*Planned*
-
-- **Short answers:** start with a majority-class baseline and TF-IDF. Then compare Logistic Regression and SVM on Sentence-BERT features.
-- **Essays:** compare a simple regression baseline with XGBoost, using splits that respect essay prompts.
-
-A pretrained Sentence-BERT model will be used because the datasets are too small to train a transformer from scratch. See [docs/methodology.md](docs/methodology.md).
-
-## Evaluation metrics
-
-| Task | Metrics |
-|---|---|
-| Short answers | Macro-F1, precision, recall, accuracy |
-| Essays | Mean Absolute Error, Quadratic Weighted Kappa, Pearson correlation |
-
-Macro-F1 gives rare classes the same weight as common ones. Quadratic Weighted Kappa penalizes large disagreements with human markers more than small ones.
-
-## Results
-
-No experiments have been run. Results will be added with their metric, test set and baseline.
-
-## Setup
-
-Requires Git and Python 3.11, the version the dependencies were checked against.
-
-```bash
-git clone https://github.com/YoussefTaha39/gradewise.git
-cd gradewise
-python -m venv .venv
-```
-
-Activate the environment:
-
-```bash
-.venv\Scripts\activate        # Windows
-source .venv/bin/activate     # macOS or Linux
-```
-
-Install the planned dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-This includes PyTorch, so the download is large.
-
-## Running the project
-
-There is nothing to run yet. The commands for one example, with its expected output, will go here once the short-answer engine works.
-
-## Usage example
-
-*Planned.* For one short answer, the system will work with:
-
-| Input | Output |
-|---|---|
-| Question, reference answer and rubric | Correctness label |
-| Student answer | Suggested marks |
-| Maximum marks | Covered and missing concepts |
-
-## Challenges and limitations
-
-- A wrong answer can use nearly the same words as the right one.
+- A wrong answer can use nearly the same words as the correct one.
 - Both datasets contain school-level writing, so results may not carry over to university exams.
 - Human scores used for training may be inconsistent.
-- Suggested grades may be wrong or unfair, so a teacher must approve them.
+- A suggested grade can be wrong or unfair, so a teacher must approve it.
 
-## Future improvements
+## Team
 
-Arabic answers and typed math come first, once the English version is stable. Handwriting, graphs and tables need their own data and models.
+| Team members |
+|---|
+| Youssef Taha |
+| Manar Ibrahim |
+| Maya Ahmed |
+| Hala Maged |
 
-## Team members and work distribution
-
-The plan divides the work between two roles. Names and completed work will be added by the team.
-
-| | Member 1: NLP and machine learning | Member 2: Web and integration |
-|---|---|---|
-| **Full name** | _To be added_ | _To be added_ |
-| **GitHub** | _To be added_ | _To be added_ |
-| **Responsibilities** | Data, models, experiments | Backend, database, interfaces |
-| **Specific tasks** | Dataset exploration, preprocessing, both grading engines, evaluation | Flask app, PostgreSQL schema, exam workflow, model integration |
-| **Implemented components** | None yet | None yet |
-| **Deliverables** | Grading engines and evaluation results | Working teacher and student web app |
-
-**Shared work:** data formats, end-to-end testing, report and demo.
-
-**How the parts connect:** the web app sends a question, reference answer, rubric and student answer to a grading engine. The engine returns a suggested grade and feedback. The web app shows them to the teacher and stores the decision. Both members should agree on this format before building either side.
-
-Progress is tracked in [docs/roadmap.md](docs/roadmap.md).
-
-## References and acknowledgments
+## References
 
 - Dzikovska et al. (2013). [SemEval-2013 Task 7: The Joint Student Response Analysis and 8th Recognizing Textual Entailment Challenge](https://aclanthology.org/S13-2045/).
 - Reimers and Gurevych (2019). [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084).
-- The Hewlett Foundation. [Automated Essay Scoring (ASAP-AES)](https://www.kaggle.com/c/asap-aes), Kaggle, 2012.
+- The Hewlett Foundation (2012). [Automated Essay Scoring](https://www.kaggle.com/c/asap-aes). Kaggle.

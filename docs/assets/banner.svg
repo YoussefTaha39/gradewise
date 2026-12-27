@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="GradeWise: suggested grades and feedback for written exam answers">
+  <rect width="1200" height="300" rx="16" fill="#17324d"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="64" y="138" font-size="76" font-weight="700" fill="#ffffff">GradeWise</text>
+    <text x="66" y="188" font-size="27" fill="#bcd3e6">Suggested grades and feedback</text>
+    <text x="66" y="224" font-size="27" fill="#bcd3e6">for written exam answers</text>
+    <g font-size="22" font-weight="600" text-anchor="middle">
+      <rect x="640" y="60" width="200" height="72" rx="10" fill="#25587f"/>
+      <text x="740" y="103" fill="#ffffff">Student answer</text>
+      <rect x="640" y="168" width="200" height="72" rx="10" fill="#25587f"/>
+      <text x="740" y="211" fill="#ffffff">Teacher rubric</text>
+      <rect x="930" y="114" width="206" height="72" rx="10" fill="#5ec4a8"/>
+      <text x="1033" y="157" fill="#10263b">Suggested grade</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#bcd3e6" stroke-width="3" stroke-linejoin="round">
+    <path d="M840 96h42v54h36M840 204h42v-54"/>
+    <path d="M909 141l10 9-10 9"/>
+  </g>
+</svg>
