@@ -1,17 +1,17 @@
 # Roadmap
 
-The plan estimates 24 working days, or about 4 to 6 weeks for two people. Tick a box only when the work is in the repository.
+The estimates add up to 24 working days if phases run one after another. Some can run in parallel. Tick a box only when the work is in the repository.
 
-| Phase | Estimate | Lead | Adds to the repository |
-|---|---|---|---|
-| 0. Repository setup | Done | | README, docs, dependencies |
-| 1. Research and data | 3 days | Member 1 | `notebooks/` |
-| 2. Preprocessing | 3 days | Member 1 | `src/`, `tests/` |
-| 3. Short-answer engine | 4 days | Member 1 | `src/`, `results/` |
-| 4. Essay engine | 4 days | Member 1 | `src/`, `results/` |
-| 5. Web application | 5 days | Member 2 | `app/`, `.env.example` |
-| 6. Integration and testing | 3 days | Both | `tests/` |
-| 7. Report and demo | 2 days | Both | Report, slides |
+| Phase | Estimate | Adds to the repository |
+|---|---|---|
+| 0. Repository setup | Done | README, docs, dependencies |
+| 1. Research and data | 3 days | `notebooks/` |
+| 2. Preprocessing | 3 days | `src/`, `tests/` |
+| 3. Short-answer engine | 4 days | `src/`, `results/` |
+| 4. Essay engine | 4 days | `src/`, `results/` |
+| 5. Web application | 5 days | `app/`, `.env.example` |
+| 6. Integration and testing | 3 days | `tests/` |
+| 7. Report and demo | 2 days | Report, slides |
 
 ## Phase checklists
 
