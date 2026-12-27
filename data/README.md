@@ -2,13 +2,13 @@
 
 Datasets are **not stored in this repository**. `.gitignore` excludes everything in this folder except this file, so downloaded data cannot be committed by accident.
 
-Nothing has been downloaded or processed yet. This page records where each dataset comes from and what to check first.
+SciEntsBank has been loaded and checked in [step 1](../docs/steps/step-01.md). The other datasets have not been used yet.
 
 ## Sources
 
 | Dataset | Used for | Size | Access and license |
 |---|---|---|---|
-| [SciEntsBank](https://huggingface.co/datasets/nkazi/SciEntsBank) | Short-answer grading | 10,804 answers to 197 science questions in 15 domains | Hugging Face, listed as CC BY 4.0 |
+| [SciEntsBank](https://github.com/myrosia/semeval-2013-task7) | Short-answer grading | 10,804 answers to 196 science questions | Organizers' repository, Creative Commons Attribution-ShareAlike |
 | [ASAP-AES](https://www.kaggle.com/c/asap-aes) | Essay scoring | 12,978 training essays across 8 prompts, grades 7 to 10 | Kaggle account needed; competition rules apply |
 | [PERSUADE 2.0](https://github.com/scrosseye/persuade_corpus_2.0) (optional) | Extra essay analysis | Over 25,000 essays, 15 prompts, grades 6 to 12 | Repository lists CC BY 4.0 |
 
@@ -28,20 +28,25 @@ The [IAM Handwriting Database](https://fki.tic.heia-fr.ch/databases/iam-handwrit
 
 ## SciEntsBank
 
-```python
-from datasets import load_dataset
+The loader downloads the file the first time and saves it in `data/raw/scientsbank/`:
 
-dataset = load_dataset("nkazi/SciEntsBank")
+```python
+from gradewise.data.scientsbank import load_scientsbank
+
+splits = load_scientsbank()
 ```
 
-| Split | Rows | What it tests |
+| Table | Rows | What it tests |
 |---|---|---|
-| `train` | 4,969 | Training |
-| `test_ua` | 540 | New answers to questions seen in training |
-| `test_uq` | 733 | Questions not seen in training |
-| `test_ud` | 4,562 | Science domains not seen in training |
+| `train` | 4,288 | Training |
+| `validation` | 681 | Choosing models; questions not used in `train` |
+| `test_ua` | 540 | New answers to questions from the official training set |
+| `test_uq` | 733 | New questions |
+| `test_ud` | 4,562 | New science topics |
 
 Each row has a question, a reference answer, a student answer and one of five labels: `correct`, `contradictory`, `partially_correct_incomplete`, `irrelevant`, `non_domain`.
+
+A [copy on Hugging Face](https://huggingface.co/datasets/nkazi/SciEntsBank) has the same split sizes but lists its license as CC BY 4.0. We follow the organizers' license.
 
 ## ASAP-AES
 
@@ -53,9 +58,12 @@ Each prompt has its own score range, so raw scores cannot be compared across pro
 
 ## Checks before any modeling
 
-- [ ] Confirm the license or rules of each dataset
-- [ ] Record columns, types and missing values
-- [ ] Count exact and near-duplicate answers within and across splits
-- [ ] Plot label counts (SciEntsBank) and score distributions per prompt (ASAP-AES)
-- [ ] Record the size of the rarest class
-- [ ] Keep the official test splits untouched until final evaluation
+| Check | SciEntsBank | ASAP-AES |
+|---|---|---|
+| License or rules confirmed | Done | Step 14 |
+| Missing values | Done, none | Step 14 |
+| Repeated answers and leakage | Done | Step 14 |
+| Label or score distribution | Done | Step 14 |
+| Rarest class | Done, `non_domain` | Not applicable |
+
+Keep the official test tables untouched until the final evaluation.
