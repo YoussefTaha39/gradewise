@@ -33,3 +33,13 @@ feedback_generator:
   max_new_tokens: 80
   num_beams: 4               # to be compared with greedy decoding (num_beams: 1)
   do_sample: false
+
+# Photo to text: finds lines, then reads each one
+handwriting_reader:
+  line_detector: doctr/db_resnet50
+  model: microsoft/trocr-base-handwritten
+  input: single_line_image
+  max_new_tokens: 64
+  num_beams: 4
+  autocorrect: false         # keep the student's words exactly as written
+  teacher_confirms_text: true

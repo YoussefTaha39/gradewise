@@ -6,6 +6,9 @@ jupyter==1.1.1
 matplotlib==3.11.2
 seaborn==0.13.2
 
+# Evaluation of handwriting reading (character and word error rate)
+jiwer==4.0.0
+
 # Quality
 pytest==9.2.0
 ruff==0.17.8
