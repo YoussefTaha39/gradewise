@@ -1,0 +1,86 @@
+# Sample questions for trying the grader. SciEntsBank has no rubrics, so we wrote these.
+#
+# A concept can have several wordings, separated by " | ". The first one is shown to the teacher.
+# "covers" lists the concepts that a person says are in the answer, numbered from 1.
+# Written before the matching code. Questions and answers by Claude, to be replaced or extended
+# with questions from the team.
+
+- id: melting
+  question: What happens to ice when it is heated, and why?
+  reference_answer: The ice melts and turns into water because heat gives its particles more energy.
+  max_marks: 2
+  concepts:
+    - ice melts | turns into water | becomes water | becomes liquid
+    - particles gain energy | more energy | particles move faster
+  answers:
+    - {text: "The ice melts because its particles gain energy.", label: correct, covers: [1, 2]}
+    - {text: "It becomes liquid.", label: partially_correct_incomplete, covers: [1]}
+    - {text: "The ice does not melt because it is too cold.", label: contradictory, covers: []}
+    - {text: "Ice is white and slippery.", label: irrelevant, covers: []}
+
+- id: circuit
+  question: Why does the bulb go off when the switch is opened?
+  reference_answer: Opening the switch breaks the circuit, so the current cannot flow through the bulb.
+  max_marks: 2
+  concepts:
+    - circuit is broken | breaks the circuit | circuit is open | circuit is not complete
+    - current cannot flow | no current | electricity cannot pass | current stops
+  answers:
+    - {text: "The circuit is broken so no current reaches the bulb.", label: correct, covers: [1, 2]}
+    - {text: "There is a gap in the circuit and electricity can't pass.", label: correct, covers: [1, 2]}
+    - {text: "The current stops.", label: partially_correct_incomplete, covers: [2]}
+    - {text: "The current flows faster through the bulb.", label: contradictory, covers: []}
+
+- id: conductors
+  question: Why are electric wires made of copper and covered with plastic?
+  reference_answer: Copper conducts electricity well, and plastic is an insulator that protects people from shocks.
+  max_marks: 3
+  concepts:
+    - copper conducts electricity | copper is a conductor | electricity passes through copper
+    - plastic is an insulator | plastic does not conduct
+    - protects from shocks | keeps people safe | prevents shocks
+  answers:
+    - {text: "Copper is a good conductor. Plastic does not conduct, so it keeps people safe.", label: correct, covers: [1, 2, 3]}
+    - {text: "Copper conducts electricity and plastic stops you getting a shock.", label: partially_correct_incomplete, covers: [1, 3]}
+    - {text: "Copper does not conduct electricity but plastic does.", label: contradictory, covers: []}
+    - {text: "Because copper is cheap.", label: irrelevant, covers: []}
+
+- id: photosynthesis
+  question: What do plants need to make their own food?
+  reference_answer: Plants need sunlight, water and carbon dioxide.
+  max_marks: 3
+  concepts:
+    - sunlight | light | sun
+    - water
+    - carbon dioxide | CO2
+  answers:
+    - {text: "Light from the sun, water and CO2.", label: correct, covers: [1, 2, 3]}
+    - {text: "They need sunlite and water.", label: partially_correct_incomplete, covers: [1, 2]}
+    - {text: "They take water from the soil and carbon dioxide from the air. They do not need light.", label: contradictory, covers: [2, 3]}
+    - {text: "Plants are green.", label: irrelevant, covers: []}
+
+- id: floating
+  question: Why does a piece of wood float on water while a stone sinks?
+  reference_answer: Wood is less dense than water, but the stone is denser than water.
+  max_marks: 2
+  concepts:
+    - wood is less dense | wood has a lower density | wood is lighter than water
+    - stone is denser | stone is more dense | stone has a higher density
+  answers:
+    - {text: "Wood has a lower density than water and the stone has a higher density.", label: correct, covers: [1, 2]}
+    - {text: "The stone is denser than the water.", label: partially_correct_incomplete, covers: [2]}
+    - {text: "Wood is denser than water and the stone is less dense.", label: contradictory, covers: []}
+    - {text: "I do not know.", label: non_domain, covers: []}
+
+- id: separation
+  question: How can you get the salt back from salty water?
+  reference_answer: Heat the water until it evaporates, and the salt is left behind.
+  max_marks: 2
+  concepts:
+    - water evaporates | evaporate the water | turns into vapor | boil the water
+    - salt is left | salt stays | salt remains
+  answers:
+    - {text: "Boil the water and the salt stays in the pan.", label: correct, covers: [1, 2]}
+    - {text: "The water was evaporated, leaving the salt.", label: correct, covers: [1, 2]}
+    - {text: "Evaporate it.", label: partially_correct_incomplete, covers: [1]}
+    - {text: "The salt evaporates and the water is left.", label: contradictory, covers: []}

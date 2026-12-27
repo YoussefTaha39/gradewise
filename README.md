@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md) and [DistilBERT](docs/steps/step-06.md) are done. Marks, feedback and the website are not built yet.
+> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md) and [marks](docs/steps/step-07.md) are done. Feedback and the website are not built yet.
 
 ## Contents
 
@@ -207,24 +207,37 @@ python -m spacy download en_core_web_sm
 
 The install includes PyTorch, so the download is large. A GPU, such as the one in Google Colab, is recommended for fine-tuning DistilBERT.
 
-There is no application to run yet. The run command will be added with the short-answer engine.
+**4. Train the grading model**
+
+```bash
+python scripts/train_encoder.py
+```
+
+The trained model is not on GitHub. Training takes about 40 minutes on an RTX 3050 and needs an NVIDIA card. [Step 6](docs/steps/step-06.md) explains how to set it up.
+
+**5. Grade an answer**
+
+```bash
+python scripts/grade_example.py --list
+python scripts/grade_example.py --question melting --answer "It becomes liquid."
+```
+
+The website is not built yet.
 
 ## Expected output
 
-*Planned format.* For each short answer, the system will return:
+```text
+Question:  What happens to ice when it is heated, and why?
+Reference: The ice melts and turns into water because heat gives its particles more energy.
+Student:   It becomes liquid.
 
-| Field | Meaning |
-|---|---|
-| `mode` | `online` or `paper` |
-| `read_text` | Text read from the photo (paper only) |
-| `answer_text` | Typed answer, or text confirmed by the teacher |
-| `label` | One of the five correctness labels |
-| `suggested_marks` | Marks out of the question's maximum |
-| `covered_concepts` | Rubric concepts found in the answer |
-| `missing_concepts` | Rubric concepts not found |
-| `feedback` | Short text written by the decoder |
+Label:     partially_correct_incomplete
+Marks:     1 of 2 (suggested)
+Covered:   ice melts
+Missing:   particles gain energy
+```
 
-A real example will replace this table once the system can produce one.
+When the model and the rubric disagree, a line starting with `Check:` tells the teacher what to look at. [Step 7](docs/steps/step-07.md) explains how the marks are calculated.
 
 ## Repository structure
 
@@ -268,6 +281,7 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Baselines: Macro-F1 of 0.351 on new validation questions
 - [x] Sentence-BERT: 0.332, a tie with the best baseline
 - [x] DistilBERT: 0.383 on average when it starts from a contradiction model, our best grader so far
+- [x] Marks from the label and the rubric, with warnings for the teacher
 - [ ] **Milestone A:** grading model works from the command line
 - [ ] **Milestone B:** online exams work from start to finish
 - [ ] **Milestone C:** paper exams work from photos
