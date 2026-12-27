@@ -246,9 +246,3 @@ Progress is tracked in [docs/roadmap.md](docs/roadmap.md).
 - Dzikovska et al. (2013). [SemEval-2013 Task 7: The Joint Student Response Analysis and 8th Recognizing Textual Entailment Challenge](https://aclanthology.org/S13-2045/).
 - Reimers and Gurevych (2019). [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084).
 - The Hewlett Foundation. [Automated Essay Scoring (ASAP-AES)](https://www.kaggle.com/c/asap-aes), Kaggle, 2012.
-
-**AI assistance:** Claude (Anthropic) was used to organize this repository and write its documentation from the team's project plan.
-
-## License
-
-No license has been chosen yet, so default copyright applies. The team will decide together. Datasets keep their own licenses.
