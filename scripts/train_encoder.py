@@ -1,7 +1,7 @@
 """Command line script that fine-tunes DistilBERT.
 
-It trains three setups, three times each with different random seeds. It saves the scores and
-predictions in results/, and two models in models/ (not in Git). If it stops, run it again: runs
+It trains four setups, three times each with different random seeds. It saves the scores and
+predictions in results/, and three models in models/ (not in Git). If it stops, run it again: runs
 already saved in results/ are skipped. To start over, delete the results/06_*.csv files.
 
 Run:  python scripts/train_encoder.py
@@ -26,8 +26,9 @@ VARIANTS = {
     "without question": {},
     "with question": {"use_question": True},
     "balanced labels": {"balanced": True},
+    "NLI start": {"start_from": "nli_model"},
 }
-SAVED = ("without question", "balanced labels")
+SAVED = ("without question", "balanced labels", "NLI start")
 
 
 def main() -> None:

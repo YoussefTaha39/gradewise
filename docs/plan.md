@@ -147,6 +147,7 @@ A step is not finished until its documentation is written. All branches were cre
 - [x] Tune on validation data only
 - [x] Change one setting and compare both runs
 - [x] Save the model outside Git and write down how to get it
+- [x] Extra: start from a model trained to recognize contradiction
 
 **Done when:** DistilBERT is compared fairly with every earlier model, whether or not it wins.
 

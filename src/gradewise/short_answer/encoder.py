@@ -25,7 +25,7 @@ from gradewise.evaluation.metrics import macro_f1
 from gradewise.preprocessing.text import clean_text
 from gradewise.schema import LABELS
 
-DEFAULT_PATH = Path(__file__).resolve().parents[3] / "models/without-question"
+DEFAULT_PATH = Path(__file__).resolve().parents[3] / "models/NLI-start"
 
 
 def pick_device() -> str:
@@ -69,15 +69,18 @@ class AnswerClassifier:
         self.max_length = max_length
 
     @classmethod
-    def pretrained(cls, settings: dict, use_question: bool = False) -> "AnswerClassifier":
-        """Start from the published model, with a new untrained output layer."""
+    def pretrained(
+        cls, settings: dict, use_question: bool = False, start_from: str = "model"
+    ) -> "AnswerClassifier":
+        """Start from a published model, with a new untrained output layer."""
         model = AutoModelForSequenceClassification.from_pretrained(
-            settings["model"],
+            settings[start_from],
             num_labels=len(LABELS),
             id2label=dict(enumerate(LABELS)),
             label2id={label: i for i, label in enumerate(LABELS)},
+            ignore_mismatched_sizes=True,  # the NLI model has 3 labels, we need 5
         )
-        tokenizer = AutoTokenizer.from_pretrained(settings["model"])
+        tokenizer = AutoTokenizer.from_pretrained(settings[start_from])
         return cls(model, tokenizer, use_question, settings["max_length"])
 
     @classmethod
@@ -182,10 +185,11 @@ def train_new(
     validation: pd.DataFrame,
     use_question: bool = False,
     balanced: bool = False,
+    start_from: str = "model",
     seed: int = 42,
 ) -> tuple[AnswerClassifier, pd.DataFrame]:
-    """Start from the published model and fine-tune it with the settings in configs/models.yaml."""
+    """Start from a published model and fine-tune it with the settings in configs/models.yaml."""
     settings = load_settings("encoder_classifier")
     set_seed(seed)
-    classifier = AnswerClassifier.pretrained(settings, use_question)
+    classifier = AnswerClassifier.pretrained(settings, use_question, start_from)
     return classifier, train(classifier, data, validation, settings, seed, balanced)
