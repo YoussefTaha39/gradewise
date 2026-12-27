@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_parts.html" import moment, number %}
+{% block title %}{{ exam.title }} | GradeWise{% endblock %}
+{% block content %}
+<div class="container desk">
+  <a class="back" href="{{ url_for('pages.student') }}">All exams</a>
+  <div class="exam-head">
+    <h1>{{ exam.title }}</h1>
+    <p>Handed in {{ moment(submission.submitted_at) }}{% if submission.submitted_by_id != submission.student_id %}, when the teacher closed the exam{% endif %}. Your marks appear here after your teacher approves them.</p>
+  </div>
+  <ol class="paper">
+    {% for question in exam.questions %}
+    <li class="sheet">
+      <div class="sheet-body">
+        <h2 class="question keep-lines"><span class="question-number">{{ question.position }}.</span> {{ question.prompt }}</h2>
+        {% if answers.get(question.id) %}<p class="written keep-lines">{{ answers[question.id] }}</p>{% else %}<p class="no-answer">No answer</p>{% endif %}
+      </div>
+      <div class="sheet-margin"><p class="max-marks"><strong>{{ number(question.max_marks) }}</strong> {{ "mark" if question.max_marks == 1 else "marks" }}</p></div>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_parts.html" import choice, field %}
+{% block title %}{{ "Edit exam" if exam else "New exam" }} | GradeWise{% endblock %}
+{% block content %}
+<div class="container desk narrow">
+  <a class="back" href="{{ url_for('exams.show', exam_id=exam.id) if exam else url_for('pages.teacher') }}">{{ exam.title if exam else "All exams" }}</a>
+  <h1>{{ "Edit exam" if exam else "New exam" }}</h1>
+  <form method="post" class="sheet form-sheet" novalidate>
+    {{ form.csrf_token }}
+    {{ field(form.title) }}
+    {{ choice(form.mode) }}
+    <p class="field-hint only-paper">You will upload photos of the papers. Paper exams can be prepared now, and opened when photo upload is ready.</p>
+    {{ field(form.instructions, hint="Students see this on the cover and at the top of the exam.", rows=3) }}
+    <div><button class="btn btn-ink btn-lg">{{ "Save changes" if exam else "Create exam" }}</button></div>
+  </form>
+</div>
+{% endblock %}

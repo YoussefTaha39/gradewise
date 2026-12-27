@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 9 are done. Step 10 is next.
+**Status:** steps 1 to 10 are done. Step 11 is next.
 
 ## Overview
 
@@ -213,14 +213,16 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `app/exams.py`, `app/online.py`
 
-- [ ] Teacher creates an exam, its questions and rubrics
-- [ ] Teacher chooses online or paper mode
-- [ ] Student types answers, saves drafts and submits
-- [ ] Students cannot open another student's answers
+- [x] Teacher creates an exam, its questions and rubrics
+- [x] Teacher chooses online or paper mode
+- [x] Student types answers, saves drafts and submits
+- [x] Students cannot open another student's answers
 
 **Done when:** A student can complete and submit an online exam.
 
 **Keep for the discussion:** The path of an answer from the page to the database.
+
+**Documentation:** [steps/step-10.md](steps/step-10.md)
 
 ### Step 11: Connect grading and review
 
@@ -334,7 +336,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 9 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 10 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

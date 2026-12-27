@@ -1,21 +1,59 @@
 {% extends "base.html" %}
-{% from "_parts.html" import count, number %}
+{% from "_parts.html" import count, csrf, moment, number, status %}
 {% block title %}{{ exam.title }} | GradeWise{% endblock %}
+{% macro status_button(value, text, style="btn-ink") %}
+<form method="post" action="{{ url_for('exams.change_status', exam_id=exam.id) }}">
+  {{ csrf() }}<button class="btn {{ style }}" name="status" value="{{ value }}">{{ text }}</button>
+</form>
+{% endmacro %}
 {% block content %}
 <div class="container desk">
   <a class="back" href="{{ url_for('pages.teacher') }}">All exams</a>
   <div class="exam-head">
     <h1>{{ exam.title }}</h1>
-    <p><span class="status status-{{ exam.status }}">{{ exam.status|capitalize }}</span> {{ "Students answer online." if exam.mode == "online" else "Students answer on paper." }} {{ count(exam.questions|length, "question") }}, {{ number(exam.total_marks) }} marks in total.</p>
-    {% if exam.instructions %}<p>{{ exam.instructions }}</p>{% endif %}
+    <p>{{ status(exam.status) }} {{ "Students answer online." if exam.mode == "online" else "Students answer on paper." }} {{ count(exam.questions|length, "question") }}, {{ number(exam.total_marks) }} marks in total.</p>
+    {% if exam.instructions %}<p class="keep-lines">{{ exam.instructions }}</p>{% endif %}
+    <div class="exam-actions">
+      {% if exam.can_change %}
+        {% if exam.mode == "online" and exam.questions %}{{ status_button("open", "Open exam for students") }}{% endif %}
+        <a class="btn btn-outline" href="{{ url_for('exams.edit', exam_id=exam.id) }}">Edit title and instructions</a>
+      {% elif exam.status == "open" %}
+        {{ status_button("closed", "Close exam", "btn-pen") }}
+        {% if not exam.submissions %}{{ status_button("draft", "Back to draft", "btn-outline") }}{% endif %}
+        <p>Closing hands in every unfinished exam as it is.</p>
+      {% elif exam.status == "closed" %}
+        {{ status_button("open", "Reopen exam", "btn-outline") }}
+        <p>Exams that are handed in stay handed in.</p>
+      {% endif %}
+    </div>
   </div>
+
+  {% if exam.submissions %}
+  <section class="students">
+    <h2>Students</h2>
+    <ul class="sheet">
+      {% for paper in exam.submissions|sort(attribute="student.name") %}
+      <li><strong>{{ paper.student.name }}</strong>
+        {% if paper.status == "submitted" %}<span>Handed in {{ moment(paper.submitted_at) }}{% if paper.submitted_by_id != paper.student_id %}, when the exam closed{% endif %}</span>
+        {% else %}<span>Still writing</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  <h2 class="section-title">Questions</h2>
+  {% endif %}
+
+  {% if exam.questions %}
   <ol class="paper">
     {% for question in exam.questions %}
     <li class="sheet">
       <div class="sheet-body">
-        <h2 class="question"><span class="question-number">{{ question.position }}.</span> {{ question.prompt }}</h2>
+        <h2 class="question keep-lines"><span class="question-number">{{ question.position }}.</span> {{ question.prompt }}</h2>
+        {% if question.type == "essay" %}<p>Essay</p>{% endif %}
+        {% if question.reference_answer %}
         <h3>Reference answer</h3>
-        <p>{{ question.reference_answer }}</p>
+        <p class="keep-lines">{{ question.reference_answer }}</p>
+        {% endif %}
         {% if question.criteria %}
         <h3>Expected concepts</h3>
         <ul class="rubric">
@@ -24,10 +62,34 @@
           {% endfor %}
         </ul>
         {% endif %}
+        {% if exam.can_change %}
+        <div class="question-actions">
+          <a href="{{ url_for('exams.edit_question', exam_id=exam.id, question_id=question.id) }}">Edit question {{ question.position }}</a>
+          <details>
+            <summary>Delete</summary>
+            <form method="post" action="{{ url_for('exams.delete_question', exam_id=exam.id, question_id=question.id) }}">{{ csrf() }}<button class="btn btn-pen">Delete question {{ question.position }}</button></form>
+          </details>
+        </div>
+        {% endif %}
       </div>
       <div class="sheet-margin"><p class="max-marks"><strong>{{ number(question.max_marks) }}</strong> {{ "mark" if question.max_marks == 1 else "marks" }}</p></div>
     </li>
     {% endfor %}
   </ol>
+  {% else %}
+  <div class="sheet empty">
+    <h2>No questions yet</h2>
+    <p>Each question needs a reference answer and the concepts you expect. The exam can open when it has at least one question.</p>
+  </div>
+  {% endif %}
+  {% if exam.can_change %}
+  <div class="exam-foot">
+    <a class="btn btn-ink btn-lg" href="{{ url_for('exams.new_question', exam_id=exam.id) }}">Add question</a>
+    <details>
+      <summary>Delete exam</summary>
+      <form method="post" action="{{ url_for('exams.delete', exam_id=exam.id) }}">{{ csrf() }}<button class="btn btn-pen">Delete the exam and its questions</button></form>
+    </details>
+  </div>
+  {% endif %}
 </div>
 {% endblock %}

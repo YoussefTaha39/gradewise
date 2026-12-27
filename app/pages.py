@@ -1,13 +1,13 @@
 """Front page, and the first page that teachers and students see after login."""
 
-from flask import Blueprint, abort, redirect, render_template, url_for
+from flask import Blueprint, redirect, render_template, url_for
 from flask_login import current_user, login_required
 from sqlalchemy.orm import selectinload
 
 from app import examples
 from app.auth import role_required
 from app.extensions import db
-from app.models import Exam
+from app.models import Exam, Submission
 
 bp = Blueprint("pages", __name__)
 
@@ -36,22 +36,21 @@ def teacher():
     return render_template("teacher.html", exams=exams)
 
 
-@bp.get("/teacher/exams/<int:exam_id>")
-@role_required("teacher")
-def exam(exam_id: int):
-    exam = db.session.get(Exam, exam_id)
-    if exam is None or exam.teacher_id != current_user.id:
-        abort(404)  # the same answer in both cases, so nobody learns which exams exist
-    return render_template("exam.html", exam=exam)
-
-
 @bp.get("/student")
 @role_required("student")
 def student():
-    exams = db.session.scalars(
+    """Show exams to write, and exams that this student has handed in."""
+    mine = db.select(Submission).filter_by(student_id=current_user.id)
+    submissions = db.session.scalars(
+        mine.options(selectinload(Submission.exam)).order_by(Submission.submitted_at.desc())
+    ).all()
+    handed_in = [item for item in submissions if item.status == "submitted"]
+    open_exams = db.session.scalars(
         db.select(Exam)
         .filter_by(mode="online", status="open")
+        .filter(Exam.id.not_in([item.exam_id for item in handed_in]))
         .options(selectinload(Exam.questions), selectinload(Exam.teacher))
-        .order_by(Exam.created_at.desc(), Exam.id.desc())
+        .order_by(Exam.opens_at.desc(), Exam.id.desc())
     ).all()
-    return render_template("student.html", exams=exams)
+    started = {item.exam_id for item in submissions}
+    return render_template("student.html", exams=open_exams, started=started, handed_in=handed_in)

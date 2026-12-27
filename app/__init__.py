@@ -35,6 +35,8 @@ def create_app(settings: dict | None = None) -> Flask:
             "TEACHER_CODE": os.getenv("TEACHER_CODE", ""),
         }
     app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
+    # Forms stay valid until logout. The default of one hour is too short for an exam.
+    app.config.update(WTF_CSRF_TIME_LIMIT=None, MAX_CONTENT_LENGTH=2 * 1024 * 1024)
     app.config.update(settings)
     ready = bool(app.config.get("SECRET_KEY") and app.config.get("SQLALCHEMY_DATABASE_URI"))
 
@@ -53,10 +55,12 @@ def create_app(settings: dict | None = None) -> Flask:
     csrf.init_app(app)
     login_manager.init_app(app)
 
-    from app import auth, pages
+    from app import auth, exams, online, pages
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(pages.bp)
+    app.register_blueprint(exams.bp)
+    app.register_blueprint(online.bp)
     add_error_pages(app)
 
     @app.after_request
@@ -87,5 +91,5 @@ def add_error_pages(app: Flask) -> None:
 
     @app.errorhandler(CSRFError)
     def form_expired(error):
-        text = "The form was open for too long. Go back, reload the page and send it again."
-        return render_template("error.html", title="This form has expired", text=text), 400
+        text = "You may have logged out in another tab. Go back, reload the page and send it again."
+        return render_template("error.html", title="This form is no longer valid", text=text), 400

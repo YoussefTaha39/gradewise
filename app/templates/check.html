@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_parts.html" import count, csrf %}
+{% block title %}Hand in {{ exam.title }} | GradeWise{% endblock %}
+{% set empty = [] %}
+{% block content %}
+{% for question in exam.questions if not answers.get(question.id) %}{% set _ = empty.append(question.position|string) %}{% endfor %}
+<div class="container desk narrow">
+  <a class="back" href="{{ url_for('online.write', exam_id=exam.id) }}">Back to writing</a>
+  <h1>Hand in {{ exam.title }}?</h1>
+  <div class="sheet empty">
+    {% if empty %}
+    <p class="warning-note">{{ count(empty|length, "question") }} without an answer: {{ empty|join(", ") }}.</p>
+    {% else %}
+    <p>You answered every question.</p>
+    {% endif %}
+    <p>After you hand in, you cannot change your answers.</p>
+    <div class="d-flex flex-wrap gap-3">
+      <form method="post" action="{{ url_for('online.hand_in', exam_id=exam.id) }}">{{ csrf() }}<button class="btn btn-ink btn-lg">Hand in</button></form>
+      <a class="btn btn-outline btn-lg" href="{{ url_for('online.write', exam_id=exam.id) }}">Keep writing</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

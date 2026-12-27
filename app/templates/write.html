@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_parts.html" import csrf, number %}
+{% block title %}{{ exam.title }} | GradeWise{% endblock %}
+{% block content %}
+<form method="post" class="exam-writing" id="exam" data-total="{{ exam.questions|length }}">
+  {{ csrf() }}
+  <div class="container desk">
+    <div class="exam-head">
+      <h1>{{ exam.title }}</h1>
+      {% if exam.instructions %}<p class="lead keep-lines">{{ exam.instructions }}</p>{% endif %}
+    </div>
+    <ol class="paper">
+      {% for question in exam.questions %}
+      <li class="sheet">
+        <div class="sheet-body">
+          <h2 class="question keep-lines" id="question-{{ question.id }}"><span class="question-number">{{ question.position }}.</span> {{ question.prompt }}</h2>
+          <textarea class="ruled" name="answer-{{ question.id }}" aria-labelledby="question-{{ question.id }}" rows="{{ 14 if question.type == 'essay' else 3 }}" maxlength="{{ max_letters[question.type] }}">
+{{ answers.get(question.id, "") }}</textarea>
+        </div>
+        <div class="sheet-margin"><p class="max-marks"><strong>{{ number(question.max_marks) }}</strong> {{ "mark" if question.max_marks == 1 else "marks" }}</p></div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  <div class="writing-bar">
+    <div class="container">
+      <p class="progress-text" data-progress hidden></p>
+      <p class="save-state" data-state role="status"></p>
+      <button class="btn btn-outline" data-save>Save</button>
+      <button class="btn btn-ink" name="next" value="check">Check and hand in</button>
+    </div>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/write.js') }}" defer></script>{% endblock %}

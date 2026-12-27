@@ -89,6 +89,10 @@ class Exam(db.Model):
     def total_marks(self) -> float:
         return sum(question.max_marks for question in self.questions)
 
+    @property
+    def can_change(self) -> bool:
+        return self.status == "draft" and not self.submissions
+
 
 class Question(db.Model):
     __tablename__ = "questions"
@@ -159,6 +163,12 @@ class Submission(db.Model):
     student = db.relationship("User", back_populates="submissions", foreign_keys=[student_id])
     submitted_by = db.relationship("User", foreign_keys=[submitted_by_id])
     answers = db.relationship("Answer", back_populates="submission", cascade="all, delete-orphan")
+
+    def hand_in(self, by: User) -> None:
+        """Finish the exam. After this, the answers cannot change."""
+        self.status = "submitted"
+        self.submitted_by = by
+        self.submitted_at = now()
 
 
 class Answer(db.Model):

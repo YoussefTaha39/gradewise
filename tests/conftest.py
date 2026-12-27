@@ -1,0 +1,44 @@
+"""Things that several test files use. pytest finds this file by itself."""
+
+import pytest
+from website import PASSWORD, log_in
+
+from app import create_app
+from app.commands import fill_demo
+from app.extensions import db
+
+
+@pytest.fixture
+def app():
+    app = create_app(
+        {
+            "TESTING": True,
+            "SECRET_KEY": "only-for-tests",
+            "SQLALCHEMY_DATABASE_URI": "sqlite://",
+            "WTF_CSRF_ENABLED": False,
+            "TEACHER_CODE": "staff-room",
+        }
+    )
+    with app.app_context():
+        db.create_all()
+        fill_demo(PASSWORD)
+    return app
+
+
+@pytest.fixture
+def client(app):
+    return app.test_client()
+
+
+@pytest.fixture
+def teacher(app):
+    client = app.test_client()
+    log_in(client, "teacher")
+    return client
+
+
+@pytest.fixture
+def student(app):
+    client = app.test_client()
+    log_in(client, "student")
+    return client

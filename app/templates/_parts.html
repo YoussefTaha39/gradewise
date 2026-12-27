@@ -12,7 +12,21 @@
 
 {% macro count(value, word) %}{{ value }} {{ word }}{{ "" if value == 1 else "s" }}{% endmacro %}
 
-{% macro field(item, hint="", autocomplete="") %}
+{% macro choice(item) %}
+<fieldset class="role-choice">
+  <legend>{{ item.label.text }}</legend>
+  {% for option in item %}<div>{{ option }}{{ option.label }}</div>{% endfor %}
+  {% if item.errors %}<p class="field-error">{{ item.errors[0] }}</p>{% endif %}
+</fieldset>
+{% endmacro %}
+
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro status(value) %}<span class="status status-{{ value }}">{{ value|capitalize }}</span>{% endmacro %}
+
+{% macro moment(value) %}<time datetime="{{ value.isoformat() }}" data-local>{{ value.strftime("%d %b %Y, %H:%M") }} UTC</time>{% endmacro %}
+
+{% macro field(item, hint="", autocomplete="off", rows=0, step="") %}
 <div class="field">
   {{ item.label }}
   {% if hint %}<p class="field-hint" id="{{ item.id }}-hint">{{ hint }}</p>{% endif %}
@@ -20,6 +34,8 @@
   {% if hint %}{% set _ = notes.append(item.id ~ "-hint") %}{% endif %}
   {% if item.errors %}{% set _ = notes.append(item.id ~ "-error") %}{% endif %}
   {% set extra = {"class": "form-control" ~ (" is-invalid" if item.errors else ""), "autocomplete": autocomplete} %}
+  {% if rows %}{% set _ = extra.update({"rows": rows}) %}{% endif %}
+  {% if step %}{% set _ = extra.update({"type": "number", "step": step, "min": step, "max": 100}) %}{% endif %}
   {% if notes %}{% set _ = extra.update({"aria-describedby": notes|join(" ")}) %}{% endif %}
   {% if item.errors %}{% set _ = extra.update({"aria-invalid": "true"}) %}{% endif %}
   {{ item(**extra) }}
