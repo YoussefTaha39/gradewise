@@ -1,4 +1,4 @@
-"""Tests for text preparation. They fail until src/gradewise/preprocessing/text.py is written."""
+"""Tests for text preparation."""
 
 import pytest
 
@@ -29,6 +29,7 @@ def test_simplify_uses_lowercase():
         ("It doesn’t melt", "it does not melt"),
         ("It can't melt", "it can not melt"),
         ("It won't melt", "it will not melt"),
+        ("It cannot melt", "it can not melt"),
         ("It never melts", "it never melts"),
     ],
 )

@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** step 1 is done. Step 2 is next.
+**Status:** steps 1 and 2 are done. Step 3 is next.
 
 ## Overview
 
@@ -76,14 +76,16 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `notebooks/02_text_preprocessing.ipynb`, `src/gradewise/preprocessing/text.py`, `src/gradewise/schema.py`
 
-- [ ] Write one cleaning function and test it
-- [ ] Show the same answer before and after cleaning
-- [ ] Show the tokens for one answer
-- [ ] Agree on the request and result format in `schema.py`
+- [x] Write one cleaning function and test it
+- [x] Show the same answer before and after cleaning
+- [x] Show the tokens for one answer
+- [x] Agree on the request and result format in `schema.py`
 
 **Done when:** Tests pass and "not" is never removed.
 
 **Keep for the discussion:** Before-and-after example and the two token lists.
+
+**Documentation:** [steps/step-02.md](steps/step-02.md)
 
 ### Step 3: Try reading handwriting
 
@@ -317,7 +319,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Step 1 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 and 2 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

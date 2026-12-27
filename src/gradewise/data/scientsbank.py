@@ -17,18 +17,13 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 
+from gradewise.schema import LABELS  # noqa: F401 (also used as scientsbank.LABELS)
+
 VERSION = "5157c69f914e8c581045c03e98f96398d40a91b8"
 URL = f"https://raw.githubusercontent.com/myrosia/semeval-2013-task7/{VERSION}/semeval-5way.zip"
 SHA256 = "57c14e5c260d8cfd774f3fb954985d94bcfa3407029bfe585179650b907dbf9b"
 DEFAULT_PATH = Path(__file__).resolve().parents[3] / "data/raw/scientsbank/semeval-5way.zip"
 
-LABELS = [
-    "correct",
-    "contradictory",
-    "partially_correct_incomplete",
-    "irrelevant",
-    "non_domain",
-]
 FOLDERS = {
     "train": "train",
     "test_ua": "test-unseen-answers",
