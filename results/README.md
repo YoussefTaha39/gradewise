@@ -10,3 +10,7 @@ Every result added here must state:
 | Step | Model | Split | Metric | Score | Baseline |
 |---|---|---|---|---|---|
 | 3 | TrOCR base handwritten, one line per image | Our 6 photos, 3 writers | Character Error Rate, lower is better | 4% | 22% (full photo) |
+| 4 | TF-IDF, answer only, Logistic Regression | Validation | Macro-F1 | 0.254 | 0.110 (majority class) |
+| 4 | TF-IDF, answer only, SVM | Validation | Macro-F1 | 0.260 | 0.110 (majority class) |
+| 4 | TF-IDF with reference, Logistic Regression | Validation | Macro-F1 | 0.277 | 0.110 (majority class) |
+| 4 | TF-IDF with reference, SVM | Validation | Macro-F1 | 0.351 | 0.110 (majority class) |

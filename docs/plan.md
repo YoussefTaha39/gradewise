@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 3 are done. Step 4 is next.
+**Status:** steps 1 to 4 are done. Step 5 is next.
 
 ## Overview
 
@@ -110,13 +110,15 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `notebooks/04_short_answer_models.ipynb`, `src/gradewise/short_answer/baseline.py`, `src/gradewise/evaluation/metrics.py`
 
-- [ ] Majority-class baseline
-- [ ] TF-IDF with Logistic Regression and SVM
-- [ ] Macro-F1, checked on a small example by hand
+- [x] Majority-class baseline
+- [x] TF-IDF with Logistic Regression and SVM
+- [x] Macro-F1, checked on a small example by hand
 
 **Done when:** Validation scores for each baseline are in `results/README.md`.
 
 **Keep for the discussion:** The Macro-F1 calculation and the baseline table.
+
+**Documentation:** [steps/step-04.md](steps/step-04.md)
 
 ### Step 5: Add Sentence-BERT
 
@@ -321,7 +323,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 3 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 4 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |
