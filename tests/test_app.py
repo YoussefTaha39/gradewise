@@ -4,48 +4,14 @@ import csv
 from pathlib import Path
 
 import pytest
+from website import PASSWORD, log_in, sign_up
 
 from app import create_app, examples
 from app.auth import safe_next
-from app.commands import fill_demo
 from app.extensions import db
 from app.models import Exam, User
 
 ROOT = Path(__file__).resolve().parents[1]
-PASSWORD = "a-long-password"
-
-
-@pytest.fixture
-def app():
-    app = create_app(
-        {
-            "TESTING": True,
-            "SECRET_KEY": "only-for-tests",
-            "SQLALCHEMY_DATABASE_URI": "sqlite://",
-            "WTF_CSRF_ENABLED": False,
-            "TEACHER_CODE": "staff-room",
-        }
-    )
-    with app.app_context():
-        db.create_all()
-        fill_demo(PASSWORD)
-    return app
-
-
-@pytest.fixture
-def client(app):
-    return app.test_client()
-
-
-def log_in(client, role, password=PASSWORD, **options):
-    data = {"email": f"{role}@gradewise.test", "password": password}
-    return client.post("/login", data=data, **options)
-
-
-def sign_up(client, **changes):
-    data = {"role": "student", "name": "Mona", "email": "mona@example.com", "teacher_code": ""}
-    data |= {"password": PASSWORD, "repeat": PASSWORD} | changes
-    return client.post("/signup", data=data)
 
 
 def count_users(app):

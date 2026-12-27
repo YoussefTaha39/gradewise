@@ -1,6 +1,6 @@
 # System architecture
 
-**Status:** the short-answer engine, the feedback, the database and the login exist in code ([steps 1 to 9](steps/)). The rest is planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
+**Status:** the short-answer engine, the feedback, the database, the login and online exams exist in code ([steps 1 to 10](steps/)). The rest is planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
 
 ## Components
 
@@ -38,7 +38,7 @@ The teacher chooses a mode when creating the exam.
 |---|---|---|
 | 1 | Student logs in and opens the exam | Teacher selects the student and question |
 | 2 | Student types answers, which are saved as drafts | Teacher uploads one photo per answer |
-| 3 | Student submits, or time runs out | System reads the text and the teacher confirms it |
+| 3 | Student hands in, or the teacher closes the exam | System reads the text and the teacher confirms it |
 | 4 | Grading starts | Grading starts |
 | 5 | Teacher approves or changes the grade | Teacher approves or changes the grade |
 | 6 | Student sees the approved grade and feedback | Student sees them online, or the teacher shares them |

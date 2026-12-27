@@ -177,6 +177,53 @@ a { text-underline-offset: 0.2em; }
 .booklet .handwriting { font-size: 1.4rem; line-height: 1; }
 .booklet > p { margin: auto 0 0; }
 
+/* Creating exams */
+.narrow { max-width: 52rem; }
+.title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 1.5rem; }
+.title-row h1 { margin: 0; }
+.form-sheet { padding: 2rem clamp(1.1rem, 4vw, 2.25rem); display: grid; gap: 1.6rem; }
+.marks-field { max-width: 9rem; }
+.form-sheet:has(input[value="online"]:checked) .only-paper { display: none; }
+.only-paper { margin-top: -1rem; }
+.concept-editor legend { float: none; font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+.concept-editor ul { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 1rem; }
+.concept-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; gap: 0.75rem; align-items: end; border-left: 5px solid var(--marker); padding-left: 0.9rem; }
+.concept-row label span { display: block; font-weight: 600; margin-bottom: 0.2rem; }
+.concept-row .btn { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.exam-actions, .exam-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.25rem; }
+.exam-actions p { margin: 0; color: #4a5a69; }
+.exam-foot { justify-content: space-between; align-items: flex-start; margin-top: 1.5rem; }
+.question-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.25rem; font-weight: 600; }
+summary { cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; font-weight: 600; }
+summary:hover { color: var(--pen-dark); }
+details form { margin-top: 0.6rem; }
+.keep-lines { white-space: pre-line; overflow-wrap: anywhere; }
+.students { margin: 2.5rem 0; }
+.students h2, .section-title { font-size: 1.6rem; margin-bottom: 0.9rem; }
+.students ul { list-style: none; margin: 0; padding: 0; }
+.students li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 2rem; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--rule); }
+.students li:last-child { border-bottom: 0; }
+.students li span { color: #4a5a69; }
+
+/* Writing an exam */
+.ruled, .written { --line: 2.1rem; font-size: 1.2rem; line-height: var(--line); color: #223f7a; background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)); }
+.ruled { display: block; width: 100%; margin-top: 1rem; padding: 0 0.35rem; border: 0; resize: none; background-attachment: local; overflow: hidden; }
+.ruled:focus-visible { outline: 3px solid var(--navy); outline-offset: 6px; }
+.paper .written { margin-top: 1rem; max-width: none; padding: 0 0.35rem; }
+.no-answer { margin-top: 1rem; color: var(--pencil); }
+.paper p.no-answer { margin-top: 1rem; }
+.writing-bar { position: sticky; bottom: 0; background: var(--navy); color: #fff; padding: 0.8rem 0; }
+.writing-bar .container { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.writing-bar p { margin: 0; }
+.progress-text { font-weight: 700; }
+.save-state { margin-right: auto !important; color: #d5e2ee; }
+.save-state.is-problem { color: var(--navy); background: var(--marker); font-weight: 700; padding: 0.15rem 0.6rem; }
+.writing-bar .btn { --bs-btn-color: #fff; --bs-btn-border-color: #fff; --bs-btn-hover-color: var(--navy); --bs-btn-hover-bg: var(--cover); --bs-btn-hover-border-color: var(--cover); }
+.writing-bar .btn-ink { --bs-btn-color: var(--navy); --bs-btn-bg: #fff; }
+.writing-bar :focus-visible { outline-color: #fff; }
+.exam-writing .desk { padding-bottom: 2.5rem; }
+.booklet .btn { margin-top: 1.25rem; }
+
 @media (min-width: 992px) {
   .hero { padding: 3.5rem 0 6rem; }
   .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; align-items: center; }
@@ -195,6 +242,12 @@ a { text-underline-offset: 0.2em; }
   .sheet-margin { padding-left: 0.4rem; padding-right: 0.4rem; }
   .sheet-actions { padding: 1rem 1.1rem; }
   .paper .sheet { grid-template-columns: minmax(0, 1fr) 4.75rem; }
+  .concept-row { grid-template-columns: minmax(0, 1fr); }
+  .concept-row .btn { justify-self: start; }
+  .writing-bar .save-state { flex: 1 0 10rem; text-align: right; margin: 0 !important; }
+  .writing-bar .save-state.is-problem { flex-basis: 100%; text-align: left; }
+  .writing-bar .btn { flex: 1 0 auto; }
+  .writing-bar .progress-text { min-width: 9rem; }
   .exam-list thead { display: none; }
   .exam-list tr { display: block; padding: 1rem 1.1rem; border-bottom: 1px solid var(--rule); }
   .exam-list tbody tr > * { display: flex; justify-content: space-between; border: 0; padding: 0.2rem 0; }

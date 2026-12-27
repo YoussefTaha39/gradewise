@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_parts.html" import number %}
+{% from "_parts.html" import moment, number %}
 {% block title %}Open exams | GradeWise{% endblock %}
 {% block content %}
 <div class="container desk">
@@ -15,7 +15,8 @@
         <div><dt>Questions</dt><dd>{{ exam.questions|length }}</dd></div>
         <div><dt>Marks</dt><dd>{{ number(exam.total_marks) }}</dd></div>
       </dl>
-      {% if exam.instructions %}<p>{{ exam.instructions }}</p>{% endif %}
+      {% if exam.instructions %}<p class="keep-lines">{{ exam.instructions }}</p>{% endif %}
+      <a class="btn btn-ink btn-lg" href="{{ url_for('online.write', exam_id=exam.id) }}">{{ "Continue writing" if exam.id in started else "Start exam" }}<span class="visually-hidden">: {{ exam.title }}</span></a>
     </li>
     {% endfor %}
   </ul>
@@ -24,6 +25,17 @@
     <h2>No open exams</h2>
     <p>When a teacher opens an online exam, it appears here.</p>
   </div>
+  {% endif %}
+
+  {% if handed_in %}
+  <section class="students">
+    <h2>Handed in</h2>
+    <ul class="sheet">
+      {% for paper in handed_in %}
+      <li><a href="{{ url_for('online.write', exam_id=paper.exam_id) }}"><strong>{{ paper.exam.title }}</strong></a> <span>Handed in {{ moment(paper.submitted_at) }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
   {% endif %}
 </div>
 {% endblock %}

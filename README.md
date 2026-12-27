@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Short answers can be graded from the command line. The [website](docs/steps/step-09.md) has accounts, login and its first pages. Online exams come next.
+> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Short answers can be graded from the command line. On the [website](docs/steps/step-10.md), teachers create exams and students answer them online. Connecting the two comes next.
 
 ## Contents
 
@@ -296,6 +296,7 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Feedback for the student from fixed sentences, after a comparison with FLAN-T5
 - [x] **Milestone A:** grading model works from the command line
 - [x] Website with a database, login for teachers and students, and its own design
+- [x] Online exams: teachers write questions and rubrics, students type, save and hand in
 - [ ] **Milestone B:** online exams work from start to finish
 - [ ] **Milestone C:** paper exams work from photos
 - [ ] **Milestone D:** essays, final evaluation and report

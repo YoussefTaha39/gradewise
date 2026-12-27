@@ -19,6 +19,7 @@ from wtforms.validators import DataRequired, EqualTo, Length, Regexp, Validation
 
 from app.extensions import db
 from app.models import User
+from app.text import clean
 
 bp = Blueprint("auth", __name__)
 
@@ -26,16 +27,12 @@ bp = Blueprint("auth", __name__)
 UNUSED_HASH = generate_password_hash("no account has this password")
 
 
-def tidy(value):
-    return value.strip() if value else value
-
-
-def tidy_email(value):
-    return value.strip().lower() if value else value
+def clean_email(value):
+    return clean(value).lower() if value else value
 
 
 class LoginForm(FlaskForm):
-    email = EmailField("Email", [DataRequired("Enter your email.")], filters=[tidy_email])
+    email = EmailField("Email", [DataRequired("Enter your email.")], filters=[clean_email])
     password = PasswordField("Password", [DataRequired("Enter your password.")])
 
 
@@ -49,7 +46,7 @@ class SignupForm(FlaskForm):
     name = StringField(
         "Full name",
         [DataRequired("Enter your name."), Length(max=120, message="Use at most 120 letters.")],
-        filters=[tidy],
+        filters=[clean],
     )
     email = EmailField(
         "Email",
@@ -58,7 +55,7 @@ class SignupForm(FlaskForm):
             Length(max=254, message="This email is too long."),
             Regexp(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", message="Write it like name@example.com."),
         ],
-        filters=[tidy_email],
+        filters=[clean_email],
     )
     password = PasswordField(
         "Password",
@@ -70,7 +67,7 @@ class SignupForm(FlaskForm):
     repeat = PasswordField(
         "Repeat the password", [EqualTo("password", message="The two passwords are different.")]
     )
-    teacher_code = StringField("Teacher code", filters=[tidy])
+    teacher_code = StringField("Teacher code", filters=[clean])
 
     def validate_email(self, field):
         if db.session.scalar(db.select(User).filter_by(email=field.data)):

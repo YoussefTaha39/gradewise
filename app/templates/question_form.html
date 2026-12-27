@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_parts.html" import choice, field %}
+{% block title %}Question {{ question.position }} | GradeWise{% endblock %}
+{% macro concept_row(name="", others="") %}
+<li class="concept-row">
+  <label><span>Concept</span><input class="form-control" name="concept" value="{{ name }}" maxlength="200" autocomplete="off"></label>
+  <label><span>Also accepted</span><input class="form-control" name="others" value="{{ others }}" maxlength="800" autocomplete="off"></label>
+  <button type="button" class="btn btn-quiet" data-remove hidden>Remove</button>
+</li>
+{% endmacro %}
+{% block content %}
+<div class="container desk narrow">
+  <a class="back" href="{{ url_for('exams.show', exam_id=exam.id) }}">{{ exam.title }}</a>
+  <h1>Question {{ question.position }}</h1>
+  <form method="post" class="sheet form-sheet" novalidate>
+    {{ form.csrf_token }}
+    {{ choice(form.type) }}
+    {{ field(form.prompt, rows=2) }}
+    <div class="marks-field">{{ field(form.max_marks, step="0.5") }}</div>
+    {{ field(form.reference_answer, hint="Write it the way a very good student would.", rows=3) }}
+    <fieldset class="concept-editor"{% if concept_error %} aria-describedby="concept-error"{% endif %}>
+      <legend>Expected concepts</legend>
+      <p class="field-hint">Use short phrases, such as <strong>ice melts</strong>. Under "Also accepted", add other ways to say it, with commas between them: <strong>turns into water, becomes liquid</strong>. Each concept counts equally.</p>
+      <ul data-concepts data-max="{{ max_concepts }}">
+        {% for item in concepts %}{{ concept_row(item.name, item.others) }}{% endfor %}
+        {% for _ in range([2 - concepts|length, 1 if concepts|length < max_concepts else 0]|max) %}{{ concept_row() }}{% endfor %}
+      </ul>
+      {% if concept_error %}<p class="field-error" id="concept-error">{{ concept_error }}</p>{% endif %}
+      <button type="button" class="btn btn-quiet" data-add hidden>Add concept</button>
+    </fieldset>
+    <div class="d-flex flex-wrap gap-3">
+      <button class="btn btn-ink btn-lg">Save question</button>
+      {% if is_new %}<button class="btn btn-outline btn-lg" name="next" value="another">Save and add another</button>{% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/concepts.js') }}" defer></script>{% endblock %}
