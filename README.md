@@ -249,6 +249,7 @@ The Python files describe their job, input and output. Their code is added step 
 
 - [x] Design and file structure
 - [x] Short-answer data loaded and checked
+- [x] Text cleaning and shared grading format
 - [ ] **Milestone A:** grading model works from the command line
 - [ ] **Milestone B:** online exams work from start to finish
 - [ ] **Milestone C:** paper exams work from photos
