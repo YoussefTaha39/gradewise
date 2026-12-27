@@ -27,7 +27,7 @@ flowchart TD
 | Photo-to-text service | Clean the photo, find lines, read handwriting ([details](photo_to_text.md)) | OpenCV, docTR, TrOCR |
 | Short-answer engine | Classify correctness, check concepts, suggest marks | DistilBERT encoder, spaCy, scikit-learn |
 | Essay engine | Extract features, predict a score | spaCy, Sentence Transformers, XGBoost |
-| Feedback generator | Turn covered and missing concepts into text | FLAN-T5 encoder-decoder |
+| Feedback generator | Turn covered and missing concepts into text | Fixed sentences; FLAN-T5 can be switched on |
 | Database | Store users, exams, answers and grade reviews | PostgreSQL, Flask-SQLAlchemy |
 
 ## Exam modes

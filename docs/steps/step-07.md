@@ -100,6 +100,22 @@ Three of these swap two things: wood and stone, salt and water, copper and plast
 
 **The concept check misses new wordings.** It did not find "salt is left" in "leaving the salt", or "circuit is broken" in "a gap in the circuit". A teacher can add these wordings to the rubric.
 
+### A second test on new questions
+
+In step 8 we wrote 6 more questions with 24 answers. The code, the rule and the warnings were not changed afterwards, so this test is fairer than the first one.
+
+| Check | First 24 | New 24 |
+|---|---|---|
+| Labels as expected | 14 | 13 |
+| Concepts as expected | 51 of 56 | 51 of 56 |
+| Marks exactly as expected | 14 | 11 |
+| Average difference in marks | 0.35 | 0.40 |
+| Contradictory answers recognized | 2 of 6 | 1 of 6 |
+| Contradictory answers that got marks | 4 | 4 |
+| Of those, with a warning | 4 | 4 |
+
+The results are close, and the warnings again caught every contradictory answer that got marks. The weakness is the same too: "Your mass decreases but your weight stays the same" got 1.5 of 3 marks, although it is the wrong way round. "Idk" got half a mark, also with a warning.
+
 ## Why we made these choices
 
 **Why use both a label and concepts?** They fail in different ways. The label understands different wordings but misses swapped facts. The rubric notices swapped facts but misses new wordings.
@@ -114,7 +130,7 @@ Three of these swap two things: wood and stone, salt and water, copper and plast
 
 - Claude wrote the questions and the answers. Real answers from students are messier. The team should add its own.
 - The first version of the concept check was right 48 of 56 times. We fixed a mistake that these samples showed us, so 51 of 56 is a little too kind. On 14 other sentences it was right 13 times.
-- We added two of the warnings after reading these results, so "all four were warned" is not proof that it always works.
+- We added two of the warnings after reading these results, so "all four were warned" was not a fair test. The new questions above are fairer, but there are only four such answers there too.
 - We found one rounding error of our own while checking the marks: 1.75 became 1.5 instead of 2. It is fixed and has a test.
 
 ## How to run it
@@ -128,7 +144,7 @@ python scripts/grade_example.py --question melting --answer "It becomes liquid."
 python scripts/grade_example.py --samples
 ```
 
-**Expected output:** `98 passed`, then 14 of 24 labels, 51 of 56 concepts and 7 warnings for the samples.
+**Expected output:** all tests pass. For the first set of samples, 14 of 24 labels, 51 of 56 concepts and 7 warnings. For the second set, 13 of 24, 51 of 56 and 8.
 
 ## Questions to practise
 

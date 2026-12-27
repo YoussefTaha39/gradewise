@@ -84,3 +84,91 @@
     - {text: "The water was evaporated, leaving the salt.", label: correct, covers: [1, 2]}
     - {text: "Evaporate it.", label: partially_correct_incomplete, covers: [1]}
     - {text: "The salt evaporates and the water is left.", label: contradictory, covers: []}
+
+# Second set, written in step 8 after the matching code was finished. Nothing was changed to fit it.
+
+- id: rust
+  set: 2
+  question: What does iron need in order to rust?
+  reference_answer: Iron rusts when it is in contact with both water and oxygen.
+  max_marks: 2
+  concepts:
+    - water | moisture | wet
+    - oxygen | air
+  answers:
+    - {text: "It needs oxygen and water.", label: correct, covers: [1, 2]}
+    - {text: "Iron rusts when it gets wet.", label: partially_correct_incomplete, covers: [1]}
+    - {text: "Iron rusts only in a dry place with no air.", label: contradictory, covers: []}
+    - {text: "Iron is a strong metal used in buildings.", label: irrelevant, covers: []}
+
+- id: shadow
+  set: 2
+  question: How is a shadow formed?
+  reference_answer: Light travels in straight lines, and a shadow forms where an object blocks the light.
+  max_marks: 2
+  concepts:
+    - light travels in straight lines | light moves in a straight line
+    - object blocks the light | light is blocked | light cannot pass through
+  answers:
+    - {text: "Light moves in a straight line, and when something blocks the light there is a dark area behind it.", label: correct, covers: [1, 2]}
+    - {text: "A solid object stops the light from getting through.", label: partially_correct_incomplete, covers: [2]}
+    - {text: "A shadow forms when light passes through an object.", label: contradictory, covers: []}
+    - {text: "My shadow follows me when I walk.", label: irrelevant, covers: []}
+
+- id: condensation
+  set: 2
+  question: Why do drops of water appear on the outside of a cold glass?
+  reference_answer: Water vapor in the air cools when it touches the cold glass and condenses into liquid water.
+  max_marks: 3
+  concepts:
+    - water vapor in the air | vapor from the air | moisture in the air
+    - vapor cools | loses heat | gets colder
+    - condenses | turns into liquid | becomes liquid
+  answers:
+    - {text: "Moisture in the air gets colder near the glass and condenses.", label: correct, covers: [1, 2, 3]}
+    - {text: "The vapor condenses on the glass.", label: partially_correct_incomplete, covers: [3]}
+    - {text: "The water leaks out through the glass.", label: contradictory, covers: []}
+    - {text: "Cold drinks taste better.", label: irrelevant, covers: []}
+
+- id: mass
+  set: 2
+  question: What happens to your mass and your weight when you go from the Earth to the Moon?
+  reference_answer: Your mass stays the same, but your weight decreases because gravity is weaker on the Moon.
+  max_marks: 3
+  concepts:
+    - mass stays the same | mass does not change | mass is constant
+    - weight decreases | weight is less | you weigh less
+    - gravity is weaker | less gravity | lower gravity
+  answers:
+    - {text: "Mass does not change but you weigh less because there is less gravity.", label: correct, covers: [1, 2, 3]}
+    - {text: "Your weight decreases.", label: partially_correct_incomplete, covers: [2]}
+    - {text: "Your mass decreases but your weight stays the same.", label: contradictory, covers: []}
+    - {text: "Astronauts travel to the Moon in a rocket.", label: irrelevant, covers: []}
+
+- id: sound
+  set: 2
+  question: Why can we not hear sound in space?
+  reference_answer: Sound needs particles to travel through, and there are no particles in space.
+  max_marks: 2
+  concepts:
+    - sound needs a medium | sound needs particles | sound needs something to travel through
+    - no particles in space | space is empty | no air in space | space is a vacuum
+  answers:
+    - {text: "Space is a vacuum and sound needs a medium.", label: correct, covers: [1, 2]}
+    - {text: "Because there is no air in space.", label: partially_correct_incomplete, covers: [2]}
+    - {text: "Sound travels faster in space because it is empty.", label: contradictory, covers: [2]}
+    - {text: "Idk", label: non_domain, covers: []}
+
+- id: foodchain
+  set: 2
+  question: What would happen to the foxes if all the rabbits died, and why?
+  reference_answer: The number of foxes would fall because they would have less food.
+  max_marks: 2
+  concepts:
+    - foxes decrease | fewer foxes | foxes die | number of foxes falls
+    - less food | nothing to eat | no food | foxes eat rabbits
+  answers:
+    - {text: "Foxes eat rabbits, so many foxes would die.", label: correct, covers: [1, 2]}
+    - {text: "There would be fewer foxes.", label: partially_correct_incomplete, covers: [1]}
+    - {text: "The foxes would increase because the rabbits are gone.", label: contradictory, covers: []}
+    - {text: "Rabbits have long ears.", label: irrelevant, covers: []}
