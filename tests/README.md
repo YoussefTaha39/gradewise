@@ -11,6 +11,7 @@ Tests are added in the same step as the code they check. Run them with `pytest`.
 | `test_metrics.py` | 4 | Scores match small examples worked out by hand |
 | `test_baseline.py` | 4 | A negation is noticed, a blank answer is accepted, and a simple pattern is learned |
 | `test_embeddings.py` | 5 | Texts keep their order, and equal answers have similarity 1 |
+| `test_encoder.py` | 6 | The student's answer is never cut, rare labels weigh more, and a saved model gives the same labels |
 | `test_marks.py` | 7 | Marks stay between 0 and the maximum |
 | `test_app.py` | 9 to 13 | Login, submission, review and upload pages |
 | `test_handwriting.py` | 12 | Blurred photos are rejected; lines keep their order |

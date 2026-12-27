@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md) and [Sentence-BERT](docs/steps/step-05.md) are done. DistilBERT, feedback and the website are not built yet.
+> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md) and [DistilBERT](docs/steps/step-06.md) are done. Marks, feedback and the website are not built yet.
 
 ## Contents
 
@@ -147,7 +147,20 @@ The files are not stored in this repository. See [data/README.md](data/README.md
 | Essays | Quadratic Weighted Kappa | Mean Absolute Error, Pearson correlation |
 | Feedback | Factual accuracy, scored with written rules | Coverage of missing concepts |
 
-Every model will be compared with a baseline on the same held-out test data. For feedback, the baseline is a fixed sentence template. Results will be published here once the experiments have run.
+Every model will be compared with a baseline on the same held-out test data. For feedback, the baseline is a fixed sentence template.
+
+### Results so far
+
+Short answers, on 681 validation answers to questions the models never saw:
+
+| Model | Macro-F1 | Accuracy |
+|---|---|---|
+| Majority class | 0.110 | 0.380 |
+| Sentence-BERT with an SVM | 0.332 | 0.367 |
+| DistilBERT, best setup, average of 3 runs | 0.316 | 0.448 |
+| **TF-IDF with the reference answer and an SVM** | **0.351** | 0.432 |
+
+DistilBERT did not beat the baseline, mainly because it does not recognize contradictions. [Step 6](docs/steps/step-06.md) explains why. The final test tables have not been used yet.
 
 ## Tools
 
@@ -156,7 +169,7 @@ Every model will be compared with a baseline on the same held-out test data. For
 | Data and charts | pandas, NumPy, Matplotlib, Seaborn, Jupyter |
 | Photo to text | OpenCV, docTR, TrOCR |
 | NLP | spaCy, Sentence Transformers |
-| Transformers | Hugging Face Transformers, PyTorch, Accelerate |
+| Transformers | Hugging Face Transformers, PyTorch |
 | Machine learning | scikit-learn, XGBoost, joblib |
 | Web application | Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF, Bootstrap |
 | Database | PostgreSQL |
@@ -253,6 +266,7 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Handwriting trial: 4% character errors on six single-line photos
 - [x] Baselines: Macro-F1 of 0.351 on new validation questions
 - [x] Sentence-BERT: 0.332, a tie with the best baseline
+- [x] DistilBERT: 0.316 on average, below the best baseline
 - [ ] **Milestone A:** grading model works from the command line
 - [ ] **Milestone B:** online exams work from start to finish
 - [ ] **Milestone C:** paper exams work from photos
