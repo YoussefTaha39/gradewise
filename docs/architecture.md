@@ -12,16 +12,18 @@ flowchart LR
     W --> R{Question type}
     R -->|Short answer| SA[Short-answer engine]
     R -->|Essay| ES[Essay engine]
-    SA --> G[Suggested grade and feedback]
+    SA --> G[Suggested grade]
     ES --> G
-    G --> W
+    G --> FB[Feedback generator]
+    FB --> W
 ```
 
 | Component | Responsibility | Planned tools |
 |---|---|---|
 | Web app | Login, exam setup, submission, teacher review | Flask, Flask-Login, Flask-WTF, Bootstrap |
-| Short-answer engine | Classify correctness, check concepts, suggest marks | spaCy, Sentence Transformers, scikit-learn |
+| Short-answer engine | Classify correctness, check concepts, suggest marks | DistilBERT encoder, spaCy, scikit-learn |
 | Essay engine | Extract features, predict a score | spaCy, Sentence Transformers, XGBoost |
+| Feedback generator | Turn covered and missing concepts into text | FLAN-T5 encoder-decoder |
 | Database | Store users, exams, answers and grade reviews | PostgreSQL, Flask-SQLAlchemy |
 
 The grading engines stay separate from the web app. They can then be tested from a notebook or script, and the demo does not depend on the website working.

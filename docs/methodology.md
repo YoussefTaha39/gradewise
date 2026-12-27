@@ -18,10 +18,14 @@ flowchart LR
     A[Student answer] --> P[Preprocess]
     B[Reference answer] --> P
     P --> E[TF-IDF or Sentence-BERT]
-    E --> F[Similarity features]
-    F --> C[Classifier]
+    E --> F[Logistic Regression or SVM]
+    P --> T[DistilBERT encoder]
+    F --> C[Correctness label]
+    T --> C
     C --> M[Rubric and concept check]
-    M --> G[Suggested marks and feedback]
+    M --> G[Suggested marks]
+    M --> D[FLAN-T5 encoder-decoder]
+    D --> H[Feedback text]
 ```
 
 | Technique | Role | Why it is considered |
@@ -30,9 +34,55 @@ flowchart LR
 | Sentence-BERT (`all-MiniLM-L6-v2`) | Semantic representation | Can match paraphrases that share few words |
 | Cosine similarity | One input feature | Compares an answer with its reference |
 | Logistic Regression or SVM | Correctness classifier | Quick to train on about 5,000 examples |
+| DistilBERT, fine-tuned | Main correctness classifier | Attention can link words across both answers |
 | Concept matching | Partial marks and feedback | Shows which expected ideas are missing |
 
 Similarity is never used as the grade by itself. "The current increases" and "the current does not increase" look alike to many embedding models but deserve different marks.
+
+## Transformers
+
+### Encoder: understanding the answer
+
+DistilBERT receives the two texts as one sequence:
+
+```text
+[CLS] reference answer [SEP] student answer [SEP]
+```
+
+1. The tokenizer splits the text into word pieces and maps them to token IDs.
+2. Self-attention gives every token a vector that depends on all the others, in both answers.
+3. A classification layer on the first token's vector produces five scores, one per label.
+4. Softmax turns the scores into probabilities.
+
+Sentence-BERT is also a Transformer encoder, but it reads each answer separately and compares the two vectors afterwards. DistilBERT reads them together, which should help with negation and contradiction. This is a hypothesis to test, not a result.
+
+### Decoder: writing the feedback
+
+FLAN-T5 is an encoder-decoder model. Its encoder reads a prompt with the question, covered concepts and missing concepts. Its decoder then generates the feedback one token at a time:
+
+- **Masked self-attention** looks only at tokens already generated.
+- **Cross-attention** looks back at the encoded prompt.
+
+It is used with a prompt instead of fine-tuning because SciEntsBank and ASAP-AES contain no feedback text to train on.
+
+### Why these models
+
+| Choice | Alternative | Reason |
+|---|---|---|
+| DistilBERT | BERT base | Smaller and faster, so experiments are cheaper |
+| FLAN-T5 small | A decoder-only model such as GPT-2 | Trained to follow instructions, and shows cross-attention |
+| Separate models | One generative model that also grades | A label can be measured against human labels; free text is harder to check |
+
+### Experiments
+
+| Question | Runs to compare | Kept the same |
+|---|---|---|
+| Does fine-tuning help? | TF-IDF, Sentence-BERT with a classifier, DistilBERT | Splits and metric |
+| Does the question text help? | DistilBERT with and without the question | Model and training settings |
+| Does beam search help? | `num_beams` 1 and 4 | Prompt and test cases |
+| Is generated feedback better than a template? | FLAN-T5, fixed template | Test cases and scoring rules |
+
+Settings are in [configs/models.yaml](../configs/models.yaml).
 
 ## Essays
 
@@ -42,6 +92,8 @@ Similarity is never used as the grade by itself. "The current increases" and "th
 | Linguistic | Word count, sentence statistics, vocabulary |
 | Rubric | Content relevance, concept coverage |
 
+Sentence-BERT `all-MiniLM-L6-v2` cuts off text after 256 word pieces. Longer essays will be split into chunks and their vectors averaged.
+
 An XGBoost regressor will be compared with a simpler regression baseline. Scores will be normalized per prompt because each ASAP-AES prompt has its own range.
 
 ## Evaluation
@@ -50,6 +102,7 @@ An XGBoost regressor will be compared with a simpler regression baseline. Scores
 |---|---|---|
 | Short answers | Macro-F1, precision, recall, accuracy | Macro-F1 gives rare classes equal weight |
 | Essays | MAE, Quadratic Weighted Kappa, Pearson correlation | Measure error size and agreement with human markers |
+| Feedback | Factual accuracy and concept coverage, scored with written rules | Fluent text can still be wrong |
 | Workflow | Teacher override rate, processing time | Show whether the tool is practical |
 
 Rules for a fair result:
@@ -67,5 +120,6 @@ Rules for a fair result:
 |---|---|
 | A similar but wrong answer scores well | Add concept checks and teacher review |
 | Datasets contain school-level answers, not university exams | State the limit; collect a small teacher-graded sample if possible |
+| The decoder invents facts or concepts | Limit the prompt to checked concepts; fall back to the template |
 | Human scores are inconsistent | Report agreement limits |
 | The suggested grade is wrong or unfair | Never finalize a grade without a teacher |
