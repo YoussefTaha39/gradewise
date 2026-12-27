@@ -71,6 +71,13 @@ def train_majority(train: pd.DataFrame) -> DummyClassifier:
     return DummyClassifier(strategy="most_frequent").fit(train, train["label"])
 
 
+def choose_settings(pipeline, search: dict, data, train: pd.DataFrame, seed: int) -> GridSearchCV:
+    """Try every setting on five folds of the training data, with each question in one fold only."""
+    folds = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=seed)
+    grid = GridSearchCV(pipeline, search, scoring=make_scorer(macro_f1), cv=folds)
+    return grid.fit(data, train["label"], groups=train["question_id"])
+
+
 def train_tfidf(
     train: pd.DataFrame, model: str = "svm", use_reference: bool = True, seed: int = 42
 ) -> GridSearchCV:
@@ -80,6 +87,4 @@ def train_tfidf(
         "svm": LinearSVC(random_state=seed),
     }
     pipeline = Pipeline([("features", AnswerFeatures(use_reference)), ("model", models[model])])
-    folds = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=seed)
-    search = GridSearchCV(pipeline, SEARCH, scoring=make_scorer(macro_f1), cv=folds)
-    return search.fit(train, train["label"], groups=train["question_id"])
+    return choose_settings(pipeline, SEARCH, train, train, seed)

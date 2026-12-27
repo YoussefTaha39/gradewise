@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: early development.** The data, text cleaning, handwriting trial and [baseline models](docs/steps/step-04.md) are done. The Transformer models and the website are not built yet.
+> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md) and [Sentence-BERT](docs/steps/step-05.md) are done. DistilBERT, feedback and the website are not built yet.
 
 ## Contents
 
@@ -252,6 +252,7 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Text cleaning and shared grading format
 - [x] Handwriting trial: 4% character errors on six single-line photos
 - [x] Baselines: Macro-F1 of 0.351 on new validation questions
+- [x] Sentence-BERT: 0.332, a tie with the best baseline
 - [ ] **Milestone A:** grading model works from the command line
 - [ ] **Milestone B:** online exams work from start to finish
 - [ ] **Milestone C:** paper exams work from photos

@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 4 are done. Step 5 is next.
+**Status:** steps 1 to 5 are done. Step 6 is next.
 
 ## Overview
 
@@ -126,13 +126,15 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `notebooks/04_short_answer_models.ipynb`, `src/gradewise/short_answer/embeddings.py`
 
-- [ ] Create embeddings for both answers
-- [ ] Train the same classifiers on them
-- [ ] Compare with TF-IDF on the same data
+- [x] Create embeddings for both answers
+- [x] Train the same classifiers on them
+- [x] Compare with TF-IDF on the same data
 
 **Done when:** The comparison table has a Sentence-BERT row.
 
 **Keep for the discussion:** An embedding's shape and one similarity score explained.
+
+**Documentation:** [steps/step-05.md](steps/step-05.md)
 
 ### Step 6: Fine-tune the Transformer encoder
 
@@ -323,7 +325,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 4 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 5 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

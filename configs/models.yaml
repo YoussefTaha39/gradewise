@@ -1,5 +1,5 @@
 # Model configuration (planned starting values, not tuned results).
-# No code reads this file yet. Tune on validation data only, never on a test split.
+# Read with gradewise.config.load_settings. Never tune on a test split.
 
 seed: 42
 
