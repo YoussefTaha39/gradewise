@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_parts.html" import count, number %}
+{% block title %}{{ exam.title }} | GradeWise{% endblock %}
+{% block content %}
+<div class="container desk">
+  <a class="back" href="{{ url_for('pages.teacher') }}">All exams</a>
+  <div class="exam-head">
+    <h1>{{ exam.title }}</h1>
+    <p><span class="status status-{{ exam.status }}">{{ exam.status|capitalize }}</span> {{ "Students answer online." if exam.mode == "online" else "Students answer on paper." }} {{ count(exam.questions|length, "question") }}, {{ number(exam.total_marks) }} marks in total.</p>
+    {% if exam.instructions %}<p>{{ exam.instructions }}</p>{% endif %}
+  </div>
+  <ol class="paper">
+    {% for question in exam.questions %}
+    <li class="sheet">
+      <div class="sheet-body">
+        <h2 class="question"><span class="question-number">{{ question.position }}.</span> {{ question.prompt }}</h2>
+        <h3>Reference answer</h3>
+        <p>{{ question.reference_answer }}</p>
+        {% if question.criteria %}
+        <h3>Expected concepts</h3>
+        <ul class="rubric">
+          {% for concept in question.criteria %}
+          <li><strong>{{ concept.name }}</strong>{% if concept.other_wordings %} <span>also accepted: {{ concept.other_wordings|join(", ") }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      <div class="sheet-margin"><p class="max-marks"><strong>{{ number(question.max_marks) }}</strong> {{ "mark" if question.max_marks == 1 else "marks" }}</p></div>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endblock %}

@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Short answers can be graded from the command line. The website is not built yet.
+> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Short answers can be graded from the command line. The [website](docs/steps/step-09.md) has accounts, login and its first pages. Online exams come next.
 
 ## Contents
 
@@ -222,7 +222,17 @@ python scripts/grade_example.py --list
 python scripts/grade_example.py --question melting --answer "It becomes liquid."
 ```
 
-The website is not built yet.
+**6. Open the website**
+
+PostgreSQL must be installed and running.
+
+```bash
+python -m flask --app app setup      # once: creates the database and your private .env file
+python -m flask --app app add-demo   # once: adds a demo teacher, a demo student and two exams
+python -m flask --app app run
+```
+
+Then open http://127.0.0.1:5000. [Step 9](docs/steps/step-09.md) explains the accounts and the teacher code.
 
 ## Expected output
 
@@ -285,6 +295,7 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Marks from the label and the rubric, with warnings for the teacher
 - [x] Feedback for the student from fixed sentences, after a comparison with FLAN-T5
 - [x] **Milestone A:** grading model works from the command line
+- [x] Website with a database, login for teachers and students, and its own design
 - [ ] **Milestone B:** online exams work from start to finish
 - [ ] **Milestone C:** paper exams work from photos
 - [ ] **Milestone D:** essays, final evaluation and report

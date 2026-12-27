@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_parts.html" import number %}
+{% block title %}Open exams | GradeWise{% endblock %}
+{% block content %}
+<div class="container desk">
+  <h1>Open exams</h1>
+  {% if exams %}
+  <ul class="booklets">
+    {% for exam in exams %}
+    <li class="booklet">
+      <h2>{{ exam.title }}</h2>
+      <dl>
+        <div><dt>Name</dt><dd class="handwriting">{{ current_user.name }}</dd></div>
+        <div><dt>Teacher</dt><dd>{{ exam.teacher.name }}</dd></div>
+        <div><dt>Questions</dt><dd>{{ exam.questions|length }}</dd></div>
+        <div><dt>Marks</dt><dd>{{ number(exam.total_marks) }}</dd></div>
+      </dl>
+      {% if exam.instructions %}<p>{{ exam.instructions }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="sheet empty">
+    <h2>No open exams</h2>
+    <p>When a teacher opens an online exam, it appears here.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

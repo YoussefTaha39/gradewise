@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | GradeWise{% endblock %}
+{% block content %}
+<div class="container desk">
+  <div class="sheet empty">
+    <h1>{{ title }}</h1>
+    <p>{{ text }}</p>
+    <a class="btn btn-ink" href="{{ url_for('pages.desk') if current_user.is_authenticated else url_for('pages.home') }}">{{ "Back to your exams" if current_user.is_authenticated else "Back to the front page" }}</a>
+  </div>
+</div>
+{% endblock %}

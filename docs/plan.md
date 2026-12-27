@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 8 are done. Step 9 is next.
+**Status:** steps 1 to 9 are done. Step 10 is next.
 
 ## Overview
 
@@ -195,15 +195,17 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Goal:** Have a running site with accounts.
 
-**Files:** `app/__init__.py`, `app/models.py`, `app/auth.py`, `.env.example`
+**Files:** `app/__init__.py`, `app/models.py`, `app/auth.py`, `app/pages.py`, `app/commands.py`, `app/templates/`, `app/static/`, `.env.example`
 
-- [ ] Create the PostgreSQL tables
-- [ ] Teacher and student login
-- [ ] Shared page layout with Bootstrap
+- [x] Create the PostgreSQL tables
+- [x] Teacher and student login
+- [x] Shared page layout with Bootstrap
 
 **Done when:** A teacher and a student can log in and see different pages.
 
 **Keep for the discussion:** The database tables and how they connect.
+
+**Documentation:** [steps/step-09.md](steps/step-09.md)
 
 ### Step 10: Build online exams
 
@@ -332,7 +334,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 8 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 9 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |
