@@ -1,0 +1,28 @@
+{# Parts that several pages use. #}
+
+{% macro mark(value, total, kind) %}
+<div class="grade grade-{{ kind }}">
+  <svg class="grade-ring" viewBox="0 0 100 84" aria-hidden="true"><path pathLength="100" d="M63 9C38 1 9 14 7 41c-2 25 24 37 48 35 24-2 41-17 38-40C90 14 66 4 41 9"/></svg>
+  <span class="grade-value">{{ value }}</span>
+  <span class="grade-total">of {{ total }}</span>
+</div>
+{% endmacro %}
+
+{% macro number(value) %}{{ "%g"|format(value) }}{% endmacro %}
+
+{% macro count(value, word) %}{{ value }} {{ word }}{{ "" if value == 1 else "s" }}{% endmacro %}
+
+{% macro field(item, hint="", autocomplete="") %}
+<div class="field">
+  {{ item.label }}
+  {% if hint %}<p class="field-hint" id="{{ item.id }}-hint">{{ hint }}</p>{% endif %}
+  {% set notes = [] %}
+  {% if hint %}{% set _ = notes.append(item.id ~ "-hint") %}{% endif %}
+  {% if item.errors %}{% set _ = notes.append(item.id ~ "-error") %}{% endif %}
+  {% set extra = {"class": "form-control" ~ (" is-invalid" if item.errors else ""), "autocomplete": autocomplete} %}
+  {% if notes %}{% set _ = extra.update({"aria-describedby": notes|join(" ")}) %}{% endif %}
+  {% if item.errors %}{% set _ = extra.update({"aria-invalid": "true"}) %}{% endif %}
+  {{ item(**extra) }}
+  {% if item.errors %}<p class="field-error" id="{{ item.id }}-error">{{ item.errors[0] }}</p>{% endif %}
+</div>
+{% endmacro %}

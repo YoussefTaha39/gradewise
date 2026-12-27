@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_parts.html" import mark %}
+{% block title %}GradeWise: marks for written exam answers{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>Suggested in pencil. Decided in ink.</h1>
+      <p class="lead">GradeWise reads written exam answers and pencils in a mark, using your reference answer and your rubric. Nothing is final until a teacher approves it.</p>
+      <div class="d-flex flex-wrap gap-3">
+        {% if current_user.is_authenticated %}
+          <a class="btn btn-ink btn-lg" href="{{ url_for('pages.desk') }}">Open your exams</a>
+        {% else %}
+          <a class="btn btn-ink btn-lg" href="{{ url_for('auth.signup') }}">Create account</a>
+          <a class="btn btn-outline btn-lg" href="{{ url_for('auth.login') }}">Log in</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs" role="group" aria-label="Choose an answer to mark" hidden>
+        {% for answer in examples.ANSWERS %}
+          <button type="button" class="demo-tab" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-show="{{ loop.index0 }}">Student {{ loop.index }}</button>
+        {% endfor %}
+      </div>
+      {% for answer in examples.ANSWERS %}
+      <article class="sheet demo-sheet" data-sheet data-marks="{{ answer.marks }}" data-max="{{ examples.MAX_MARKS }}"{% if not loop.first %} hidden{% endif %}>
+        <div class="sheet-body">
+          <h2 class="question">{{ examples.QUESTION }}</h2>
+          <p class="handwriting">{{ answer.text }}</p>
+          <ul class="concepts">
+            {% for name in answer.covered %}<li class="is-covered">{{ name }} <span>covered</span></li>{% endfor %}
+            {% for name in answer.missing %}<li class="is-missing">{{ name }} <span>missing</span></li>{% endfor %}
+          </ul>
+          <p class="feedback"><strong>For the student:</strong> {{ answer.feedback }}</p>
+        </div>
+        <div class="sheet-margin">{{ mark(answer.marks, examples.MAX_MARKS, "pencil") }}</div>
+        <div class="sheet-actions" hidden>
+          <div class="stepper" role="group" aria-label="Change the mark">
+            <button type="button" data-step="-0.5" aria-label="Half a mark less">−</button>
+            <button type="button" data-step="0.5" aria-label="Half a mark more">+</button>
+          </div>
+          <button type="button" class="btn btn-pen" data-approve>Approve {{ answer.marks }} of {{ examples.MAX_MARKS }}</button>
+          <p class="demo-status" role="status">Suggested by GradeWise</p>
+        </div>
+      </article>
+      {% endfor %}
+      <p class="demo-note">Try it: you are the teacher. These are real suggestions from our model.</p>
+    </div>
+  </div>
+</section>
+
+<section class="disagree">
+  <div class="container">
+    <div class="disagree-intro">
+      <h2>It gets things wrong, and tells you where to look</h2>
+      <p>Two checks read every answer. A language model compares it with your reference answer, and the rubric check looks for the concepts you expect. When they disagree, you see a warning next to the mark.</p>
+      <p>These wrong answers were given marks in our own tests. Each one came with its warning.</p>
+    </div>
+    <ul class="warned">
+      {% for item in examples.WARNINGS %}
+      <li>
+        <p class="handwriting">{{ item.text }}</p>
+        <p class="warned-mark">{{ item.marks }}</p>
+        <p class="warning-note">{{ item.warning }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/demo.js') }}" defer></script>{% endblock %}

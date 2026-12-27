@@ -1,6 +1,6 @@
 # System architecture
 
-**Status: planned design.** None of these components exists in code yet. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
+**Status:** the short-answer engine, the feedback, the database and the login exist in code ([steps 1 to 9](steps/)). The rest is planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
 
 ## Components
 
@@ -67,9 +67,9 @@ erDiagram
 | Users | Name, email, password hash, role (teacher or student) |
 | Exams | Teacher, mode (online or paper), title, instructions, status, dates |
 | Questions | Exam, type, prompt, maximum marks, reference answer |
-| Rubric criteria | Question, description, marks, expected concepts |
+| Rubric criteria | Question, one expected concept with its accepted wordings. All concepts count equally |
 | Submissions | Student, exam, status, who submitted it (student or teacher), time |
-| Answers | Submission, question, final answer text, text read from the photo (paper only), predicted score, feedback |
+| Answers | Submission, question, final answer text, text read from the photo (paper only), label, suggested marks, concepts, feedback, warning |
 | Answer images (paper only) | Answer, file location, page order, quality result |
 | Grade reviews | Answer, suggested score, teacher's score, reviewer, time |
 

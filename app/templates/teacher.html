@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_parts.html" import count, number %}
+{% block title %}Your exams | GradeWise{% endblock %}
+{% block content %}
+<div class="container desk">
+  <h1>Your exams</h1>
+  {% if exams %}
+  <div class="sheet exam-list">
+    <table class="table">
+      <thead><tr><th scope="col">Exam</th><th scope="col">Taken</th><th scope="col">Status</th><th scope="col" class="num">Questions</th><th scope="col" class="num">Handed in</th><th scope="col" class="num marks-col">Marks</th></tr></thead>
+      <tbody>
+        {% for exam in exams %}
+        <tr>
+          <th scope="row"><a href="{{ url_for('pages.exam', exam_id=exam.id) }}">{{ exam.title }}</a></th>
+          <td data-label="Taken">{{ "Online" if exam.mode == "online" else "On paper" }}</td>
+          <td data-label="Status"><span class="status status-{{ exam.status }}">{{ exam.status|capitalize }}</span></td>
+          <td data-label="Questions" class="num">{{ exam.questions|length }}</td>
+          <td data-label="Handed in" class="num">{{ exam.submissions|selectattr("status", "equalto", "submitted")|list|length }}</td>
+          <td data-label="Marks" class="num marks-col">{{ number(exam.total_marks) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="sheet empty">
+    <h2>No exams yet</h2>
+    <p>Your exams will be listed here, with their questions, rubrics and how many students have handed in.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

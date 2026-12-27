@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_parts.html" import field %}
+{% block title %}Create account | GradeWise{% endblock %}
+{% block content %}
+<div class="container cover-page">
+  <div class="cover">
+    <h1>Create account</h1>
+    <form method="post" class="cover-label" novalidate>
+      {{ form.csrf_token }}
+      <fieldset class="role-choice">
+        <legend>{{ form.role.label.text }}</legend>
+        {% for option in form.role %}
+        <div>{{ option }}{{ option.label }}</div>
+        {% endfor %}
+      </fieldset>
+      <div class="teacher-only">
+        {{ field(form.teacher_code, hint="Only teachers need this. It comes from the person who runs GradeWise.", autocomplete="off") }}
+      </div>
+      {{ field(form.name, autocomplete="name") }}
+      {{ field(form.email, autocomplete="email") }}
+      {{ field(form.password, hint="At least 8 characters.", autocomplete="new-password") }}
+      {{ field(form.repeat, autocomplete="new-password") }}
+      <button class="btn btn-ink btn-lg">Create account</button>
+    </form>
+    <p class="cover-foot">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}

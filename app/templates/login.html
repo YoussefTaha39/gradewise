@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_parts.html" import field %}
+{% block title %}Log in | GradeWise{% endblock %}
+{% block content %}
+<div class="container cover-page">
+  <div class="cover">
+    <h1>Log in</h1>
+    <form method="post" class="cover-label" novalidate>
+      {{ form.csrf_token }}
+      {{ field(form.email, autocomplete="email") }}
+      {{ field(form.password, autocomplete="current-password") }}
+      <button class="btn btn-ink btn-lg">Log in</button>
+    </form>
+    <p class="cover-foot">No account yet? <a href="{{ url_for('auth.signup') }}">Create one</a></p>
+  </div>
+</div>
+{% endblock %}
