@@ -5,3 +5,4 @@ Majority class,0.11,0.38,,
 "DistilBERT without question, average of 3",0.309,0.455,0.29,0.326
 "DistilBERT with question, average of 3",0.262,0.414,0.246,0.271
 "DistilBERT balanced labels, average of 3",0.316,0.448,0.308,0.33
+"DistilBERT NLI start, average of 3",0.383,0.524,0.371,0.395

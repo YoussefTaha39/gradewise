@@ -122,7 +122,7 @@ flowchart TD
 | Part | Model | Job | How it is used |
 |---|---|---|---|
 | Encoder and decoder | [TrOCR](https://huggingface.co/microsoft/trocr-base-handwritten), about 0.3B parameters | Read each line of handwriting | Pretrained on English handwriting |
-| Encoder | [DistilBERT](https://huggingface.co/distilbert/distilbert-base-uncased), 67M parameters | Understand the answer and predict its label | Fine-tuned on SciEntsBank |
+| Encoder | [DistilBERT](https://huggingface.co/distilbert/distilbert-base-uncased), 67M parameters | Understand the answer and predict its label | Trained on NLI, then fine-tuned on SciEntsBank |
 | Encoder and decoder | [FLAN-T5 small](https://huggingface.co/google/flan-t5-small), 77M parameters | Generate feedback one token at a time | Pretrained, guided by a prompt |
 
 The feedback decoder never sets the grade. Generated text can contain mistakes, so marks come only from the classifier, the rubric and the teacher. Settings are in [configs/models.yaml](configs/models.yaml).
@@ -157,10 +157,11 @@ Short answers, on 681 validation answers to questions the models never saw:
 |---|---|---|
 | Majority class | 0.110 | 0.380 |
 | Sentence-BERT with an SVM | 0.332 | 0.367 |
-| DistilBERT, best setup, average of 3 runs | 0.316 | 0.448 |
-| **TF-IDF with the reference answer and an SVM** | **0.351** | 0.432 |
+| DistilBERT, average of 3 runs | 0.309 | 0.455 |
+| TF-IDF with the reference answer and an SVM | 0.351 | 0.432 |
+| **DistilBERT that first learned contradiction (NLI), average of 3 runs** | **0.383** | **0.524** |
 
-DistilBERT did not beat the baseline, mainly because it does not recognize contradictions. [Step 6](docs/steps/step-06.md) explains why. The final test tables have not been used yet.
+A plain DistilBERT did not recognize contradictions and lost to TF-IDF. Starting from a version trained on Natural Language Inference fixed part of the problem, and it accepts about half as many contradictory answers as TF-IDF. The lead over TF-IDF is small and still has to be confirmed. [Step 6](docs/steps/step-06.md) has the details. The final test tables have not been used yet.
 
 ## Tools
 
@@ -266,7 +267,7 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Handwriting trial: 4% character errors on six single-line photos
 - [x] Baselines: Macro-F1 of 0.351 on new validation questions
 - [x] Sentence-BERT: 0.332, a tie with the best baseline
-- [x] DistilBERT: 0.316 on average, below the best baseline
+- [x] DistilBERT: 0.383 on average when it starts from a contradiction model, our best grader so far
 - [ ] **Milestone A:** grading model works from the command line
 - [ ] **Milestone B:** online exams work from start to finish
 - [ ] **Milestone C:** paper exams work from photos

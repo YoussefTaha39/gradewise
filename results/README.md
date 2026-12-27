@@ -21,3 +21,4 @@ Every result added here must state:
 | 6 | DistilBERT, average of 3 runs | Validation | Macro-F1 | 0.309 | 0.351 (TF-IDF with reference, SVM) |
 | 6 | DistilBERT with question, average of 3 runs | Validation | Macro-F1 | 0.262 | 0.351 (TF-IDF with reference, SVM) |
 | 6 | DistilBERT, balanced labels, average of 3 runs | Validation | Macro-F1 | 0.316 | 0.351 (TF-IDF with reference, SVM) |
+| 6 | DistilBERT, NLI start, average of 3 runs | Validation | Macro-F1 | 0.383 | 0.351 (TF-IDF with reference, SVM) |

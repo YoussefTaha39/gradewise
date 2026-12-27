@@ -11,6 +11,9 @@ embeddings:
 # Transformer encoder: predicts the correctness label
 encoder_classifier:
   model: distilbert/distilbert-base-uncased
+  # The same model, already trained to recognize contradiction between two sentences.
+  # Its page lists no license, so we use it for this experiment and do not share the result.
+  nli_model: typeform/distilbert-base-uncased-mnli
   labels:
     - correct
     - contradictory

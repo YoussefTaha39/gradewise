@@ -8,3 +8,6 @@ with question,44,0.246,0.386,3.685
 balanced labels,42,0.308,0.449,2.701
 balanced labels,43,0.309,0.438,2.704
 balanced labels,44,0.33,0.458,2.703
+NLI start,42,0.395,0.542,6.107
+NLI start,43,0.371,0.499,2.595
+NLI start,44,0.383,0.53,2.585
