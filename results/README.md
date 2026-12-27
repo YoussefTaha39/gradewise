@@ -22,4 +22,9 @@ Every result added here must state:
 | 6 | DistilBERT with question, average of 3 runs | Validation | Macro-F1 | 0.262 | 0.351 (TF-IDF with reference, SVM) |
 | 6 | DistilBERT, balanced labels, average of 3 runs | Validation | Macro-F1 | 0.316 | 0.351 (TF-IDF with reference, SVM) |
 | 6 | DistilBERT, NLI start, average of 3 runs | Validation | Macro-F1 | 0.383 | 0.351 (TF-IDF with reference, SVM) |
-| 7 | Label and rubric together | Our 24 sample answers | Average difference in marks, lower is better | 0.35 | None |
+| 7 | Label and rubric together | Our first 24 sample answers | Average difference in marks, lower is better | 0.35 | None |
+| 7 | Label and rubric together | 24 new sample answers, written after the code | Average difference in marks, lower is better | 0.40 | None |
+| 8 | FLAN-T5 small, notes prompt, greedy | Our 48 sample answers | Texts that pass all rules | 44% | 100% (template) |
+| 8 | FLAN-T5 small, notes prompt, 4 beams | Our 48 sample answers | Texts that pass all rules | 33% | 100% (template) |
+| 8 | FLAN-T5 small, rewrite prompt, greedy | Our 48 sample answers | Texts that pass all rules | 25% | 100% (template) |
+| 8 | FLAN-T5 small, rewrite prompt, 4 beams | Our 48 sample answers | Texts that pass all rules | 60% | 100% (template) |

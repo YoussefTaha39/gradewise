@@ -28,11 +28,14 @@ encoder_classifier:
 
 # Transformer encoder-decoder: writes feedback, never a grade
 feedback_generator:
+  # Step 8: FLAN-T5 passed our rules in 60% of the cases and needed 80%, so it is off.
+  enabled: false             # false: fixed sentences; true: FLAN-T5, checked by rules
   model: google/flan-t5-small
+  prompt: rewrite            # notes or rewrite, see feedback/generator.py
   fine_tuned: false          # used with a prompt; the datasets have no feedback text
   max_input_length: 512
   max_new_tokens: 80
-  num_beams: 4               # to be compared with greedy decoding (num_beams: 1)
+  num_beams: 4               # better than greedy decoding (num_beams: 1) for this prompt
   do_sample: false
 
 # Photo to text: finds lines, then reads each one

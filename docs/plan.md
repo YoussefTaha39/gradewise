@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 7 are done. Step 8 is next.
+**Status:** steps 1 to 8 are done. Step 9 is next.
 
 ## Overview
 
@@ -176,18 +176,20 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Goal:** Explain the grade in readable sentences.
 
-**Files:** `notebooks/05_feedback.ipynb`, `src/gradewise/feedback/template.py`, `src/gradewise/feedback/generator.py`
+**Files:** `notebooks/05_feedback.ipynb`, `src/gradewise/feedback/template.py`, `src/gradewise/feedback/generator.py`, `src/gradewise/feedback/rules.py`
 
-- [ ] Write the template version first
-- [ ] Write the FLAN-T5 prompt
-- [ ] Compare greedy decoding with beam search
-- [ ] Score both versions with the same written rules
+- [x] Write the template version first
+- [x] Write the FLAN-T5 prompt
+- [x] Compare greedy decoding with beam search
+- [x] Score both versions with the same written rules
 
 **Done when:** Feedback works, and the template is used if generation fails.
 
 **Keep for the discussion:** How the decoder produces text one token at a time.
 
-> **Milestone A:** the grading model works from the command line.
+**Documentation:** [steps/step-08.md](steps/step-08.md)
+
+> **Milestone A, reached:** the grading model works from the command line.
 
 ### Step 9: Set up the website
 
@@ -330,7 +332,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 7 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 8 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

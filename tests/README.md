@@ -15,5 +15,6 @@ Tests are added in the same step as the code they check. Run them with `pytest`.
 | `test_concepts.py` | 7 | A negated concept is not covered; words from two statements are not joined |
 | `test_marks.py` | 7 | Marks stay between 0 and the maximum; disagreements give a warning |
 | `test_pipeline.py` | 7 | The full path works; a blank answer gets 0 |
+| `test_feedback.py` | 8 | The template passes every rule; bad generated text is replaced by the template |
 | `test_app.py` | 9 to 13 | Login, submission, review and upload pages |
 | `test_handwriting.py` | 12 | Blurred photos are rejected; lines keep their order |

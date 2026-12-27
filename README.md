@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md) and [marks](docs/steps/step-07.md) are done. Feedback and the website are not built yet.
+> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Short answers can be graded from the command line. The website is not built yet.
 
 ## Contents
 
@@ -96,13 +96,13 @@ Short answers and essays use separate engines. A short answer can be checked aga
 | 4. Grade short answers | Fine-tuned DistilBERT encoder, compared with Logistic Regression and SVM | Reads the reference and student answer together |
 | 5. Check concepts | Match the answer against the rubric | Supports partial marks |
 | 6. Score essays | XGBoost on semantic, linguistic and rubric features | Combines different kinds of evidence |
-| 7. Write feedback | FLAN-T5 encoder-decoder | Turns the checked concepts into readable sentences |
+| 7. Write feedback | Fixed sentences, compared with FLAN-T5 | Tells the student what was covered and what to review |
 
 Similarity alone never decides a grade. "The current increases" and "the current does not increase" look alike but mean the opposite. More detail is in [docs/methodology.md](docs/methodology.md).
 
 ## Transformer models
 
-GradeWise uses Transformers for three jobs: reading handwriting, understanding answers and writing feedback.
+GradeWise uses Transformers to read handwriting and to understand answers. We also tested one for writing feedback.
 
 ```mermaid
 flowchart TD
@@ -115,17 +115,17 @@ flowchart TD
     C --> D[Rubric and concept check]
     D --> E[Suggested marks]
     D --> F[Covered and missing concepts]
-    F --> H[FLAN-T5 encoder and decoder]
-    H --> I[Feedback text]
+    F --> I[Feedback from fixed sentences]
+    F -.->|Tested, switched off| H[FLAN-T5 encoder and decoder]
 ```
 
 | Part | Model | Job | How it is used |
 |---|---|---|---|
 | Encoder and decoder | [TrOCR](https://huggingface.co/microsoft/trocr-base-handwritten), about 0.3B parameters | Read each line of handwriting | Pretrained on English handwriting |
 | Encoder | [DistilBERT](https://huggingface.co/distilbert/distilbert-base-uncased), 67M parameters | Understand the answer and predict its label | Trained on NLI, then fine-tuned on SciEntsBank |
-| Encoder and decoder | [FLAN-T5 small](https://huggingface.co/google/flan-t5-small), 77M parameters | Generate feedback one token at a time | Pretrained, guided by a prompt |
+| Encoder and decoder | [FLAN-T5 small](https://huggingface.co/google/flan-t5-small), 77M parameters | Generate feedback one token at a time | Pretrained, guided by a prompt. Tested, but switched off |
 
-The feedback decoder never sets the grade. Generated text can contain mistakes, so marks come only from the classifier, the rubric and the teacher. Settings are in [configs/models.yaml](configs/models.yaml).
+FLAN-T5 is switched off because its best setup passed our feedback rules in only 60% of the cases, and we had asked for 80%. Some of its texts told students that they had explained something they had missed. [Step 8](docs/steps/step-08.md) has the details. Marks never depend on it: they come from the classifier, the rubric and the teacher. Settings are in [configs/models.yaml](configs/models.yaml).
 
 ## Datasets
 
@@ -235,6 +235,7 @@ Label:     partially_correct_incomplete
 Marks:     1 of 2 (suggested)
 Covered:   ice melts
 Missing:   particles gain energy
+Feedback:  You are on the right track. You explained this: ice melts. Review this: particles gain energy.
 ```
 
 When the model and the rubric disagree, a line starting with `Check:` tells the teacher what to look at. [Step 7](docs/steps/step-07.md) explains how the marks are calculated.
@@ -282,7 +283,8 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Sentence-BERT: 0.332, a tie with the best baseline
 - [x] DistilBERT: 0.383 on average when it starts from a contradiction model, our best grader so far
 - [x] Marks from the label and the rubric, with warnings for the teacher
-- [ ] **Milestone A:** grading model works from the command line
+- [x] Feedback for the student from fixed sentences, after a comparison with FLAN-T5
+- [x] **Milestone A:** grading model works from the command line
 - [ ] **Milestone B:** online exams work from start to finish
 - [ ] **Milestone C:** paper exams work from photos
 - [ ] **Milestone D:** essays, final evaluation and report
@@ -295,7 +297,7 @@ The Python files describe their job, input and output. Their code is added step 
 - A wrong answer can use nearly the same words as the correct one.
 - Both datasets contain school-level writing, so results may not carry over to university exams.
 - Human scores used for training may be inconsistent.
-- Generated feedback can sound right and still be wrong.
+- Feedback repeats what the grader found, so a grading mistake also appears in the feedback.
 - A suggested grade can be wrong or unfair, so a teacher must approve it.
 
 ## Team

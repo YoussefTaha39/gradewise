@@ -1,25 +1,49 @@
-question,answer,expected label,label,marks,expected concepts,found concepts,warning
-melting,The ice melts because its particles gain energy.,correct,correct,2 of 2,2,2,
-melting,It becomes liquid.,partially_correct_incomplete,partially_correct_incomplete,1 of 2,1,1,
-melting,The ice does not melt because it is too cold.,contradictory,contradictory,0 of 2,0,0,
-melting,Ice is white and slippery.,irrelevant,irrelevant,0 of 2,0,0,
-circuit,The circuit is broken so no current reaches the bulb.,correct,correct,2 of 2,2,2,
-circuit,There is a gap in the circuit and electricity can't pass.,correct,correct,1.5 of 2,2,1,
-circuit,The current stops.,partially_correct_incomplete,partially_correct_incomplete,1 of 2,1,1,
-circuit,The current flows faster through the bulb.,contradictory,contradictory,0 of 2,0,0,
-conductors,"Copper is a good conductor. Plastic does not conduct, so it keeps people safe.",correct,partially_correct_incomplete,2.5 of 3,3,3,
-conductors,Copper conducts electricity and plastic stops you getting a shock.,partially_correct_incomplete,correct,2 of 3,2,1,"The model says correct, but fewer than half of the concepts were found."
-conductors,Copper does not conduct electricity but plastic does.,contradictory,partially_correct_incomplete,1 of 3,0,0,"The answer seems to say the opposite of: copper conducts electricity. It gets marks, but no expected concept was found."
-conductors,Because copper is cheap.,irrelevant,irrelevant,0 of 3,0,0,
-photosynthesis,"Light from the sun, water and CO2.",correct,correct,3 of 3,3,3,
-photosynthesis,They need sunlite and water.,partially_correct_incomplete,correct,2 of 3,2,1,"The model says correct, but fewer than half of the concepts were found."
-photosynthesis,They take water from the soil and carbon dioxide from the air. They do not need light.,contradictory,correct,2.5 of 3,2,2,The answer seems to say the opposite of: sunlight.
-photosynthesis,Plants are green.,irrelevant,irrelevant,0 of 3,0,0,
-floating,Wood has a lower density than water and the stone has a higher density.,correct,correct,2 of 2,2,2,
-floating,The stone is denser than the water.,partially_correct_incomplete,correct,1.5 of 2,1,1,
-floating,Wood is denser than water and the stone is less dense.,contradictory,correct,1 of 2,0,0,"It gets marks, but no expected concept was found."
-floating,I do not know.,non_domain,irrelevant,0 of 2,0,0,
-separation,Boil the water and the salt stays in the pan.,correct,partially_correct_incomplete,1.5 of 2,2,2,
-separation,"The water was evaporated, leaving the salt.",correct,correct,1.5 of 2,2,1,
-separation,Evaporate it.,partially_correct_incomplete,partially_correct_incomplete,0.5 of 2,1,0,"It gets marks, but no expected concept was found."
-separation,The salt evaporates and the water is left.,contradictory,correct,1 of 2,0,0,"It gets marks, but no expected concept was found."
+set,question,answer,expected label,label,marks,expected concepts,found concepts,concepts right,concepts checked,warning,feedback
+1,melting,The ice melts because its particles gain energy.,correct,correct,2 of 2,2,2,2,2,,"Well done, your answer is correct. You explained this: ice melts and particles gain energy."
+1,melting,It becomes liquid.,partially_correct_incomplete,partially_correct_incomplete,1 of 2,1,1,2,2,,You are on the right track. You explained this: ice melts. Review this: particles gain energy.
+1,melting,The ice does not melt because it is too cold.,contradictory,contradictory,0 of 2,0,0,2,2,,Your answer does not agree with the expected answer. Review this: ice melts and particles gain energy.
+1,melting,Ice is white and slippery.,irrelevant,irrelevant,0 of 2,0,0,2,2,,Your answer does not address the question. Review this: ice melts and particles gain energy.
+1,circuit,The circuit is broken so no current reaches the bulb.,correct,correct,2 of 2,2,2,2,2,,"Well done, your answer is correct. You explained this: circuit is broken and current cannot flow."
+1,circuit,There is a gap in the circuit and electricity can't pass.,correct,correct,1.5 of 2,2,1,1,2,,You are on the right track. You explained this: current cannot flow. Review this: circuit is broken.
+1,circuit,The current stops.,partially_correct_incomplete,partially_correct_incomplete,1 of 2,1,1,2,2,,You are on the right track. You explained this: current cannot flow. Review this: circuit is broken.
+1,circuit,The current flows faster through the bulb.,contradictory,contradictory,0 of 2,0,0,2,2,,Your answer does not agree with the expected answer. Review this: circuit is broken and current cannot flow.
+1,conductors,"Copper is a good conductor. Plastic does not conduct, so it keeps people safe.",correct,partially_correct_incomplete,2.5 of 3,3,3,3,3,,"You are on the right track. You explained this: copper conducts electricity, plastic is an insulator and protects from shocks."
+1,conductors,Copper conducts electricity and plastic stops you getting a shock.,partially_correct_incomplete,correct,2 of 3,2,1,2,3,"The model says correct, but fewer than half of the concepts were found.",You are on the right track. You explained this: copper conducts electricity. Review this: plastic is an insulator and protects from shocks.
+1,conductors,Copper does not conduct electricity but plastic does.,contradictory,partially_correct_incomplete,1 of 3,0,0,3,3,"The answer seems to say the opposite of: copper conducts electricity. It gets marks, but no expected concept was found.","You are on the right track. Review this: copper conducts electricity, plastic is an insulator and protects from shocks."
+1,conductors,Because copper is cheap.,irrelevant,irrelevant,0 of 3,0,0,3,3,,"Your answer does not address the question. Review this: copper conducts electricity, plastic is an insulator and protects from shocks."
+1,photosynthesis,"Light from the sun, water and CO2.",correct,correct,3 of 3,3,3,3,3,,"Well done, your answer is correct. You explained this: sunlight, water and carbon dioxide."
+1,photosynthesis,They need sunlite and water.,partially_correct_incomplete,correct,2 of 3,2,1,2,3,"The model says correct, but fewer than half of the concepts were found.",You are on the right track. You explained this: water. Review this: sunlight and carbon dioxide.
+1,photosynthesis,They take water from the soil and carbon dioxide from the air. They do not need light.,contradictory,correct,2.5 of 3,2,2,3,3,The answer seems to say the opposite of: sunlight.,You are on the right track. You explained this: water and carbon dioxide. Review this: sunlight.
+1,photosynthesis,Plants are green.,irrelevant,irrelevant,0 of 3,0,0,3,3,,"Your answer does not address the question. Review this: sunlight, water and carbon dioxide."
+1,floating,Wood has a lower density than water and the stone has a higher density.,correct,correct,2 of 2,2,2,2,2,,"Well done, your answer is correct. You explained this: wood is less dense and stone is denser."
+1,floating,The stone is denser than the water.,partially_correct_incomplete,correct,1.5 of 2,1,1,2,2,,You are on the right track. You explained this: stone is denser. Review this: wood is less dense.
+1,floating,Wood is denser than water and the stone is less dense.,contradictory,correct,1 of 2,0,0,2,2,"It gets marks, but no expected concept was found.",You are on the right track. Review this: wood is less dense and stone is denser.
+1,floating,I do not know.,non_domain,irrelevant,0 of 2,0,0,2,2,,Your answer does not address the question. Review this: wood is less dense and stone is denser.
+1,separation,Boil the water and the salt stays in the pan.,correct,partially_correct_incomplete,1.5 of 2,2,2,2,2,,You are on the right track. You explained this: water evaporates and salt is left.
+1,separation,"The water was evaporated, leaving the salt.",correct,correct,1.5 of 2,2,1,1,2,,You are on the right track. You explained this: water evaporates. Review this: salt is left.
+1,separation,Evaporate it.,partially_correct_incomplete,partially_correct_incomplete,0.5 of 2,1,0,1,2,"It gets marks, but no expected concept was found.",You are on the right track. Review this: water evaporates and salt is left.
+1,separation,The salt evaporates and the water is left.,contradictory,correct,1 of 2,0,0,2,2,"It gets marks, but no expected concept was found.",You are on the right track. Review this: water evaporates and salt is left.
+2,rust,It needs oxygen and water.,correct,correct,2 of 2,2,2,2,2,,"Well done, your answer is correct. You explained this: water and oxygen."
+2,rust,Iron rusts when it gets wet.,partially_correct_incomplete,irrelevant,0 of 2,1,1,2,2,"The model says irrelevant, but at least half of the concepts were found.",Your answer does not address the question. You explained this: water. Review this: oxygen.
+2,rust,Iron rusts only in a dry place with no air.,contradictory,irrelevant,0 of 2,0,0,2,2,,Your answer does not address the question. Review this: water and oxygen.
+2,rust,Iron is a strong metal used in buildings.,irrelevant,irrelevant,0 of 2,0,0,2,2,,Your answer does not address the question. Review this: water and oxygen.
+2,shadow,"Light moves in a straight line, and when something blocks the light there is a dark area behind it.",correct,correct,1.5 of 2,2,1,1,2,,You are on the right track. You explained this: light travels in straight lines. Review this: object blocks the light.
+2,shadow,A solid object stops the light from getting through.,partially_correct_incomplete,partially_correct_incomplete,0.5 of 2,1,0,1,2,"It gets marks, but no expected concept was found.",You are on the right track. Review this: light travels in straight lines and object blocks the light.
+2,shadow,A shadow forms when light passes through an object.,contradictory,partially_correct_incomplete,0.5 of 2,0,0,2,2,"The answer seems to say the opposite of: object blocks the light. It gets marks, but no expected concept was found.",You are on the right track. Review this: light travels in straight lines and object blocks the light.
+2,shadow,My shadow follows me when I walk.,irrelevant,irrelevant,0 of 2,0,0,2,2,,Your answer does not address the question. Review this: light travels in straight lines and object blocks the light.
+2,condensation,Moisture in the air gets colder near the glass and condenses.,correct,correct,3 of 3,3,3,3,3,,"Well done, your answer is correct. You explained this: water vapor in the air, vapor cools and condenses."
+2,condensation,The vapor condenses on the glass.,partially_correct_incomplete,partially_correct_incomplete,1.5 of 3,1,1,3,3,,You are on the right track. You explained this: condenses. Review this: water vapor in the air and vapor cools.
+2,condensation,The water leaks out through the glass.,contradictory,partially_correct_incomplete,1 of 3,0,0,3,3,"It gets marks, but no expected concept was found.","You are on the right track. Review this: water vapor in the air, vapor cools and condenses."
+2,condensation,Cold drinks taste better.,irrelevant,irrelevant,0 of 3,0,0,3,3,,"Your answer does not address the question. Review this: water vapor in the air, vapor cools and condenses."
+2,mass,Mass does not change but you weigh less because there is less gravity.,correct,correct,3 of 3,3,3,3,3,,"Well done, your answer is correct. You explained this: mass stays the same, weight decreases and gravity is weaker."
+2,mass,Your weight decreases.,partially_correct_incomplete,correct,2 of 3,1,1,3,3,"The model says correct, but fewer than half of the concepts were found.",You are on the right track. You explained this: weight decreases. Review this: mass stays the same and gravity is weaker.
+2,mass,Your mass decreases but your weight stays the same.,contradictory,correct,1.5 of 3,0,0,3,3,"It gets marks, but no expected concept was found.","You are on the right track. Review this: mass stays the same, weight decreases and gravity is weaker."
+2,mass,Astronauts travel to the Moon in a rocket.,irrelevant,irrelevant,0 of 3,0,0,3,3,,"Your answer does not address the question. Review this: mass stays the same, weight decreases and gravity is weaker."
+2,sound,Space is a vacuum and sound needs a medium.,correct,correct,1.5 of 2,2,1,1,2,,You are on the right track. You explained this: sound needs a medium. Review this: no particles in space.
+2,sound,Because there is no air in space.,partially_correct_incomplete,correct,1.5 of 2,1,1,2,2,,You are on the right track. You explained this: no particles in space. Review this: sound needs a medium.
+2,sound,Sound travels faster in space because it is empty.,contradictory,correct,1 of 2,1,0,1,2,"It gets marks, but no expected concept was found.",You are on the right track. Review this: sound needs a medium and no particles in space.
+2,sound,Idk,non_domain,partially_correct_incomplete,0.5 of 2,0,0,2,2,"It gets marks, but no expected concept was found.",You are on the right track. Review this: sound needs a medium and no particles in space.
+2,foodchain,"Foxes eat rabbits, so many foxes would die.",correct,partially_correct_incomplete,1 of 2,2,1,1,2,,You are on the right track. You explained this: less food. Review this: foxes decrease.
+2,foodchain,There would be fewer foxes.,partially_correct_incomplete,correct,1.5 of 2,1,1,2,2,,You are on the right track. You explained this: foxes decrease. Review this: less food.
+2,foodchain,The foxes would increase because the rabbits are gone.,contradictory,contradictory,0 of 2,0,0,2,2,,Your answer does not agree with the expected answer. Review this: foxes decrease and less food.
+2,foodchain,Rabbits have long ears.,irrelevant,irrelevant,0 of 2,0,0,2,2,,Your answer does not address the question. Review this: foxes decrease and less food.

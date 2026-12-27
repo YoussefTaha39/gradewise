@@ -44,22 +44,23 @@ def show(request: GradingRequest, result: GradingResult) -> None:
     print(f"Marks:     {result.suggested_marks:g} of {result.max_marks:g} (suggested)")
     print("Covered:  ", "; ".join(result.covered_concepts) or "-")
     print("Missing:  ", "; ".join(result.missing_concepts) or "-")
+    print("Feedback: ", result.feedback)
     if result.warning:
         print("Check:    ", result.warning)
 
 
 def grade_samples(grader: Grader, questions: dict[str, dict]) -> None:
     """Grade every sample answer and compare with what a person expects."""
-    rows, right, total = [], 0, 0
+    rows = []
     for question in questions.values():
         names = [concept.split("|")[0].strip() for concept in question["concepts"]]
         for sample in question["answers"]:
             result = grader.grade(build_request(question, sample["text"]))
             expected = {names[number - 1] for number in sample["covers"]}
-            right += sum((name in result.covered_concepts) == (name in expected) for name in names)
-            total += len(names)
+            right = sum((name in result.covered_concepts) == (name in expected) for name in names)
             rows.append(
                 {
+                    "set": question.get("set", 1),
                     "question": question["id"],
                     "answer": sample["text"],
                     "expected label": sample["label"],
@@ -67,16 +68,26 @@ def grade_samples(grader: Grader, questions: dict[str, dict]) -> None:
                     "marks": f"{result.suggested_marks:g} of {result.max_marks:g}",
                     "expected concepts": len(expected),
                     "found concepts": len(result.covered_concepts),
+                    "concepts right": right,
+                    "concepts checked": len(names),
                     "warning": result.warning,
+                    "feedback": result.feedback,
                 }
             )
     table = pd.DataFrame(rows)
     table.to_csv(ROOT / "results/07_samples.csv", index=False)
-    print(table.drop(columns="warning").to_string(index=False, max_colwidth=60))
-    same = (table["label"] == table["expected label"]).sum()
-    print(f"\nLabels as expected:   {same} of {len(table)}")
-    print(f"Concepts as expected: {right} of {total}")
-    print(f"Warnings:             {(table['warning'] != '').sum()}")
+    print(
+        table.drop(columns=["warning", "feedback", "concepts right", "concepts checked"]).to_string(
+            index=False, max_colwidth=60
+        )
+    )
+    for number, part in table.groupby("set"):
+        same = (part["label"] == part["expected label"]).sum()
+        right, checked = part["concepts right"].sum(), part["concepts checked"].sum()
+        print(f"\nSet {number}")
+        print(f"Labels as expected:   {same} of {len(part)}")
+        print(f"Concepts as expected: {right} of {checked}")
+        print(f"Warnings:             {(part['warning'] != '').sum()}")
     print("Saved in results/07_samples.csv")
 
 

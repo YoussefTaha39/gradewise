@@ -1,6 +1,6 @@
 # NLP methodology
 
-**Status: planned method.** No model has been trained and no result has been measured. Source: [project plan](GradeWise_Project_Plan.pdf), sections 5, 6, 11 and 13.
+**Status:** the short-answer method is built and measured, see [steps 1 to 8](steps/). Essays and the final evaluation are still planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 5, 6, 11 and 13.
 
 ## Preprocessing
 
@@ -24,7 +24,7 @@ flowchart LR
     T --> C
     C --> M[Rubric and concept check]
     M --> G[Suggested marks]
-    M --> D[FLAN-T5 encoder-decoder]
+    M --> D[Fixed sentences, or FLAN-T5 if switched on]
     D --> H[Feedback text]
 ```
 
@@ -54,7 +54,7 @@ DistilBERT receives the two texts as one sequence:
 3. A classification layer on the first token's vector produces five scores, one per label.
 4. Softmax turns the scores into probabilities.
 
-Sentence-BERT is also a Transformer encoder, but it reads each answer separately and compares the two vectors afterwards. DistilBERT reads them together, which should help with negation and contradiction. This is a hypothesis to test, not a result.
+Sentence-BERT is also a Transformer encoder, but it reads each answer separately and compares the two vectors afterwards. DistilBERT reads them together, which should help with negation and contradiction. In [step 6](steps/step-06.md) this was true only when DistilBERT started from a model trained to recognize contradiction.
 
 ### Decoder: writing the feedback
 
@@ -64,6 +64,8 @@ FLAN-T5 is an encoder-decoder model. Its encoder reads a prompt with the questio
 - **Cross-attention** looks back at the encoded prompt.
 
 It is used with a prompt instead of fine-tuning because SciEntsBank and ASAP-AES contain no feedback text to train on.
+
+**Result:** its best setup passed our written rules in 60% of the cases, below the 80% we had asked for. GradeWise therefore uses fixed sentences, and FLAN-T5 stays as an experiment. See [step 8](steps/step-08.md).
 
 ### Why these models
 

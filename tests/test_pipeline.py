@@ -34,6 +34,7 @@ def test_label_and_concepts_become_marks():
     assert result.suggested_marks == 1.5
     assert result.covered_concepts == ("ice melts",)
     assert result.missing_concepts == ("gain energy",)
+    assert "Review this: gain energy." in result.feedback
     assert model.asked["student_answer"].tolist() == ["The ice melts."]
 
 
