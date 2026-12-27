@@ -14,3 +14,7 @@ Every result added here must state:
 | 4 | TF-IDF, answer only, SVM | Validation | Macro-F1 | 0.260 | 0.110 (majority class) |
 | 4 | TF-IDF with reference, Logistic Regression | Validation | Macro-F1 | 0.277 | 0.110 (majority class) |
 | 4 | TF-IDF with reference, SVM | Validation | Macro-F1 | 0.351 | 0.110 (majority class) |
+| 5 | Sentence-BERT answer only, Logistic Regression | Validation | Macro-F1 | 0.305 | 0.351 (TF-IDF with reference, SVM) |
+| 5 | Sentence-BERT answer only, SVM | Validation | Macro-F1 | 0.332 | 0.351 (TF-IDF with reference, SVM) |
+| 5 | Sentence-BERT with reference, Logistic Regression | Validation | Macro-F1 | 0.299 | 0.351 (TF-IDF with reference, SVM) |
+| 5 | Sentence-BERT with reference, SVM | Validation | Macro-F1 | 0.286 | 0.351 (TF-IDF with reference, SVM) |
