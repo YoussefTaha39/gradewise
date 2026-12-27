@@ -95,7 +95,7 @@ Similarity alone never decides a grade. "The current increases" and "the current
 GradeWise uses Transformers for three jobs: reading handwriting, understanding answers and writing feedback.
 
 ```mermaid
-flowchart LR
+flowchart TD
     P[Answer photo] --> Q[TrOCR encoder and decoder]
     Q --> A[Student answer text]
     R[Reference answer] --> B[DistilBERT encoder]

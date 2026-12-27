@@ -7,7 +7,7 @@ Students write their answers on paper. The teacher photographs the answers and u
 ## Steps
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Teacher uploads photo] --> B[Check quality]
     B -->|Unclear| A
     B -->|Clear| C[Clean and straighten]

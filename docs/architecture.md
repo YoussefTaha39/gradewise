@@ -5,7 +5,7 @@
 ## Components
 
 ```mermaid
-flowchart LR
+flowchart TD
     T[Teacher] --> W[Flask web app]
     S[Student paper] -->|Photographed| T
     W <--> DB[(PostgreSQL)]
