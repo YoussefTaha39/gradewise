@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "_parts.html" import count, csrf, mark, moment, number %}
+{% block title %}{{ paper.student.name }}, {{ exam.title }} | GradeWise{% endblock %}
+{% block content %}
+<div class="container desk" id="review" data-count="{{ paper.answers|length }}">
+  <a class="back" href="{{ url_for('exams.show', exam_id=exam.id) }}">{{ exam.title }}</a>
+  <div class="exam-head">
+    <h1>{{ paper.student.name }}</h1>
+    <p>Handed in {{ moment(paper.submitted_at) }}{% if paper.submitted_by_id != paper.student_id %}, when the exam closed{% endif %}.
+      <span data-marked>{{ paper.marked_count }}</span> of {{ count(paper.answers|length, "answer") }} marked,
+      <strong class="in-ink"><span data-total>{{ number(paper.final_marks) }}</span> of {{ number(exam.total_marks) }}</strong> so far.</p>
+  </div>
+  {% if paper.waiting_count %}
+  <div class="grading-note"><p>{{ problem or "Some answers have no suggested mark yet." }} You can mark them by hand, or go back to the exam and ask for suggestions.</p></div>
+  {% endif %}
+  <ol class="paper">
+    {% for answer in paper.answers_in_order %}
+    {% set question = answer.question %}
+    {% set review = answer.review %}
+    {% set shown = review.final_marks if review else answer.suggested_marks %}
+    <li class="sheet review-sheet" id="answer-{{ answer.id }}">
+      <div class="sheet-body">
+        <h2 class="question keep-lines"><span class="question-number">{{ question.position }}.</span> {{ question.prompt }}</h2>
+        {% if answer.text %}<p class="written keep-lines">{{ answer.text }}</p>{% else %}<p class="no-answer">No answer</p>{% endif %}
+        {% if answer.warning and answer.text %}<p class="warning-note"><strong>Look closely.</strong> {{ answer.warning }}</p>{% endif %}
+        {% if answer.covered_concepts or answer.missing_concepts %}
+        <ul class="concepts">
+          {% for name in answer.covered_concepts %}<li class="is-covered">{{ name }} <span>covered</span></li>{% endfor %}
+          {% for name in answer.missing_concepts %}<li class="is-missing">{{ name }} <span>missing</span></li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if question.reference_answer %}<p class="reference keep-lines"><strong>Reference answer:</strong> {{ question.reference_answer }}</p>{% endif %}
+      </div>
+      <div class="sheet-margin">
+        {% if shown is not none %}{{ mark(number(shown), number(question.max_marks), "ink" if review else "pencil") }}
+        {% else %}{{ mark("?", number(question.max_marks), "pencil") }}{% endif %}
+      </div>
+      <form method="post" class="sheet-actions decision" action="{{ url_for('review.decide', exam_id=exam.id, submission_id=paper.id, answer_id=answer.id) }}"
+            data-decision data-approved="{{ 'yes' if review else '' }}" data-max="{{ number(question.max_marks) }}"
+            data-suggested="{{ number(answer.suggested_marks) if answer.suggested_marks is not none else '' }}">
+        {{ csrf() }}
+        <div class="feedback-field">
+          <label for="feedback-{{ answer.id }}">Feedback for the student</label>
+          <textarea class="form-control" id="feedback-{{ answer.id }}" name="feedback" rows="2" maxlength="2000">
+{{ review.comment if review else answer.feedback }}</textarea>
+          <p class="feedback-hint" data-hint hidden>You changed the mark. Check that this feedback still fits.</p>
+        </div>
+        <div class="decision-row">
+          <label class="visually-hidden" for="marks-{{ answer.id }}">Marks for question {{ question.position }}</label>
+          <div class="stepper">
+            <button type="button" data-step="-0.5" aria-label="Half a mark less" hidden>−</button>
+            <input id="marks-{{ answer.id }}" name="marks" type="number" step="0.5" min="0" max="{{ number(question.max_marks) }}" required value="{{ number(shown) if shown is not none else '' }}">
+            <button type="button" data-step="0.5" aria-label="Half a mark more" hidden>+</button>
+          </div>
+          <button class="btn btn-pen" data-approve>{{ "Save change" if review else "Approve" }}</button>
+          <p class="demo-status" data-status role="status">
+            {%- if review -%}
+              Approved by you{% if review.suggested_marks is not none and review.suggested_marks != review.final_marks %}. GradeWise suggested {{ number(review.suggested_marks) }}{% endif %}
+            {%- elif shown is not none -%}Suggested by GradeWise
+            {%- elif question.type == "essay" -%}Essays have no suggestion yet. Enter your mark
+            {%- else -%}No suggestion yet{%- endif -%}
+          </p>
+        </div>
+      </form>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="exam-foot">
+    {% if next_paper %}<a class="btn btn-ink btn-lg" href="{{ url_for('review.paper', exam_id=exam.id, submission_id=next_paper.id) }}">Next student: {{ next_paper.student.name }}</a>
+    {% else %}<a class="btn btn-ink btn-lg" href="{{ url_for('exams.show', exam_id=exam.id) }}">Back to the exam</a>{% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/review.js') }}" defer></script>{% endblock %}

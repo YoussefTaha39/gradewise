@@ -3,7 +3,8 @@
 Input:  settings from .env
 Output: the website, started with `flask --app app run`
 
-The website does not load the grading models, so it starts quickly.
+The grading model is loaded in the background when the first exam is handed in (see grading.py),
+so the website starts quickly.
 """
 
 import os
@@ -55,12 +56,18 @@ def create_app(settings: dict | None = None) -> Flask:
     csrf.init_app(app)
     login_manager.init_app(app)
 
-    from app import auth, exams, online, pages
+    from app import auth, exams, online, pages, review
+    from app.grading import GradingDesk
+
+    app.extensions["grading"] = GradingDesk(
+        app, app.config.get("GRADER"), app.config.get("GRADE_IN_BACKGROUND", True)
+    )
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(pages.bp)
     app.register_blueprint(exams.bp)
     app.register_blueprint(online.bp)
+    app.register_blueprint(review.bp)
     add_error_pages(app)
 
     @app.after_request

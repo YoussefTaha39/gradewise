@@ -209,7 +209,7 @@ details form { margin-top: 0.6rem; }
 .ruled, .written { --line: 2.1rem; font-size: 1.2rem; line-height: var(--line); color: #223f7a; background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)); }
 .ruled { display: block; width: 100%; margin-top: 1rem; padding: 0 0.35rem; border: 0; resize: none; background-attachment: local; overflow: hidden; }
 .ruled:focus-visible { outline: 3px solid var(--navy); outline-offset: 6px; }
-.paper .written { margin-top: 1rem; max-width: none; padding: 0 0.35rem; }
+.paper .written { margin-top: 1rem; max-width: none; padding: 0 0.35rem 1px; }
 .no-answer { margin-top: 1rem; color: var(--pencil); }
 .paper p.no-answer { margin-top: 1rem; }
 .writing-bar { position: sticky; bottom: 0; background: var(--navy); color: #fff; padding: 0.8rem 0; }
@@ -223,6 +223,30 @@ details form { margin-top: 0.6rem; }
 .writing-bar :focus-visible { outline-color: #fff; }
 .exam-writing .desk { padding-bottom: 2.5rem; }
 .booklet .btn { margin-top: 1.25rem; }
+
+/* Marking */
+.in-ink { color: var(--pen); }
+.grading-note { background: var(--cover); padding: 0.9rem 1.25rem; margin-bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.grading-note p { margin: 0; }
+.students li .paper-marks { margin-left: auto; }
+.students li .paper-marks + span { min-width: 17rem; text-align: right; }
+.override { margin: 0.9rem 0 0; color: #4a5a69; }
+.total { font-size: 1.35rem; }
+.paper .teacher-note { margin-top: 1rem; }
+.review-sheet { grid-template-columns: minmax(0, 1fr) 8.5rem !important; scroll-margin-top: 1rem; }
+.review-sheet .written, .review-sheet .no-answer { margin-bottom: 1rem; }
+.review-sheet .warning-note { background: #fdeef0; padding: 0.6rem 0.9rem; margin-bottom: 1rem; max-width: none; }
+.review-sheet .reference { color: #4a5a69; }
+.decision { display: grid; gap: 0.9rem; }
+.feedback-field textarea { field-sizing: content; min-height: 4.4rem; }
+.feedback-field label { font-weight: 700; margin-bottom: 0.2rem; }
+.feedback-hint { background: var(--marker); padding: 0.2rem 0.6rem; margin-top: 0.4rem !important; width: fit-content; }
+.decision-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.decision-row .demo-status { flex-basis: auto; }
+.stepper input { width: 4.2rem; height: 2.75rem; border: 2px solid var(--navy); text-align: center; font-weight: 700; color: var(--navy); font-size: 1.1rem; appearance: textfield; }
+.stepper input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.stepper button:not([hidden]) + input { border-left-width: 1px; border-right-width: 1px; }
+.btn:disabled { opacity: 0.55; }
 
 @media (min-width: 992px) {
   .hero { padding: 3.5rem 0 6rem; }
@@ -242,6 +266,12 @@ details form { margin-top: 0.6rem; }
   .sheet-margin { padding-left: 0.4rem; padding-right: 0.4rem; }
   .sheet-actions { padding: 1rem 1.1rem; }
   .paper .sheet { grid-template-columns: minmax(0, 1fr) 4.75rem; }
+  .paper .grade { width: 4.2rem; height: 3.8rem; }
+  .paper .grade-value { font-size: 1.8rem; }
+  .paper .grade-total { font-size: 0.95rem; }
+  .paper .sheet-margin:has(.grade) { padding-left: 0.1rem; padding-right: 0.1rem; }
+  .review-sheet { grid-template-columns: minmax(0, 1fr) 4.75rem !important; }
+  .students li .paper-marks + span { min-width: 0; text-align: left; flex-basis: 100%; }
   .concept-row { grid-template-columns: minmax(0, 1fr); }
   .concept-row .btn { justify-self: start; }
   .writing-bar .save-state { flex: 1 0 10rem; text-align: right; margin: 0 !important; }

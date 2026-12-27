@@ -32,7 +32,7 @@
     <h2>Handed in</h2>
     <ul class="sheet">
       {% for paper in handed_in %}
-      <li><a href="{{ url_for('online.write', exam_id=paper.exam_id) }}"><strong>{{ paper.exam.title }}</strong></a> <span>Handed in {{ moment(paper.submitted_at) }}</span></li>
+      <li><a href="{{ url_for('online.write', exam_id=paper.exam_id) }}"><strong>{{ paper.exam.title }}</strong></a> {% if paper.is_released %}<span class="paper-marks"><strong class="in-ink">{{ number(paper.final_marks) }} of {{ number(paper.exam.total_marks) }}</strong></span>{% else %}<span>Waiting for your marks</span>{% endif %} <span>Handed in {{ moment(paper.submitted_at) }}</span></li>
       {% endfor %}
     </ul>
   </section>

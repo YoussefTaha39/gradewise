@@ -13,6 +13,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.auth import role_required
 from app.extensions import db
+from app.grading import desk
 from app.models import Answer, Exam, Submission
 from app.text import clean
 
@@ -75,8 +76,14 @@ def write(exam_id: int):
     if submission is None:
         flash("This exam is closed.")
         return redirect(url_for("pages.student"))
+    # Marks and feedback reach the page only when they are released.
+    released = submission.answers if submission.is_released else []
     return render_template(
-        "handed_in.html", exam=exam, submission=submission, answers=texts(submission)
+        "handed_in.html",
+        exam=exam,
+        submission=submission,
+        answers=texts(submission),
+        reviews={answer.question_id: answer.review for answer in released},
     )
 
 
@@ -124,5 +131,6 @@ def hand_in(exam_id: int):
     if submission is not None and is_writable(exam, submission):
         submission.hand_in(by=current_user)
         db.session.commit()
+        desk().add([submission.id])
         flash("Your exam is handed in.")
     return redirect(url_for("online.write", exam_id=exam_id))

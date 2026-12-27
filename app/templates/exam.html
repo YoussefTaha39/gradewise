@@ -23,7 +23,7 @@
         <p>Closing hands in every unfinished exam as it is.</p>
       {% elif exam.status == "closed" %}
         {{ status_button("open", "Reopen exam", "btn-outline") }}
-        <p>Exams that are handed in stay handed in.</p>
+        <p>Exams that are handed in stay handed in. Students cannot see marks while the exam is open.</p>
       {% endif %}
     </div>
   </div>
@@ -31,14 +31,31 @@
   {% if exam.submissions %}
   <section class="students">
     <h2>Students</h2>
+    {% if waiting %}
+    <div class="grading-note" {% if running %}data-progress="{{ url_for('review.progress', exam_id=exam.id) }}"{% endif %}>
+      {% if running %}
+      <p role="status">GradeWise is reading {{ count(waiting, "answer") }}. The first time takes longer, because the model has to load.</p>
+      {% else %}
+      <p>{{ problem or count(waiting, "answer") ~ " without a suggested mark." }}</p>
+      <form method="post" action="{{ url_for('review.grade', exam_id=exam.id) }}">{{ csrf() }}<button class="btn btn-ink">Suggest marks</button></form>
+      {% endif %}
+    </div>
+    {% endif %}
     <ul class="sheet">
       {% for paper in exam.submissions|sort(attribute="student.name") %}
-      <li><strong>{{ paper.student.name }}</strong>
-        {% if paper.status == "submitted" %}<span>Handed in {{ moment(paper.submitted_at) }}{% if paper.submitted_by_id != paper.student_id %}, when the exam closed{% endif %}</span>
-        {% else %}<span>Still writing</span>{% endif %}
+      {% if paper.status == "submitted" %}
+      <li><a href="{{ url_for('review.paper', exam_id=exam.id, submission_id=paper.id) }}"><strong>{{ paper.student.name }}</strong></a>
+        <span class="paper-marks">{% if paper.is_marked %}<strong class="in-ink">{{ number(paper.final_marks) }} of {{ number(exam.total_marks) }}</strong>{% else %}{{ paper.marked_count }} of {{ paper.answers|length }} marked{% endif %}</span>
+        <span>Handed in {{ moment(paper.submitted_at) }}{% if paper.submitted_by_id != paper.student_id %}, when the exam closed{% endif %}</span>
       </li>
+      {% else %}
+      <li><strong>{{ paper.student.name }}</strong><span>Still writing</span></li>
+      {% endif %}
       {% endfor %}
     </ul>
+    {% set changed, judged = exam.changed_suggestions %}
+    {% if judged %}<p class="override">You changed {{ changed }} of the {{ count(judged, "suggested mark") }} you reviewed.</p>{% endif %}
+    {% if exam.status == "open" %}<p class="override">Students see their marks after you close the exam and approve every answer.</p>{% endif %}
   </section>
   <h2 class="section-title">Questions</h2>
   {% endif %}
@@ -93,3 +110,4 @@
   {% endif %}
 </div>
 {% endblock %}
+{% block scripts %}{% if waiting and running %}<script src="{{ url_for('static', filename='js/progress.js') }}" defer></script>{% endif %}{% endblock %}
