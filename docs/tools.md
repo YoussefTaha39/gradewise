@@ -12,6 +12,15 @@
 | Matplotlib, Seaborn | Plot label counts, score distributions and confusion matrices |
 | Jupyter | Explore data and record experiments |
 
+## Photo to text
+
+| Tool | What we will use it for | Why this one |
+|---|---|---|
+| Pillow, OpenCV | Open photos, check quality, straighten and clean | Standard image tools that run on a CPU |
+| docTR | Find words and group them into lines | TrOCR reads only one line at a time |
+| TrOCR (`trocr-base-handwritten`) | Read handwriting | A pretrained encoder-decoder for English handwriting |
+| jiwer | Character and word error rates | Standard measures of reading accuracy |
+
 ## NLP
 
 | Tool | What we will use it for | Why this one |
@@ -61,4 +70,4 @@ scikit-learn also provides Macro-F1 (`f1_score`), Quadratic Weighted Kappa (`coh
 |---|---|
 | SymPy | If typed math answers are added |
 | Arabic language models | If Arabic answers are added |
-| OCR and computer vision | If handwriting or image answers are added |
+| Arabic handwriting model | If Arabic papers are added |

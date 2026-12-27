@@ -1,6 +1,6 @@
 # Roadmap
 
-The original estimates add up to 24 working days if phases run one after another. The Transformer work was added later and still needs its own estimate. Some can run in parallel. Tick a box only when the work is in the repository.
+The original estimates add up to 24 working days if phases run one after another. The Transformer and photo work was added later and still needs its own estimates. Some can run in parallel. Tick a box only when the work is in the repository.
 
 | Phase | Estimate | Adds to the repository |
 |---|---|---|
@@ -9,6 +9,7 @@ The original estimates add up to 24 working days if phases run one after another
 | 2. Preprocessing | 3 days | `src/`, `tests/` |
 | 3. Short-answer engine and Transformers | 4 days, to be revised | `notebooks/`, `src/`, `results/` |
 | 4. Essay engine | 4 days | `src/`, `results/` |
+| 4b. Photo to text | To be estimated | `notebooks/`, `src/`, `tests/` |
 | 5. Web application | 5 days | `app/`, `.env.example` |
 | 6. Integration and testing | 3 days | `tests/` |
 | 7. Report and demo | 2 days | Report, slides |
@@ -36,8 +37,17 @@ The original estimates add up to 24 working days if phases run one after another
 - [ ] XGBoost experiment with prompt-aware splits
 - [ ] Conversion back to each prompt's score range
 
+**4b. Photo to text**
+- [ ] Try TrOCR on about 10 real photos **in the first week**, before building around it
+- [ ] Collect a small test set with exact text, from several writers
+- [ ] Photo quality check and clean-up
+- [ ] Line detection and reading order
+- [ ] Measure error rates and the effect on grades
+
 **5. Web application**
-- [ ] Login, exam setup and submission
+- [ ] Login and exam setup
+- [ ] Photo upload from phone or computer
+- [ ] Screen to compare the photo with the text and correct it
 - [ ] Teacher review and override
 
 **6. Integration and testing**
@@ -62,4 +72,4 @@ The original estimates add up to 24 working days if phases run one after another
 
 ## If time runs short
 
-Finish the short-answer engine, including the Transformer encoder, with its evaluation and a runnable demo first. The essay engine comes next, then the web application. Arabic, typed math, tables and images stay out of the first version.
+Finish the short-answer engine, including the Transformer encoder, with its evaluation and a runnable demo first. Then add photo to text for short answers, and a simple upload page. The essay engine comes last. Arabic, math, tables and drawings stay out of the first version.
