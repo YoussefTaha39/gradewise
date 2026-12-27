@@ -1,0 +1,25 @@
+question,answer,expected label,label,marks,expected concepts,found concepts,warning
+melting,The ice melts because its particles gain energy.,correct,correct,2 of 2,2,2,
+melting,It becomes liquid.,partially_correct_incomplete,partially_correct_incomplete,1 of 2,1,1,
+melting,The ice does not melt because it is too cold.,contradictory,contradictory,0 of 2,0,0,
+melting,Ice is white and slippery.,irrelevant,irrelevant,0 of 2,0,0,
+circuit,The circuit is broken so no current reaches the bulb.,correct,correct,2 of 2,2,2,
+circuit,There is a gap in the circuit and electricity can't pass.,correct,correct,1.5 of 2,2,1,
+circuit,The current stops.,partially_correct_incomplete,partially_correct_incomplete,1 of 2,1,1,
+circuit,The current flows faster through the bulb.,contradictory,contradictory,0 of 2,0,0,
+conductors,"Copper is a good conductor. Plastic does not conduct, so it keeps people safe.",correct,partially_correct_incomplete,2.5 of 3,3,3,
+conductors,Copper conducts electricity and plastic stops you getting a shock.,partially_correct_incomplete,correct,2 of 3,2,1,"The model says correct, but fewer than half of the concepts were found."
+conductors,Copper does not conduct electricity but plastic does.,contradictory,partially_correct_incomplete,1 of 3,0,0,"The answer seems to say the opposite of: copper conducts electricity. It gets marks, but no expected concept was found."
+conductors,Because copper is cheap.,irrelevant,irrelevant,0 of 3,0,0,
+photosynthesis,"Light from the sun, water and CO2.",correct,correct,3 of 3,3,3,
+photosynthesis,They need sunlite and water.,partially_correct_incomplete,correct,2 of 3,2,1,"The model says correct, but fewer than half of the concepts were found."
+photosynthesis,They take water from the soil and carbon dioxide from the air. They do not need light.,contradictory,correct,2.5 of 3,2,2,The answer seems to say the opposite of: sunlight.
+photosynthesis,Plants are green.,irrelevant,irrelevant,0 of 3,0,0,
+floating,Wood has a lower density than water and the stone has a higher density.,correct,correct,2 of 2,2,2,
+floating,The stone is denser than the water.,partially_correct_incomplete,correct,1.5 of 2,1,1,
+floating,Wood is denser than water and the stone is less dense.,contradictory,correct,1 of 2,0,0,"It gets marks, but no expected concept was found."
+floating,I do not know.,non_domain,irrelevant,0 of 2,0,0,
+separation,Boil the water and the salt stays in the pan.,correct,partially_correct_incomplete,1.5 of 2,2,2,
+separation,"The water was evaporated, leaving the salt.",correct,correct,1.5 of 2,2,1,
+separation,Evaporate it.,partially_correct_incomplete,partially_correct_incomplete,0.5 of 2,1,0,"It gets marks, but no expected concept was found."
+separation,The salt evaporates and the water is left.,contradictory,correct,1 of 2,0,0,"It gets marks, but no expected concept was found."

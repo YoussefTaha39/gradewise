@@ -26,7 +26,7 @@ class GradingRequest:
     reference_answer: str
     student_answer: str
     max_marks: float
-    concepts: tuple[str, ...] = ()
+    concepts: tuple[str, ...] = ()  # "ice melts | turns into water": two wordings, one concept
     question_type: str = "short_answer"
 
     def __post_init__(self):
@@ -46,6 +46,7 @@ class GradingResult:
     covered_concepts: tuple[str, ...] = ()
     missing_concepts: tuple[str, ...] = ()
     feedback: str = ""
+    warning: str = ""  # tells the teacher what to look at first
 
     def __post_init__(self):
         if not 0 <= self.suggested_marks <= self.max_marks:

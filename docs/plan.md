@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 6 are done. Step 7 is next.
+**Status:** steps 1 to 7 are done. Step 8 is next.
 
 ## Overview
 
@@ -161,14 +161,16 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `src/gradewise/short_answer/concepts.py`, `src/gradewise/short_answer/marks.py`, `src/gradewise/pipeline.py`, `scripts/grade_example.py`
 
-- [ ] Write rubrics with concepts for 5 to 10 questions, because SciEntsBank has none
-- [ ] Match concepts in the answer, including negated ones
-- [ ] Write a clear rule from label and concepts to marks
-- [ ] Grade a new answer from the command line
+- [x] Write rubrics with concepts for 5 to 10 questions, because SciEntsBank has none
+- [x] Match concepts in the answer, including negated ones
+- [x] Write a clear rule from label and concepts to marks
+- [x] Grade a new answer from the command line
 
 **Done when:** One command grades a new answer and prints the full result.
 
 **Keep for the discussion:** A live run on an answer nobody prepared.
+
+**Documentation:** [steps/step-07.md](steps/step-07.md)
 
 ### Step 8: Generate feedback
 
@@ -328,9 +330,9 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 6 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 7 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |
-| README with execution instructions | `README.md` | Setup ready, run command pending |
-| Expected outputs | `README.md` | Format set, real example pending |
+| README with execution instructions | `README.md` | Setup and first run command ready |
+| Expected outputs | `README.md` | Real example of a short answer |
