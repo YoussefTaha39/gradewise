@@ -1,6 +1,6 @@
 # System architecture
 
-**Status:** the short-answer engine, the feedback, the database, the login and online exams exist in code ([steps 1 to 10](steps/)). The rest is planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
+**Status:** the short-answer engine, the feedback, the database, the login, online exams and grade review exist in code ([steps 1 to 11](steps/)). The rest is planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
 
 ## Components
 
@@ -41,7 +41,7 @@ The teacher chooses a mode when creating the exam.
 | 3 | Student hands in, or the teacher closes the exam | System reads the text and the teacher confirms it |
 | 4 | Grading starts | Grading starts |
 | 5 | Teacher approves or changes the grade | Teacher approves or changes the grade |
-| 6 | Student sees the approved grade and feedback | Student sees them online, or the teacher shares them |
+| 6 | Student sees approved grades and feedback, after the exam is closed | Student sees them online, or the teacher shares them |
 
 After step 3 both modes store the same thing: the answer text. Everything that follows is shared.
 
@@ -71,6 +71,6 @@ erDiagram
 | Submissions | Student, exam, status, who submitted it (student or teacher), time |
 | Answers | Submission, question, final answer text, text read from the photo (paper only), label, suggested marks, concepts, feedback, warning |
 | Answer images (paper only) | Answer, file location, page order, quality result |
-| Grade reviews | Answer, suggested score, teacher's score, reviewer, time |
+| Grade reviews | Answer, suggested marks, teacher's marks and feedback, reviewer, time. The newest one counts |
 
 Suggested and teacher-approved scores are stored separately. This keeps the teacher's decision final and makes the override rate measurable.

@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 10 are done. Step 11 is next.
+**Status:** steps 1 to 11 are done. Step 12 is next.
 
 ## Overview
 
@@ -228,18 +228,20 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Goal:** Complete the online system.
 
-**Files:** `app/review.py`, `src/gradewise/pipeline.py`
+**Files:** `app/review.py`, `app/grading.py`
 
-- [ ] Grade each answer after submission
-- [ ] Show the suggested grade, concepts and feedback
-- [ ] Teacher approves or changes the grade
-- [ ] Student sees approved grades only
+- [x] Grade each answer after submission
+- [x] Show the suggested grade, concepts and feedback
+- [x] Teacher approves or changes the grade
+- [x] Student sees approved grades only
 
 **Done when:** An online exam works from creation to approved grade.
 
 **Keep for the discussion:** The full online demo.
 
-> **Milestone B:** the online exam system is complete. This is the smallest version worth presenting.
+**Documentation:** [steps/step-11.md](steps/step-11.md)
+
+> **Milestone B, reached:** the online exam system is complete. This is the smallest version worth presenting.
 
 ### Step 12: Read answers from photos
 
@@ -336,7 +338,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 10 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 11 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

@@ -93,6 +93,19 @@ class Exam(db.Model):
     def can_change(self) -> bool:
         return self.status == "draft" and not self.submissions
 
+    @property
+    def handed_in(self) -> list["Submission"]:
+        """Finished papers, by the name of the student."""
+        finished = [paper for paper in self.submissions if paper.status == "submitted"]
+        return sorted(finished, key=lambda paper: (paper.student.name.lower(), paper.id))
+
+    @property
+    def changed_suggestions(self) -> tuple[int, int]:
+        """Count how many suggested marks the teacher changed, and how many were reviewed."""
+        reviews = [answer.review for paper in self.handed_in for answer in paper.answers]
+        judged = [r for r in reviews if r is not None and r.suggested_marks is not None]
+        return sum(r.final_marks != r.suggested_marks for r in judged), len(judged)
+
 
 class Question(db.Model):
     __tablename__ = "questions"
@@ -169,6 +182,37 @@ class Submission(db.Model):
         self.status = "submitted"
         self.submitted_by = by
         self.submitted_at = now()
+        written = {answer.question_id for answer in self.answers}
+        for question in self.exam.questions:  # every question needs an answer to mark
+            if question.id not in written:
+                self.answers.append(Answer(question=question, text=""))
+
+    @property
+    def answers_in_order(self) -> list["Answer"]:
+        return sorted(self.answers, key=lambda answer: answer.question.position)
+
+    @property
+    def waiting_count(self) -> int:
+        """Answers without a suggested mark."""
+        return sum(answer.needs_suggestion for answer in self.answers)
+
+    @property
+    def marked_count(self) -> int:
+        return sum(answer.review is not None for answer in self.answers)
+
+    @property
+    def is_marked(self) -> bool:
+        return self.marked_count == len(self.answers)
+
+    @property
+    def final_marks(self) -> float:
+        """The sum of the teacher's marks. Suggestions are never counted."""
+        return sum(answer.review.final_marks for answer in self.answers if answer.review)
+
+    @property
+    def is_released(self) -> bool:
+        """Students see marks when all are approved and nobody can still write this exam."""
+        return self.status == "submitted" and self.exam.status == "closed" and self.is_marked
 
 
 class Answer(db.Model):
@@ -203,6 +247,16 @@ class Answer(db.Model):
         order_by="GradeReview.id",
         cascade="all, delete-orphan",
     )
+
+    @property
+    def review(self) -> "GradeReview | None":
+        """The teacher's newest decision. Only this one counts."""
+        return self.reviews[-1] if self.reviews else None
+
+    @property
+    def needs_suggestion(self) -> bool:
+        """Essays get no suggestion until step 14, so the teacher marks them by hand."""
+        return self.suggested_marks is None and self.question.type == "short_answer"
 
 
 class AnswerImage(db.Model):

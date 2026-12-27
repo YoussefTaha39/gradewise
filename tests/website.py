@@ -3,6 +3,15 @@
 PASSWORD = "a-long-password"
 
 
+class StandIn:
+    """Takes the place of the trained model and gives every answer the same label."""
+
+    label = "correct"
+
+    def predict(self, table):
+        return [self.label] * len(table)
+
+
 def log_in(client, role, password=PASSWORD, **options):
     data = {"email": f"{role}@gradewise.test", "password": password}
     return client.post("/login", data=data, **options)

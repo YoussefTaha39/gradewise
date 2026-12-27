@@ -54,7 +54,8 @@ def question_ids(exam):
 
 
 def saved_texts():
-    query = db.select(Answer.text).order_by(Answer.question_id)
+    """Return what students typed, without the blank answers."""
+    query = db.select(Answer.text).where(Answer.text != "").order_by(Answer.question_id)
     return look(lambda: db.session.scalars(query).all())
 
 

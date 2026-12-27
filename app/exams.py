@@ -17,6 +17,7 @@ from wtforms.validators import DataRequired, InputRequired, Length, NumberRange,
 
 from app.auth import role_required
 from app.extensions import db
+from app.grading import desk
 from app.models import Exam, Question, RubricCriterion, now
 from app.text import clean
 
@@ -140,7 +141,14 @@ def new():
 @bp.get("/<int:exam_id>")
 @role_required("teacher")
 def show(exam_id: int):
-    return render_template("exam.html", exam=own_exam(exam_id))
+    exam = own_exam(exam_id)
+    return render_template(
+        "exam.html",
+        exam=exam,
+        waiting=sum(paper.waiting_count for paper in exam.handed_in),
+        running=any(paper.id in desk().listed for paper in exam.handed_in),
+        problem=desk().problem,
+    )
 
 
 @bp.route("/<int:exam_id>/edit", methods=["GET", "POST"])
@@ -249,6 +257,7 @@ def change_status(exam_id: int):
         flash(problem)
         return redirect(url_for("exams.show", exam_id=exam.id))
 
+    unfinished = []
     if wanted == "open":
         exam.opens_at, exam.closes_at = exam.opens_at or now(), None
         flash("The exam is open. Students can answer it now.")
@@ -257,12 +266,14 @@ def change_status(exam_id: int):
         unfinished = [paper for paper in exam.submissions if paper.status == "draft"]
         for paper in unfinished:
             paper.hand_in(by=current_user)
-        flash(f"The exam is closed. Unfinished exams handed in as they were: {len(unfinished)}.")
+        late = f" Unfinished exams handed in as they were: {len(unfinished)}." if unfinished else ""
+        flash(f"The exam is closed.{late}")
     else:
         exam.opens_at = None
         flash("The exam is a draft again. Students cannot see it.")
     exam.status = wanted
     db.session.commit()
+    desk().add([paper.id for paper in unfinished])
     return redirect(url_for("exams.show", exam_id=exam.id))
 
 
