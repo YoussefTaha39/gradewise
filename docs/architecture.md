@@ -19,10 +19,10 @@ flowchart LR
 
 | Component | Responsibility | Planned tools |
 |---|---|---|
-| Web app | Login, exam setup, submission, teacher review | Flask, HTML, CSS, JavaScript, Bootstrap |
-| Short-answer engine | Classify correctness, check concepts, suggest marks | Sentence Transformers, scikit-learn |
-| Essay engine | Extract features, predict a score | Sentence Transformers, XGBoost |
-| Database | Store users, exams, answers and grade reviews | PostgreSQL |
+| Web app | Login, exam setup, submission, teacher review | Flask, Flask-Login, Flask-WTF, Bootstrap |
+| Short-answer engine | Classify correctness, check concepts, suggest marks | spaCy, Sentence Transformers, scikit-learn |
+| Essay engine | Extract features, predict a score | spaCy, Sentence Transformers, XGBoost |
+| Database | Store users, exams, answers and grade reviews | PostgreSQL, Flask-SQLAlchemy |
 
 The grading engines stay separate from the web app. They can then be tested from a notebook or script, and the demo does not depend on the website working.
 

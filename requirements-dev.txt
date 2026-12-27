@@ -1,0 +1,11 @@
+# Everything needed to develop, explore and test.
+-r requirements.txt
+
+# Notebooks and charts
+jupyter==1.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Quality
+pytest==9.2.0
+ruff==0.17.8
