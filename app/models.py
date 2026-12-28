@@ -11,12 +11,13 @@ from sqlalchemy import CheckConstraint, UniqueConstraint
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.extensions import db, login_manager
-from gradewise.schema import QUESTION_TYPES
+from gradewise.schema import MIN_MARKED, QUESTION_TYPES
 
 ROLES = ("teacher", "student")
 EXAM_MODES = ("online", "paper")
 EXAM_STATUSES = ("draft", "open", "closed")
 SUBMISSION_STATUSES = ("draft", "submitted")
+NO_LOGIN = "!"  # no password has this hash; used for the writers of the demo essays
 
 
 def now() -> datetime:
@@ -131,6 +132,16 @@ class Question(db.Model):
         cascade="all, delete-orphan",
     )
     answers = db.relationship("Answer", back_populates="question", cascade="all, delete-orphan")
+
+    @property
+    def marked_essays(self) -> list[tuple[str, float]]:
+        """Return the text and the teacher's marks of every marked essay that is not blank."""
+        return [(a.text, a.review.final_marks) for a in self.answers if a.review and a.text]
+
+    @property
+    def can_learn(self) -> bool:
+        """True when enough essays are marked to suggest marks for the others."""
+        return self.type == "essay" and len(self.marked_essays) >= MIN_MARKED
 
 
 class RubricCriterion(db.Model):
@@ -259,8 +270,12 @@ class Answer(db.Model):
 
     @property
     def needs_suggestion(self) -> bool:
-        """Essays get no suggestion until step 14, so the teacher marks them by hand."""
-        return self.suggested_marks is None and self.question.type == "short_answer"
+        """Essays get a suggestion only when the teacher has marked enough others."""
+        if self.suggested_marks is not None:
+            return False
+        if self.question.type == "short_answer":
+            return True
+        return self.review is None and self.question.can_learn
 
 
 class AnswerImage(db.Model):

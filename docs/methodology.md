@@ -1,6 +1,6 @@
 # NLP methodology
 
-**Status:** the short-answer method is built and measured, see [steps 1 to 8](steps/). Essays and the final evaluation are still planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 5, 6, 11 and 13.
+**Status:** short answers ([steps 1 to 8](steps/)) and essays ([step 14](steps/step-14.md)) are built and measured. The final evaluation is still planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 5, 6, 11 and 13.
 
 ## Preprocessing
 
@@ -90,13 +90,12 @@ Settings are in [configs/models.yaml](../configs/models.yaml).
 
 | Feature group | Examples |
 |---|---|
-| Semantic | Essay embedding, relevance to the prompt |
+| Semantic | Essay embedding |
 | Linguistic | Word count, sentence statistics, vocabulary |
-| Rubric | Content relevance, concept coverage |
 
-Sentence-BERT `all-MiniLM-L6-v2` cuts off text after 256 word pieces. Longer essays will be split into chunks and their vectors averaged.
+Sentence-BERT `all-MiniLM-L6-v2` cuts off text after 256 word pieces. Longer essays are split into parts and their vectors are averaged.
 
-An XGBoost regressor will be compared with a simpler regression baseline. Scores will be normalized per prompt because each ASAP-AES prompt has its own range.
+Scores are put on one scale from 0 to 1, because each ASAP-AES prompt has its own range. XGBoost with embeddings reached a Kappa of 0.75 on known prompts, the same as two people, but only 0.46 on new ones. A teacher's own question is always new, so the website learns from the first 50 essays that the teacher marks. The dataset has no rubric concepts, so these are shown to the teacher but do not change the mark.
 
 ## Evaluation
 

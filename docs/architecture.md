@@ -1,6 +1,6 @@
 # System architecture
 
-**Status:** the short-answer engine, the feedback, the database, the login, online exams, grade review and paper exams exist in code ([steps 1 to 13](steps/)). Essays are planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
+**Status:** the short-answer engine, the feedback, the database, the login, online exams, grade review, paper exams and essays exist in code ([steps 1 to 14](steps/)). Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
 
 ## Components
 
@@ -26,7 +26,7 @@ flowchart TD
 | Web app | Login, exam setup, online exam page, photo upload, text check, grade review | Flask, Flask-Login, Flask-WTF, Bootstrap |
 | Photo-to-text service | Clean the photo, find lines, read handwriting ([details](photo_to_text.md)) | OpenCV, docTR, TrOCR |
 | Short-answer engine | Classify correctness, check concepts, suggest marks | DistilBERT encoder, spaCy, scikit-learn |
-| Essay engine | Extract features, predict a score | spaCy, Sentence Transformers, XGBoost |
+| Essay engine | Learn from essays that the teacher marked, then suggest marks for the others | spaCy, scikit-learn; XGBoost in the experiments |
 | Feedback generator | Turn covered and missing concepts into text | Fixed sentences; FLAN-T5 can be switched on |
 | Database | Store users, exams, answers and grade reviews | PostgreSQL, Flask-SQLAlchemy |
 

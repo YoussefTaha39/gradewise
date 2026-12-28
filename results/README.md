@@ -32,3 +32,7 @@ Every result added here must state:
 | 12 | Photo reader, straightened and even light | Our 7 photos | Character Error Rate, lower is better | 9.0% | 8.1% (boxes by hand, 6 photos) |
 | 12 | Photo reader without clean-up | 7 harder copies | Character Error Rate, lower is better | 56.6% | None |
 | 12 | Photo reader, straightened and even light | 7 harder copies | Character Error Rate, lower is better | 10.4% | 56.6% (no clean-up) |
+| 14 | Essays, regression with 14 features | Known topics, 5-fold | Average Kappa | 0.71 | 0.63 (number of words) |
+| 14 | Essays, XGBoost with meaning | Known topics, 5-fold | Average Kappa | 0.75 | 0.75 (two people) |
+| 14 | Essays, XGBoost with meaning | New topics, one left out each time | Average Kappa | 0.46 | 0.32 (number of words) |
+| 14 | Essays, regression after 50 marked essays | 300 essays of the same topic, 20 draws | Average Kappa | 0.63 | None |

@@ -17,6 +17,9 @@ LABELS = [
 ]
 QUESTION_TYPES = ("short_answer", "essay")
 
+# Essays of one question that a teacher marks before we suggest marks for the others. See step 14.
+MIN_MARKED = 50
+
 
 @dataclass(frozen=True)
 class GradingRequest:

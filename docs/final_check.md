@@ -25,6 +25,12 @@ Run through this list on the computer that you will use in the discussion. The a
 - [ ] The suggestions appear, and the photo is shown beside the answer
 - [ ] The student sees the marks and the photo
 
+## Essays (step 14)
+
+- [ ] `add-essay-demo` has been run once
+- [ ] A student hands in one essay from `data/processed/essay_demo.txt` in the exam "Essay sample"
+- [ ] A suggestion with a warning appears, close to the score in that file
+
 ## For the discussion
 
 - [ ] The computer works without internet, because the models are already downloaded
