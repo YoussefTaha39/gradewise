@@ -40,10 +40,13 @@ feedback_generator:
 
 # Photo to text: finds lines, then reads each one
 handwriting_reader:
-  line_detector: doctr/db_resnet50
+  line_detector: db_resnet50  # from docTR
   model: microsoft/trocr-base-handwritten
   input: single_line_image
   max_new_tokens: 64
   num_beams: 4
   autocorrect: false         # keep the student's words exactly as written
+  straighten: true           # level the lines before reading; decided in step 12
+  even_light: true           # remove shadows before reading; decided in step 12
+  uncertain_below: 0.8       # lines with a lower confidence are marked for the teacher
   teacher_confirms_text: true

@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 11 are done. Step 12 is next.
+**Status:** steps 1 to 12 are done. Step 13 is next.
 
 ## Overview
 
@@ -249,14 +249,16 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `src/gradewise/handwriting/quality.py`, `src/gradewise/handwriting/cleanup.py`, `src/gradewise/handwriting/lines.py`, `src/gradewise/handwriting/reader.py`
 
-- [ ] Reject unclear photos
-- [ ] Straighten and clean the photo
-- [ ] Find the lines and keep their order
-- [ ] Read each line and mark uncertain ones
+- [x] Reject unclear photos
+- [x] Straighten and clean the photo
+- [x] Find the lines and keep their order
+- [x] Read each line and mark uncertain ones
 
 **Done when:** Error rates are measured on the team's own photo test set.
 
 **Keep for the discussion:** A photo at every stage, from upload to text.
+
+**Documentation:** [steps/step-12.md](steps/step-12.md)
 
 ### Step 13: Build paper exams
 
@@ -265,6 +267,7 @@ A step is not finished until its documentation is written. All branches were cre
 **Files:** `app/paper.py`
 
 - [ ] Upload photos for a student and question
+- [ ] Crop the photo to the answer, because rings and other text cause mistakes
 - [ ] Show the photo beside the text for correction
 - [ ] Send confirmed text to the same grading pipeline
 - [ ] Accept image files only, with a size limit
@@ -338,7 +341,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 11 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 12 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

@@ -19,4 +19,4 @@ Tests are added in the same step as the code they check. Run them with `pytest`.
 | `test_app.py` | 9 | Login, roles, and who may open which page |
 | `test_exams.py` | 10 | Exams and rubrics are saved; answers cannot change after handing in; students never see each other's answers |
 | `test_review.py` | 11 | Suggestions never reach students; marks appear only when all are approved; a missing model stops nothing |
-| `test_handwriting.py` | 12 | Blurred photos are rejected; lines keep their order |
+| `test_handwriting.py` | 12 | Bad photos are rejected with a reason; turned photos are straightened; lines keep their order; cut-off words are left out |
