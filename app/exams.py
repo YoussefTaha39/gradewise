@@ -18,7 +18,7 @@ from wtforms.validators import DataRequired, InputRequired, Length, NumberRange,
 from app.auth import role_required
 from app.extensions import db
 from app.grading import desk
-from app.models import Exam, Question, RubricCriterion, User, now
+from app.models import NO_LOGIN, Exam, Question, RubricCriterion, User, now
 from app.text import clean
 
 bp = Blueprint("exams", __name__, url_prefix="/teacher/exams")
@@ -284,7 +284,9 @@ def change_status(exam_id: int):
 def students_without_paper(exam: Exam) -> list[User]:
     """List the students that a paper can still be added for."""
     taken = [paper.student_id for paper in exam.submissions]
-    query = db.select(User).where(User.role == "student", User.id.not_in(taken))
+    query = db.select(User).where(
+        User.role == "student", User.id.not_in(taken), User.password_hash != NO_LOGIN
+    )
     return list(db.session.scalars(query.order_by(db.func.lower(User.name), User.email)))
 
 

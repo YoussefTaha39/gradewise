@@ -15,6 +15,7 @@
   <form method="post" class="sheet form-sheet" novalidate>
     {{ form.csrf_token }}
     {{ choice(form.type) }}
+    <p class="field-hint only-essay">You mark the first 50 essays yourself. After that, GradeWise learns from your marks and suggests marks for the others. It looks at the form of an essay, not at whether it is true.</p>
     {{ field(form.prompt, rows=2) }}
     <div class="marks-field">{{ field(form.max_marks, step="0.5") }}</div>
     {{ field(form.reference_answer, hint="Write it the way a very good student would.", rows=3) }}

@@ -155,7 +155,7 @@ def test_essays_wait_for_the_teacher(teacher, student, ask):
     write_and_hand_in(student, essay_exam)
     ((number, submission, label, marks),) = answers(ask)
     assert label is None and marks is None
-    assert "Essays have no suggestion yet" in teacher.get(f"{url}/papers/{submission}").text
+    assert "No suggestion yet. Enter your mark" in teacher.get(f"{url}/papers/{submission}").text
     decide(teacher, essay_exam, (number, submission), "7.5")
     assert reviews(ask) == [(None, 7.5, "Good")]
 

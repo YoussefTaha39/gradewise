@@ -12,7 +12,7 @@ from flask import current_app
 from app.background import BackgroundDesk
 from app.extensions import db
 from app.models import Answer, Submission
-from gradewise.schema import GradingRequest
+from gradewise.schema import GradingRequest, GradingResult
 
 
 class GradingDesk(BackgroundDesk):
@@ -27,7 +27,9 @@ class GradingDesk(BackgroundDesk):
         if submission is None or submission.status != "submitted":
             return
         for answer in [a for a in submission.answers if a.needs_suggestion]:
-            result = self.load().grade(build_request(answer))
+            result = self.suggest(answer)
+            if result is None:
+                continue
             answer.label = result.label
             answer.suggested_marks = result.suggested_marks
             answer.covered_concepts = list(result.covered_concepts)
@@ -35,6 +37,15 @@ class GradingDesk(BackgroundDesk):
             answer.feedback = result.feedback
             answer.warning = result.warning
             db.session.commit()  # after each answer, so a problem later does not undo it
+
+    def suggest(self, answer: Answer) -> GradingResult | None:
+        """Short answers use the trained model. Essays learn from the teacher's own marks."""
+        request = build_request(answer)
+        if answer.question.type == "short_answer":
+            return self.load().grade(request)
+        from gradewise.pipeline import grade_essay
+
+        return grade_essay(request, answer.question.marked_essays)
 
     def load_model(self):
         # Imported here, because PyTorch would make every start of the website slow.

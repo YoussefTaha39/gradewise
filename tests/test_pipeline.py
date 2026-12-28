@@ -51,6 +51,6 @@ def test_blank_answer_gets_zero_without_asking_the_model():
     assert model.asked is None
 
 
-def test_essay_is_refused_for_now():
-    with pytest.raises(NotImplementedError, match="step 14"):
-        Grader(StandIn("correct")).grade(request("Long text", question_type="essay"))
+def test_essays_have_their_own_function():
+    with pytest.raises(ValueError, match="grade_essay"):
+        Grader(classifier=StandIn("correct")).grade(request("text", question_type="essay"))

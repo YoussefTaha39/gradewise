@@ -29,6 +29,7 @@
         </details>
         {% endif %}
         {% if answer.warning and answer.text %}<p class="warning-note"><strong>Look closely.</strong> {{ answer.warning }}</p>{% endif %}
+        {% if question.type == "essay" and answer.text %}<p class="essay-facts">{{ count(answer.text|wordcount, "word") }}.{% if not question.can_learn %} You have marked {{ question.marked_essays|length }} of the {{ min_marked }} essays that GradeWise needs before it suggests marks for this question.{% endif %}</p>{% endif %}
         {% if answer.covered_concepts or answer.missing_concepts %}
         <ul class="concepts">
           {% for name in answer.covered_concepts %}<li class="is-covered">{{ name }} <span>covered</span></li>{% endfor %}
@@ -63,7 +64,7 @@
             {%- if review -%}
               Approved by you{% if review.suggested_marks is not none and review.suggested_marks != review.final_marks %}. GradeWise suggested {{ number(review.suggested_marks) }}{% endif %}
             {%- elif shown is not none -%}Suggested by GradeWise
-            {%- elif question.type == "essay" -%}Essays have no suggestion yet. Enter your mark
+            {%- elif question.type == "essay" -%}No suggestion yet. Enter your mark
             {%- else -%}No suggestion yet{%- endif -%}
           </p>
         </div>

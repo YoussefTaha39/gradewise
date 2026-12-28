@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Online exams work from start to finish on the [website](docs/steps/step-11.md): a teacher creates an exam, students answer it, the system suggests marks and the teacher approves them. [Paper exams](docs/steps/step-13.md) work too: the teacher uploads photos, corrects the text that the system read, and sends it to the same grading. Essays come next.
+> **Current stage: all parts work, final evaluation next.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Online exams work from start to finish on the [website](docs/steps/step-11.md): a teacher creates an exam, students answer it, the system suggests marks and the teacher approves them. [Paper exams](docs/steps/step-13.md) work too: the teacher uploads photos, corrects the text that the system read, and sends it to the same grading. For [essays](docs/steps/step-14.md), the system learns from the teacher's own marks.
 
 ## Contents
 
@@ -68,7 +68,7 @@ flowchart TD
     A --> E{Question type}
     D --> E
     E -->|Short answer| F[Compare meaning and check concepts]
-    E -->|Essay| G[Extract features and predict score]
+    E -->|Essay| G[Compare with essays the teacher marked]
     F --> H[Suggested grade and feedback]
     G --> H
     H --> I[Teacher approves or changes the grade]
@@ -84,7 +84,7 @@ flowchart TD
 
 Both modes use the same grading engines, so the same answer text gets the same suggested grade. Paper exams need the extra text check because a misread word could cost a student marks. See [docs/photo_to_text.md](docs/photo_to_text.md) for the photo steps.
 
-Short answers and essays use separate engines. A short answer can be checked against one reference answer, while an essay score depends on many features. The full design is in [docs/architecture.md](docs/architecture.md).
+Short answers and essays use separate engines. A short answer can be checked against one reference answer. An essay cannot, so the system learns from essays that the teacher has marked. The full design is in [docs/architecture.md](docs/architecture.md).
 
 ## NLP approach
 
@@ -95,7 +95,7 @@ Short answers and essays use separate engines. A short answer can be checked aga
 | 3. Represent meaning | Sentence-BERT embeddings | Can match answers that share few words |
 | 4. Grade short answers | Fine-tuned DistilBERT encoder, compared with Logistic Regression and SVM | Reads the reference and student answer together |
 | 5. Check concepts | Match the answer against the rubric | Supports partial marks |
-| 6. Score essays | XGBoost on semantic, linguistic and rubric features | Combines different kinds of evidence |
+| 6. Score essays | Regression that learns from 50 essays the teacher marked, compared with XGBoost and Sentence-BERT | A model trained on other topics was not good enough for a new question |
 | 7. Write feedback | Fixed sentences, compared with FLAN-T5 | Tells the student what was covered and what to review |
 
 Similarity alone never decides a grade. "The current increases" and "the current does not increase" look alike but mean the opposite. More detail is in [docs/methodology.md](docs/methodology.md).
@@ -132,7 +132,7 @@ FLAN-T5 is switched off because its best setup passed our feedback rules in only
 | Dataset | Used for | Size |
 |---|---|---|
 | [SciEntsBank](https://github.com/myrosia/semeval-2013-task7) | Short answers, five correctness labels | 10,804 answers |
-| [ASAP-AES](https://www.kaggle.com/c/asap-aes) | Essays, eight prompts | 12,978 training essays |
+| [ASAP-AES](https://www.kaggle.com/c/asap-aes) | Essays, eight prompts | 12,976 training essays |
 
 Both contain text only, with no photos, so the team will also build a small set of photographed handwritten answers to test the photo step.
 
@@ -232,6 +232,8 @@ python -m flask --app app add-demo   # once: adds a demo teacher, a demo student
 python -m flask --app app run
 ```
 
+`python -m flask --app app add-essay-demo` adds an exam with 50 marked essays. It needs the essays from Kaggle, see [step 14](docs/steps/step-14.md).
+
 If you set up the website before step 13, run `python -m flask --app app init-db` once. It adds the new table and keeps your data.
 
 Then open http://127.0.0.1:5000. [Step 9](docs/steps/step-09.md) explains the accounts and the teacher code.
@@ -304,7 +306,8 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Photo reader: 9% character errors on our seven photos, with automatic line finding
 - [x] Paper exams on the website: upload, crop, read, correct and grade
 - [x] **Milestone C:** paper exams work from photos
-- [ ] **Milestone D:** essays, final evaluation and report
+- [x] Essays: Kappa of 0.75 on known topics, the same as two people, but only 0.46 on new ones
+- [ ] **Milestone D:** final evaluation and report
 
 [docs/plan.md](docs/plan.md) lists all 16 steps with their files, tasks and checks.
 
@@ -315,6 +318,7 @@ The Python files describe their job, input and output. Their code is added step 
 - Both datasets contain school-level writing, so results may not carry over to university exams.
 - Human scores used for training may be inconsistent.
 - Feedback repeats what the grader found, so a grading mistake also appears in the feedback.
+- Essay suggestions look at form, not meaning. An essay with shuffled words keeps its mark, so every suggestion has a warning.
 - A suggested grade can be wrong or unfair, so a teacher must approve it.
 
 ## Team

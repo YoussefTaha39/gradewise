@@ -13,8 +13,9 @@ from app.auth import role_required
 from app.exams import own_exam
 from app.extensions import db
 from app.grading import desk
-from app.models import Exam, GradeReview, Submission
+from app.models import Answer, Exam, GradeReview, Submission
 from app.text import clean
+from gradewise.schema import MIN_MARKED
 
 bp = Blueprint("review", __name__, url_prefix="/teacher/exams/<int:exam_id>")
 
@@ -52,6 +53,7 @@ def paper(exam_id: int, submission_id: int):
         paper=paper,
         next_paper=others[0] if others else None,
         problem=desk().problem,
+        min_marked=MIN_MARKED,
     )
 
 
@@ -85,9 +87,19 @@ def decide(exam_id: int, submission_id: int, answer_id: int):
             )
         )
         db.session.commit()
+        suggest_other_essays(answer)
     if from_script:
         return {"marks": marks, "marked": paper.marked_count, "total": paper.final_marks}
     return redirect(f"{page}#answer-{answer.id}")
+
+
+def suggest_other_essays(answer: Answer) -> None:
+    """When the teacher has marked enough essays, ask for suggestions for the others."""
+    if answer.question.can_learn:
+        others = [
+            other for other in answer.question.answers if other.submission.status == "submitted"
+        ]
+        desk().add([other.submission_id for other in others if other.needs_suggestion])
 
 
 @bp.post("/grade")

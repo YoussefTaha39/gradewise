@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 13 are done. Step 14 is next.
+**Status:** steps 1 to 14 are done. Step 15 is next.
 
 ## Overview
 
@@ -286,14 +286,16 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `notebooks/06_essay_scoring.ipynb`, `src/gradewise/data/asap.py`, `src/gradewise/essay/features.py`, `src/gradewise/essay/scorer.py`
 
-- [ ] Accept the Kaggle rules and download ASAP-AES
-- [ ] Build the features
-- [ ] Compare a regression baseline with XGBoost
-- [ ] Report Kappa and mean absolute error per prompt
+- [x] Accept the Kaggle rules and download ASAP-AES
+- [x] Build the features
+- [x] Compare a regression baseline with XGBoost
+- [x] Report Kappa and mean absolute error per prompt
 
 **Done when:** Essay scores are compared with a baseline and connected to the site.
 
 **Keep for the discussion:** Kappa explained with one example.
+
+**Documentation:** [steps/step-14.md](steps/step-14.md)
 
 ### Step 15: Run the final evaluation
 
@@ -343,7 +345,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 13 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 14 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

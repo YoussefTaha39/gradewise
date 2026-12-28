@@ -2,14 +2,14 @@
 
 Datasets are **not stored in this repository**. `.gitignore` excludes everything in this folder except this file, so downloaded data cannot be committed by accident.
 
-SciEntsBank has been loaded and checked in [step 1](../docs/steps/step-01.md). The other datasets have not been used yet.
+SciEntsBank has been loaded and checked in [step 1](../docs/steps/step-01.md), and ASAP-AES in [step 14](../docs/steps/step-14.md). PERSUADE has not been used.
 
 ## Sources
 
 | Dataset | Used for | Size | Access and license |
 |---|---|---|---|
 | [SciEntsBank](https://github.com/myrosia/semeval-2013-task7) | Short-answer grading | 10,804 answers to 196 science questions | Organizers' repository, Creative Commons Attribution-ShareAlike |
-| [ASAP-AES](https://www.kaggle.com/c/asap-aes) | Essay scoring | 12,978 training essays across 8 prompts, grades 7 to 10 | Kaggle account needed; competition rules apply |
+| [ASAP-AES](https://www.kaggle.com/c/asap-aes) | Essay scoring | 12,976 training essays across 8 prompts, grades 7 to 10 | Kaggle account needed; competition rules apply |
 | [PERSUADE 2.0](https://github.com/scrosseye/persuade_corpus_2.0) (optional) | Extra essay analysis | Over 25,000 essays, 15 prompts, grades 6 to 12 | Repository lists CC BY 4.0 |
 
 Read each license or set of rules at its source before using or sharing the data.
