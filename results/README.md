@@ -28,3 +28,7 @@ Every result added here must state:
 | 8 | FLAN-T5 small, notes prompt, 4 beams | Our 48 sample answers | Texts that pass all rules | 33% | 100% (template) |
 | 8 | FLAN-T5 small, rewrite prompt, greedy | Our 48 sample answers | Texts that pass all rules | 25% | 100% (template) |
 | 8 | FLAN-T5 small, rewrite prompt, 4 beams | Our 48 sample answers | Texts that pass all rules | 60% | 100% (template) |
+| 12 | Photo reader without clean-up | Our 7 photos | Character Error Rate, lower is better | 5.5% | 8.1% (boxes by hand, 6 photos) |
+| 12 | Photo reader, straightened and even light | Our 7 photos | Character Error Rate, lower is better | 9.0% | 8.1% (boxes by hand, 6 photos) |
+| 12 | Photo reader without clean-up | 7 harder copies | Character Error Rate, lower is better | 56.6% | None |
+| 12 | Photo reader, straightened and even light | 7 harder copies | Character Error Rate, lower is better | 10.4% | 56.6% (no clean-up) |

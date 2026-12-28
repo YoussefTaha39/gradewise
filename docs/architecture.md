@@ -1,6 +1,6 @@
 # System architecture
 
-**Status:** the short-answer engine, the feedback, the database, the login, online exams and grade review exist in code ([steps 1 to 11](steps/)). The rest is planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
+**Status:** the short-answer engine, the feedback, the database, the login, online exams, grade review and the photo reader exist in code ([steps 1 to 12](steps/)). The rest is planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
 
 ## Components
 

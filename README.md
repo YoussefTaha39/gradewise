@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Online exams work from start to finish on the [website](docs/steps/step-11.md): a teacher creates an exam, students answer it, the system suggests marks and the teacher approves them. Photos of paper exams come next.
+> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Online exams work from start to finish on the [website](docs/steps/step-11.md): a teacher creates an exam, students answer it, the system suggests marks and the teacher approves them. The [photo reader](docs/steps/step-12.md) turns handwritten answers into text, and comes to the website next.
 
 ## Contents
 
@@ -299,6 +299,7 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Online exams: teachers write questions and rubrics, students type, save and hand in
 - [x] Suggested marks on the website, approved or changed by the teacher
 - [x] **Milestone B:** online exams work from start to finish
+- [x] Photo reader: 9% character errors on our seven photos, with automatic line finding
 - [ ] **Milestone C:** paper exams work from photos
 - [ ] **Milestone D:** essays, final evaluation and report
 

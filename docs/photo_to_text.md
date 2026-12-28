@@ -1,6 +1,6 @@
 # From photo to text
 
-**Status: planned design.** A [small trial](steps/step-03.md) showed that TrOCR can read single lines from our photos. The full process is not implemented yet.
+**Status:** steps 2 to 5 are built and measured, see [step 12](steps/step-12.md). The upload and the teacher's check come in step 13.
 
 This page covers **paper exams** only. In online exams students type their answers, so these steps are skipped.
 
@@ -24,7 +24,7 @@ flowchart TD
 |---|---|---|
 | 1. Upload | The teacher picks the student and question, then adds one photo per answer | Flask, Pillow |
 | 2. Quality check | Reject photos that are blurred, too dark or too small, and ask for a new one | OpenCV |
-| 3. Clean-up | Fix rotation and perspective, crop to the paper, even out shadows | OpenCV |
+| 3. Clean-up | Even out shadows and fix the rotation | OpenCV |
 | 4. Find lines | Detect words, group them into lines and sort them from top to bottom | docTR |
 | 5. Read lines | Turn each line image into text | TrOCR |
 | 6. Teacher check | Show the photo beside the text so the teacher can correct it | Web app |
@@ -41,7 +41,7 @@ It reads **one line at a time**, which is why step 4 is needed. Its handwriting 
 
 ## Rules
 
-1. **Never correct the student.** Spelling and grammar stay as written. A model that "fixes" an answer can hide the mistake being graded.
+1. **Never correct the student.** Our code changes nothing, but TrOCR itself sometimes writes the correct spelling. The teacher must compare the text with the photo.
 2. **Mark uncertain lines.** Lines with low model confidence are highlighted for the teacher.
 3. **Keep three things:** the photo, the text the model read and the text the teacher confirmed.
 4. **Grade only confirmed text.**
@@ -63,6 +63,7 @@ SciEntsBank and ASAP-AES contain text only, with no photos of the papers. The te
 - Paper flat, camera directly above
 - Even light, with no shadow across the text
 - Dark pen on white or lined paper
+- No notebook rings in the picture, or crop them away
 
 ## Privacy
 
