@@ -8,7 +8,7 @@ from app.commands import fill_essay_demo
 from app.extensions import db
 from app.models import Answer, Exam, GradeReview
 from gradewise.data.asap import SCALES, load_asap, split_asap, to_score, to_share
-from gradewise.essay.features import NAMES, essay_features
+from gradewise.essay.features import NAMES, essay_features, essay_vectors
 from gradewise.essay.scorer import kappa, learn_from_teacher, predict_new_topics, score_report
 from gradewise.pipeline import grade_essay
 from gradewise.schema import MIN_MARKED, GradingRequest
@@ -192,3 +192,17 @@ def test_demo_writers_cannot_log_in_and_are_not_offered_for_papers(
     teacher.post(f"/teacher/exams/{number}/status", data={"status": "open"})
     page = teacher.get(f"/teacher/exams/{number}").text
     assert "Demo Student" in page and "Writer 01" not in page
+
+
+@pytest.mark.parametrize("count", [3, 40])
+def test_every_essay_gets_one_vector(count):
+    """Also when there are fewer essays than numbers in a vector, as in the rehearsal of step 15."""
+
+    class Encoder:
+        def encode(self, texts, **options):
+            return np.array([np.full(12, len(text.split())) for text in texts], float)
+
+    essays = ["word " * 200] * count  # cut into parts of 150 and 50 words
+    vectors = essay_vectors(essays, Encoder())
+    assert vectors.shape == (count, 12)
+    assert (vectors == 100).all()

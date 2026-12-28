@@ -76,6 +76,27 @@ def predict_new_topics(name: str, features: pd.DataFrame, table: pd.DataFrame, s
     return predicted.clip(0, 1)
 
 
+def predict_test(
+    name: str,
+    learn: tuple[pd.DataFrame, pd.DataFrame],
+    test: tuple[pd.DataFrame, pd.DataFrame],
+    new_topics: bool = False,
+    seed: int = 42,
+):
+    """Learn from the training essays and predict the test essays. Each pair is (features, table).
+
+    With new_topics, the model for a topic learns only from the other topics.
+    """
+    (features, table), (test_features, test_table) = learn, test
+    predicted = np.zeros(len(test_table))
+    for topic in sorted(test_table["topic"].unique()):
+        rows = (table["topic"] != topic) if new_topics else (table["topic"] == topic)
+        check = (test_table["topic"] == topic).to_numpy()
+        model = build_model(name, seed).fit(features[rows], table.loc[rows, "share"])
+        predicted[check] = model.predict(test_features[check])
+    return predicted.clip(0, 1)
+
+
 def kappa(true, predicted) -> float:
     """Quadratic Weighted Kappa: 1 is perfect, 0 is what chance would give."""
     if len(set(true)) == len(set(predicted)) == 1:
