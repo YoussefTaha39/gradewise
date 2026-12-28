@@ -30,7 +30,7 @@ Each tool has one clear job. A new dependency should replace one of these or do 
 | PyTorch | Runs both Transformer models | Required by the libraries above |
 | SentencePiece | The T5 tokenizer | Needed by T5 |
 
-spaCy covers what NLTK was listed for in the original proposal, so NLTK is not needed.
+spaCy also covers what NLTK would do, so NLTK is not needed.
 
 ## Machine learning
 
