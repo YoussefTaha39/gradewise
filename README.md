@@ -309,8 +309,7 @@ gradewise/
     ├── methodology.md         NLP method and evaluation design
     ├── photo_to_text.md       Reading handwritten answers
     ├── tools.md               Tool choices and reasons
-    ├── report/                Technical report and slides
-    └── GradeWise_Project_Plan.pdf  Original proposal, replaced by plan.md
+    └── report/                Technical report and slides
 ```
 
 Every Python file starts with its job, input and output.
