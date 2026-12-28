@@ -1,4 +1,4 @@
-# Model configuration (planned starting values, not tuned results).
+# Model configuration. These settings were used for all results.
 # Read with gradewise.config.load_settings. Never tune on a test split.
 
 seed: 42

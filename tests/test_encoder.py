@@ -1,5 +1,8 @@
 """Tests for the DistilBERT classifier, with a tiny untrained model instead of the real one."""
 
+import importlib.util
+from pathlib import Path
+
 import pandas as pd
 import pytest
 from transformers import (
@@ -8,7 +11,8 @@ from transformers import (
     DistilBertForSequenceClassification,
 )
 
-from gradewise.schema import LABELS
+from gradewise.pipeline import Grader
+from gradewise.schema import LABELS, GradingRequest
 from gradewise.short_answer import encoder
 
 WORDS = [
@@ -119,3 +123,18 @@ def test_starting_from_a_model_with_three_labels_gives_five(tiny, tmp_path):
 def test_missing_model_is_explained(tmp_path):
     with pytest.raises(FileNotFoundError, match="train_encoder"):
         encoder.AnswerClassifier.load(tmp_path)
+
+
+def test_every_step_of_one_answer_can_be_shown(tiny, monkeypatch, capsys):
+    path = Path(__file__).resolve().parents[1] / "scripts/grade_example.py"
+    spec = importlib.util.spec_from_file_location("grade_example", path)
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    grader = Grader(classifier=tiny)
+    monkeypatch.setattr(tiny, "predict", lambda table: ["partially_correct_incomplete"])
+    request = GradingRequest("why?", "hot ice does melt", " it  does melt", 2, ("melt", "hot"))
+    script.show_steps(grader, request, grader.grade(request))
+    printed = capsys.readouterr().out
+    assert "'it does melt'" in printed
+    assert "[CLS] hot ice does melt [SEP] it does melt [SEP]" in printed
+    assert "2 x (0.5 + 1/2) / 2 = 1," in printed

@@ -1,10 +1,10 @@
 # Tools
 
-**Status: selected, not yet used in code.** Each tool has one clear job. A new dependency should replace one of these or do something none of them can.
+Each tool has one clear job. A new dependency should replace one of these or do something none of them can.
 
 ## Data
 
-| Tool | What we will use it for |
+| Tool | What we use it for |
 |---|---|
 | pandas | Load, clean and join the datasets |
 | NumPy | Hold feature arrays and embeddings |
@@ -13,7 +13,7 @@
 
 ## Photo to text
 
-| Tool | What we will use it for | Why this one |
+| Tool | What we use it for | Why this one |
 |---|---|---|
 | Pillow, OpenCV | Open photos, check quality, straighten and clean | Standard image tools that run on a CPU |
 | docTR | Find words and group them into lines | TrOCR reads only one line at a time |
@@ -22,7 +22,7 @@
 
 ## NLP
 
-| Tool | What we will use it for | Why this one |
+| Tool | What we use it for | Why this one |
 |---|---|---|
 | spaCy (`en_core_web_sm`) | Tokens, sentences, lemmas, negation and phrase matching for rubric concepts | One pipeline covers all five needs |
 | Sentence Transformers (`all-MiniLM-L6-v2`) | Turn answers into meaning vectors | Small enough to run on a laptop CPU |
@@ -34,7 +34,7 @@ spaCy covers what NLTK was listed for in the original proposal, so NLTK is not n
 
 ## Machine learning
 
-| Tool | What we will use it for | Why this one |
+| Tool | What we use it for | Why this one |
 |---|---|---|
 | scikit-learn | TF-IDF, Logistic Regression, SVM, baselines, splits and metrics | One consistent interface for training and evaluation |
 | XGBoost | Essay score regression | Handles mixed numeric features well |
@@ -45,7 +45,7 @@ scikit-learn also provides Macro-F1 (`f1_score`), Quadratic Weighted Kappa (`coh
 
 ## Web application
 
-| Tool | What we will use it for |
+| Tool | What we use it for |
 |---|---|
 | Flask | Pages and routes |
 | Flask-SQLAlchemy, psycopg | Database models and the PostgreSQL connection |
@@ -57,7 +57,7 @@ scikit-learn also provides Macro-F1 (`f1_score`), Quadratic Weighted Kappa (`coh
 
 ## Quality
 
-| Tool | What we will use it for |
+| Tool | What we use it for |
 |---|---|
 | pytest | Automated tests |
 | Ruff | Formatting and code checks |

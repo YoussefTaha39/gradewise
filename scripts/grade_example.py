@@ -2,6 +2,7 @@
 
 List the questions:       python scripts/grade_example.py --list
 Grade your own answer:    python scripts/grade_example.py --question melting --answer "It melts."
+Show every step:          add --steps
 Grade all sample answers: python scripts/grade_example.py --samples
 """
 
@@ -12,7 +13,9 @@ import pandas as pd
 import yaml
 
 from gradewise.pipeline import Grader
+from gradewise.preprocessing.text import clean_text
 from gradewise.schema import GradingRequest, GradingResult
+from gradewise.short_answer.marks import LABEL_VALUE
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,6 +50,34 @@ def show(request: GradingRequest, result: GradingResult) -> None:
     print("Feedback: ", result.feedback)
     if result.warning:
         print("Check:    ", result.warning)
+
+
+def show_steps(grader: Grader, request: GradingRequest, result: GradingResult) -> None:
+    """Print what every stage of the grading passes to the next one."""
+    row = pd.DataFrame(
+        [{"reference_answer": request.reference_answer, "student_answer": request.student_answer}]
+    )
+    model = grader.classifier
+    ids = model.encode(row)["input_ids"][0].tolist()
+    print("1. Raw text:     ", repr(request.student_answer))
+    print("2. Cleaned text: ", repr(clean_text(request.student_answer)))
+    print("3. Tokens:       ", " ".join(model.tokenizer.convert_ids_to_tokens(ids)))
+    print("4. Token IDs:    ", " ".join(map(str, ids)))
+    print("5. Probabilities of the labels:")
+    for label, value in model.probabilities(row).iloc[0].sort_values(ascending=False).items():
+        print(f"     {label:<30} {value:.3f}")
+    covered = len(result.covered_concepts)
+    concepts = covered + len(result.missing_concepts)
+    value = LABEL_VALUE[result.label]
+    print(f"6. Concepts:      {covered} of {concepts} covered")
+    if value == 0 or not concepts:
+        print(f"7. Marks:         {result.suggested_marks:g}, from the label alone")
+    else:
+        print(
+            f"7. Marks:         {result.max_marks:g} x ({value:g} + {covered}/{concepts}) / 2 = "
+            f"{result.suggested_marks:g}, rounded to the nearest half"
+        )
+    print()
 
 
 def grade_samples(grader: Grader, questions: dict[str, dict]) -> None:
@@ -98,6 +129,7 @@ def main() -> None:
     parser.add_argument("--samples", action="store_true", help="grade all sample answers")
     parser.add_argument("--question", choices=questions, help="id of the question")
     parser.add_argument("--answer", help="the student's answer")
+    parser.add_argument("--steps", action="store_true", help="show what happens at every stage")
     options = parser.parse_args()
 
     if options.list:
@@ -107,7 +139,11 @@ def main() -> None:
         grade_samples(Grader(), questions)
     elif options.question and options.answer is not None:
         request = build_request(questions[options.question], options.answer)
-        show(request, Grader().grade(request))
+        grader = Grader()
+        result = grader.grade(request)
+        if options.steps:
+            show_steps(grader, request, result)
+        show(request, result)
     else:
         parser.error("use --list, --samples, or --question with --answer")
 

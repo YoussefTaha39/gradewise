@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-in%20development-orange" alt="Status: in development">
-  <img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/status-final%20version-2f7d4f" alt="Status: final version">
+  <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white" alt="Python 3.11 or 3.12">
   <img src="https://img.shields.io/badge/spaCy-NLP-09A3D5?logo=spacy&logoColor=white" alt="spaCy">
   <img src="https://img.shields.io/badge/Transformers-encoder%20%2B%20decoder-FFD21E?logo=huggingface&logoColor=white" alt="Transformers: encoder and decoder">
   <img src="https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
@@ -14,14 +14,16 @@
 
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
-> [!NOTE]
-> **Current stage: all parts work and the final evaluation is done.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Online exams work from start to finish on the [website](docs/steps/step-11.md): a teacher creates an exam, students answer it, the system suggests marks and the teacher approves them. [Paper exams](docs/steps/step-13.md) work too: the teacher uploads photos, corrects the text that the system read, and sends it to the same grading. For [essays](docs/steps/step-14.md), the system learns from the teacher's own marks.
+![The front page of GradeWise: a suggested mark in pencil, which the teacher can approve](docs/assets/home.png)
+
+**Start here:** [technical report](docs/report/GradeWise_Report.pdf) · [slides](docs/report/GradeWise_Slides.pptx) · [main notebook with the final results](notebooks/07_error_analysis.ipynb) · [run one example](#getting-started)
 
 ## Contents
 
 - [Why GradeWise](#why-gradewise)
 - [Features](#features)
 - [How it works](#how-it-works)
+- [The website](#the-website)
 - [NLP approach](#nlp-approach)
 - [Transformer models](#transformer-models)
 - [Datasets](#datasets)
@@ -86,6 +88,18 @@ Both modes use the same grading engines, so the same answer text gets the same s
 
 Short answers and essays use separate engines. A short answer can be checked against one reference answer. An essay cannot, so the system learns from essays that the teacher has marked. The full design is in [docs/architecture.md](docs/architecture.md).
 
+## The website
+
+Pencil means suggestion, and ink means decision. Here, the model accepted a wrong answer, but the rubric check noticed that the student denies the need for light:
+
+![Marking page with a suggestion of 2.5 of 3 and a warning about sunlight](docs/assets/review.png)
+
+The student sees only the marks that the teacher approved, after the exam is closed:
+
+![Results page of a student with approved marks in red ink](docs/assets/result.png)
+
+The screenshots show recorded results of our trained model, from [results/07_samples.csv](results/07_samples.csv).
+
 ## NLP approach
 
 | Step | Method | Why |
@@ -134,7 +148,7 @@ FLAN-T5 is switched off because its best setup passed our feedback rules in only
 | [SciEntsBank](https://github.com/myrosia/semeval-2013-task7) | Short answers, five correctness labels | 10,804 answers |
 | [ASAP-AES](https://www.kaggle.com/c/asap-aes) | Essays, eight prompts | 12,976 training essays |
 
-Both contain text only, with no photos, so the team will also build a small set of photographed handwritten answers to test the photo step.
+Both contain text only, so we tested the photo step on seven photos of our own handwriting. They are private and not in this repository.
 
 The files are not stored in this repository. See [data/README.md](data/README.md) for access and license notes.
 
@@ -190,7 +204,7 @@ The lead on new questions is confirmed: our grader wins in 99.6% of 2,000 random
 
 ## Getting started
 
-You need Git and Python 3.11.
+You need Git and Python 3.11 or 3.12.
 
 **1. Clone the repository**
 
@@ -215,22 +229,25 @@ pip install -e .
 python -m spacy download en_core_web_sm
 ```
 
-The install includes PyTorch, so the download is large. A GPU, such as the one in Google Colab, is recommended for fine-tuning DistilBERT.
+The install includes PyTorch, so the download is large.
 
-**4. Train the grading model**
+**4. Create the grading model**
 
 ```bash
-python scripts/train_encoder.py
+python scripts/train_encoder.py --grader
 ```
 
-The trained model is not on GitHub. Training takes about 40 minutes on an RTX 3050 and needs an NVIDIA card. [Step 6](docs/steps/step-06.md) explains how to set it up.
+The trained model is not on GitHub, because the page of its starting model lists no license. This command downloads the data and trains the model that the website uses. It takes about 6 minutes on an RTX 3050 and roughly 40 minutes without a graphics card. [Step 6](docs/steps/step-06.md) explains how to use an NVIDIA card on Windows. Without the option, the script repeats our full experiment.
 
 **5. Grade an answer**
 
 ```bash
 python scripts/grade_example.py --list
 python scripts/grade_example.py --question melting --answer "It becomes liquid."
+python scripts/grade_example.py --question melting --answer "It becomes liquid." --steps
 ```
+
+`--steps` also shows what happens in between: the cleaned text, the tokens and their IDs, the probability of every label, and the calculation of the marks.
 
 **6. Open the website**
 
@@ -292,10 +309,11 @@ gradewise/
     ├── methodology.md         NLP method and evaluation design
     ├── photo_to_text.md       Reading handwritten answers
     ├── tools.md               Tool choices and reasons
+    ├── report/                Technical report and slides
     └── GradeWise_Project_Plan.pdf  Original proposal, replaced by plan.md
 ```
 
-The Python files describe their job, input and output. Their code is added step by step.
+Every Python file starts with its job, input and output.
 
 ## Roadmap
 
@@ -318,7 +336,7 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] **Milestone C:** paper exams work from photos
 - [x] Essays: Kappa of 0.75 on known topics, the same as two people, but only 0.46 on new ones
 - [x] Final evaluation: 0.514 against 0.351 for TF-IDF on new questions, and a tie on new subjects
-- [ ] **Milestone D:** report and slides
+- [x] **Milestone D:** report, slides and a setup test from a fresh copy
 
 [docs/plan.md](docs/plan.md) lists all 16 steps with their files, tasks and checks.
 

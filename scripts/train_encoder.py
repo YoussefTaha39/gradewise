@@ -4,8 +4,12 @@ It trains four setups, three times each with different random seeds. It saves th
 predictions in results/, and three models in models/ (not in Git). If it stops, run it again: runs
 already saved in results/ are skipped. To start over, delete the results/06_*.csv files.
 
-Run:  python scripts/train_encoder.py
-Test: python scripts/train_encoder.py --quick
+The finished runs are in the repository, so a fresh copy would skip all of them. To create only the
+model that grades answers, use --grader. It does not change anything in results/.
+
+Grading model:   python scripts/train_encoder.py --grader
+Full experiment: python scripts/train_encoder.py
+Short test:      python scripts/train_encoder.py --quick
 """
 
 import argparse
@@ -29,20 +33,37 @@ VARIANTS = {
     "NLI start": {"start_from": "nli_model"},
 }
 SAVED = ("without question", "balanced labels", "NLI start")
+GRADER = "NLI start"  # chosen in step 6, with the first seed
+
+
+def train_grader(data: pd.DataFrame, validation: pd.DataFrame) -> None:
+    """Train and save only the model that the website uses."""
+    classifier, _ = encoder.train_new(data, validation, seed=SEEDS[0], **VARIANTS[GRADER])
+    classifier.save(encoder.DEFAULT_PATH)
+    score = macro_f1(validation["label"], classifier.predict(validation))
+    print(f"Macro-F1 on validation: {score:.3f}. Ours was 0.395, small differences are normal.")
+    print(f"Saved in {encoder.DEFAULT_PATH}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fine-tune DistilBERT on the training answers.")
     parser.add_argument("--quick", action="store_true", help="short test that saves nothing")
-    quick = parser.parse_args().quick
+    parser.add_argument("--grader", action="store_true", help="train only the grading model")
+    options = parser.parse_args()
+    if options.grader and (encoder.DEFAULT_PATH / "input.json").exists():
+        parser.error(f"{encoder.DEFAULT_PATH} already exists. Rename it first to train a new one.")
+    quick = options.quick
 
     device = encoder.pick_device()
     print("Training on", torch.cuda.get_device_name() if device == "cuda" else "the processor")
     if device == "cpu" and not quick:
-        print("Warning: no NVIDIA card found. This will take hours. Press Ctrl+C to stop.")
+        print("Warning: no NVIDIA card found. One model takes about 40 minutes, all of them hours.")
 
     splits = load_scientsbank()
     data, validation = splits["train"], splits["validation"]
+    if options.grader:
+        train_grader(data, validation)
+        return
     if quick:
         data, validation = data.sample(64, random_state=0), validation.sample(64, random_state=0)
 
@@ -55,13 +76,13 @@ def main() -> None:
         print(f"{len(scores)} finished runs found. They will be skipped.")
     done = {(row["variant"], row["seed"]) for row in scores}
 
-    for name, options in VARIANTS.items():
+    for name, settings in VARIANTS.items():
         for seed in SEEDS[:1] if quick else SEEDS:
             if (name, seed) in done:
                 continue
             print(f"DistilBERT {name}, seed {seed}", flush=True)
             start = time.time()
-            classifier, history = encoder.train_new(data, validation, seed=seed, **options)
+            classifier, history = encoder.train_new(data, validation, seed=seed, **settings)
             predicted = classifier.predict(validation)
             minutes = (time.time() - start) / 60
             print(f"  finished in {minutes:.1f} minutes")
@@ -89,6 +110,8 @@ def main() -> None:
 
     print(pd.DataFrame(scores).round(3).to_string(index=False))
     print("Quick test passed. Nothing was saved." if quick else "Saved in results/ and models/.")
+    if not quick and not (encoder.DEFAULT_PATH / "input.json").exists():
+        print("The grading model is missing. Create it with: train_encoder.py --grader")
 
 
 if __name__ == "__main__":
