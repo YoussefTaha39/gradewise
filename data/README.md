@@ -16,13 +16,7 @@ Read each license or set of rules at its source before using or sharing the data
 
 ## Handwritten answer photos
 
-The datasets above contain text only, so the team will create its own photo test set. Store it in `data/raw/handwriting/`, which Git ignores.
-
-- [ ] Choose answers from SciEntsBank, covering every label
-- [ ] Have several people copy them by hand
-- [ ] Photograph them with different phones and lighting
-- [ ] Save the exact text beside each photo
-- [ ] Get each writer's permission and leave names off the paper
+The datasets above contain text only, so we made a small test set of our own: seven photos of handwritten answers with their exact text. They are in `data/raw/handwriting/`, which Git ignores, because handwriting is personal. [Step 3](../docs/steps/step-03.md) and [step 12](../docs/steps/step-12.md) used them.
 
 The [IAM Handwriting Database](https://fki.tic.heia-fr.ch/databases/iam-handwriting-database) is an optional extra source, free for non-commercial research after registration. TrOCR's handwriting model was fine-tuned on it, so good results there do not prove it works on phone photos.
 

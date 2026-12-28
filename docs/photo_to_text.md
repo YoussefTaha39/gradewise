@@ -46,7 +46,7 @@ It reads **one line at a time**, which is why step 4 is needed. Its handwriting 
 3. **Keep three things:** the photo, the text the model read and the text the teacher confirmed.
 4. **Grade only confirmed text.**
 
-## How it will be tested
+## How it was tested
 
 | Question | Measure |
 |---|---|
@@ -55,7 +55,7 @@ It reads **one line at a time**, which is why step 4 is needed. Its handwriting 
 | Does clean-up help? | Error rate with and without step 3, on the same photos |
 | How much work is left for the teacher? | Share of lines corrected |
 
-SciEntsBank and ASAP-AES contain text only, with no photos of the papers. The team will need its own test set: handwritten copies of selected answers, photographed with phones, with the exact text written down. Use several writers and different lighting.
+SciEntsBank and ASAP-AES contain text only, with no photos of the papers. We used seven photos of our own handwriting, with the exact text written down. [Step 12](steps/step-12.md) and [step 15](steps/step-15.md) have the results.
 
 ## Taking a good photo
 

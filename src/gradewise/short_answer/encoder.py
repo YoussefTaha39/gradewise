@@ -88,7 +88,9 @@ class AnswerClassifier:
         """Load a model trained by scripts/train_encoder.py."""
         path = Path(path)
         if not (path / "input.json").exists():
-            raise FileNotFoundError(f"No model in {path}. Run scripts/train_encoder.py first.")
+            raise FileNotFoundError(
+                f"No model in {path}. Create it with: python scripts/train_encoder.py --grader"
+            )
         options = json.loads((path / "input.json").read_text(encoding="utf-8"))
         model = AutoModelForSequenceClassification.from_pretrained(path)
         return cls(model, AutoTokenizer.from_pretrained(path), **options)

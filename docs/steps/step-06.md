@@ -158,7 +158,8 @@ Then:
 ```bash
 pytest
 python scripts/train_encoder.py --quick   # a short test that saves nothing
-python scripts/train_encoder.py           # about 40 minutes on an RTX 3050
+python scripts/train_encoder.py --grader  # only the model that the website uses
+python scripts/train_encoder.py           # the full experiment, about 40 minutes on an RTX 3050
 ```
 
 If training stops, run the same command again. Finished models are skipped. Then open the notebook, run the first code cell and everything from section 3.

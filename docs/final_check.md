@@ -5,6 +5,7 @@ Run through this list on the computer that you will use in the discussion. The a
 ## Before you start
 
 - [ ] `pytest` passes
+- [ ] `python scripts/grade_example.py --question melting --answer "It becomes liquid." --steps` shows seven steps and **1 of 2**
 - [ ] `python -m flask --app app init-db` lists `photo_lines`
 - [ ] The website starts and the front page opens
 

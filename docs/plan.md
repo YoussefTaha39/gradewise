@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 15 are done. Step 16 is next.
+**Status:** steps 1 to 15 are done. In step 16, only the check on a second computer and the rehearsal are left.
 
 ## Overview
 
@@ -318,17 +318,19 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Goal:** Be ready to present.
 
-**Files:** `README.md`, Report and slides
+**Files:** `README.md`, `docs/report/`
 
-- [ ] Add a real example, screenshots and results to the README
-- [ ] Write the report, including limits and AI assistance
-- [ ] Prepare the slides
+- [x] Add a real example, screenshots and results to the README
+- [x] Write the report, including limits and AI assistance
+- [x] Prepare the slides
 - [ ] Ask a teammate to set up the project from a fresh copy
 - [ ] Rehearse with unfamiliar questions, so everyone can explain every part
 
 **Done when:** A teammate can run the project using only the README.
 
 **Keep for the discussion:** The complete project.
+
+**Documentation:** [steps/step-16.md](steps/step-16.md)
 
 > **Milestone D:** the project is ready to submit.
 
