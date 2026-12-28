@@ -1,6 +1,6 @@
 # NLP methodology
 
-**Status:** short answers ([steps 1 to 8](steps/)) and essays ([step 14](steps/step-14.md)) are built and measured. The final evaluation is still planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 5, 6, 11 and 13.
+**Status:** short answers ([steps 1 to 8](steps/)) and essays ([step 14](steps/step-14.md)) are built and measured. The final results are in [step 15](steps/step-15.md). Source: [project plan](GradeWise_Project_Plan.pdf), sections 5, 6, 11 and 13.
 
 ## Preprocessing
 

@@ -18,7 +18,7 @@
     <p class="field-hint only-essay">You mark the first 50 essays yourself. After that, GradeWise learns from your marks and suggests marks for the others. It looks at the form of an essay, not at whether it is true.</p>
     {{ field(form.prompt, rows=2) }}
     <div class="marks-field">{{ field(form.max_marks, step="0.5") }}</div>
-    {{ field(form.reference_answer, hint="Write it the way a very good student would.", rows=3) }}
+    {{ field(form.reference_answer, hint="Use full sentences and the words that students use. In our tests, a very short reference caused many wrong marks.", rows=3) }}
     <fieldset class="concept-editor"{% if concept_error %} aria-describedby="concept-error"{% endif %}>
       <legend>Expected concepts</legend>
       <p class="field-hint">Use short phrases, such as <strong>ice melts</strong>. Under "Also accepted", add other ways to say it, with commas between them: <strong>turns into water, becomes liquid</strong>. Each concept counts equally.</p>

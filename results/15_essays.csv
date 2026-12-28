@@ -1,0 +1,65 @@
+topic,essays,kappa,setting,model,error in points,error in share
+1,357,0.7583,two people,two people,,
+2,360,0.8346,two people,two people,,
+3,345,0.732,two people,two people,,
+4,354,0.8533,two people,two people,,
+5,361,0.7418,two people,two people,,
+6,360,0.7991,two people,two people,,
+7,314,0.7295,two people,two people,,
+8,144,0.6668,two people,two people,,
+1,357,0.8101,known topics,words only,0.6162,0.0682
+2,360,0.648,known topics,words only,0.3361,0.0852
+3,345,0.5011,known topics,words only,0.4551,0.161
+4,354,0.6697,known topics,words only,0.4322,0.1638
+5,361,0.7295,known topics,words only,0.3961,0.1143
+6,360,0.6569,known topics,words only,0.4806,0.1344
+7,314,0.6062,known topics,words only,2.6911,0.0898
+8,144,0.4083,known topics,words only,3.8819,0.0649
+1,357,0.8461,known topics,"regression, 14 features",0.5798,0.0608
+2,360,0.7176,known topics,"regression, 14 features",0.3,0.0782
+3,345,0.6404,known topics,"regression, 14 features",0.3681,0.1498
+4,354,0.7196,known topics,"regression, 14 features",0.3898,0.1512
+5,361,0.7549,known topics,"regression, 14 features",0.385,0.1124
+6,360,0.6738,known topics,"regression, 14 features",0.4528,0.1272
+7,314,0.6899,known topics,"regression, 14 features",2.4745,0.0827
+8,144,0.6405,known topics,"regression, 14 features",3.3125,0.0549
+1,357,0.8496,known topics,XGBoost with meaning,0.5658,0.0615
+2,360,0.7104,known topics,XGBoost with meaning,0.3028,0.0799
+3,345,0.6213,known topics,XGBoost with meaning,0.3797,0.1494
+4,354,0.7855,known topics,XGBoost with meaning,0.3136,0.1333
+5,361,0.7911,known topics,XGBoost with meaning,0.3546,0.1037
+6,360,0.7916,known topics,XGBoost with meaning,0.3556,0.1075
+7,314,0.7758,known topics,XGBoost with meaning,2.1019,0.071
+8,144,0.662,known topics,XGBoost with meaning,3.1111,0.0521
+1,357,0.4722,new topics,words only,0.9692,0.0957
+2,360,0.1658,new topics,words only,1.3583,0.2624
+3,345,0.4537,new topics,words only,0.5275,0.2209
+4,354,0.5481,new topics,words only,0.4774,0.2274
+5,361,0.0835,new topics,words only,0.7701,0.1677
+6,360,0.0832,new topics,words only,1.0417,0.224
+7,314,0.4635,new topics,words only,2.9204,0.0979
+8,144,0.1632,new topics,words only,9.0,0.1496
+1,357,0.5573,new topics,"regression, 14 features",0.8908,0.0949
+2,360,0.2186,new topics,"regression, 14 features",1.2111,0.2358
+3,345,0.3985,new topics,"regression, 14 features",0.5391,0.1947
+4,354,0.5307,new topics,"regression, 14 features",0.5198,0.1998
+5,361,0.4497,new topics,"regression, 14 features",0.6288,0.1624
+6,360,0.4421,new topics,"regression, 14 features",0.6167,0.1692
+7,314,0.4568,new topics,"regression, 14 features",3.8248,0.1279
+8,144,0.4178,new topics,"regression, 14 features",5.3889,0.0897
+1,357,0.3886,new topics,XGBoost with meaning,1.4062,0.1444
+2,360,0.3932,new topics,XGBoost with meaning,0.7861,0.1646
+3,345,0.4316,new topics,XGBoost with meaning,0.5594,0.2058
+4,354,0.5745,new topics,XGBoost with meaning,0.4859,0.1739
+5,361,0.5465,new topics,XGBoost with meaning,0.6011,0.1594
+6,360,0.5255,new topics,XGBoost with meaning,0.6694,0.1797
+7,314,0.5228,new topics,XGBoost with meaning,3.8662,0.1279
+8,144,0.2525,new topics,XGBoost with meaning,8.5208,0.1415
+1,357,0.7934,after 50 marked essays,website,,
+2,360,0.6112,after 50 marked essays,website,,
+3,345,0.5045,after 50 marked essays,website,,
+4,354,0.6353,after 50 marked essays,website,,
+5,361,0.7042,after 50 marked essays,website,,
+6,360,0.5797,after 50 marked essays,website,,
+7,314,0.6273,after 50 marked essays,website,,
+8,144,0.5705,after 50 marked essays,website,,

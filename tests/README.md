@@ -22,3 +22,4 @@ Tests are added in the same step as the code they check. Run them with `pytest`.
 | `test_handwriting.py` | 12 | Bad photos are rejected with a reason; turned photos are straightened; lines keep their order; cut-off words are left out |
 | `test_paper.py` | 13 | Only confirmed text is graded; photos are private; files that are not photos are refused |
 | `test_essays.py` | 14 | Kappa matches a hand calculation; no suggestion before 50 marked essays; every essay suggestion has a warning |
+| `test_evaluation.py` | 15 | Errors are grouped correctly; a better model wins; test essays never influence a model |

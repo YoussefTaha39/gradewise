@@ -1,0 +1,9 @@
+photo,photos,exact,read,label of exact text,label of read text
+01,normal,the motor will not work,0-000 To the motor will not work,contradictory,contradictory
+01,harder,the motor will not work,the motor win not work,contradictory,contradictory
+02,normal,The motor will still work,The motor was still more 0,partially_correct_incomplete,contradictory
+02,harder,The motor will still work,spots to the motor will strike work,partially_correct_incomplete,partially_correct_incomplete
+08,normal,Because it had no vitamin C,"a 2 "" Because it had Mr. Vitamin 0",correct,correct
+08,harder,Because it had no vitamin C,Because it had Mr. Vitamin,correct,contradictory
+10,normal,The other 2 will stay lit,""" The Other 2 will stay lit .",correct,correct
+10,harder,The other 2 will stay lit,""" The Other 2 will stop kit",correct,contradictory
