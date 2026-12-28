@@ -71,4 +71,4 @@ def essay_vectors(essays, encoder, words_per_part: int = 150) -> np.ndarray:
             parts.append(" ".join(words[start : start + words_per_part]))
             owners.append(number)
     vectors = np.asarray(encoder.encode(parts, normalize_embeddings=True, show_progress_bar=False))
-    return pd.DataFrame(vectors).groupby(owners).mean().to_numpy()
+    return pd.DataFrame(vectors).groupby(np.array(owners)).mean().to_numpy()
