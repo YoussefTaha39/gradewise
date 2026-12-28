@@ -2,6 +2,8 @@
 
 **Result:** a plain DistilBERT did not beat the baseline (Macro-F1 **0.309** against **0.351** for TF-IDF), and it rarely recognized contradictions. Starting from a DistilBERT that was already trained to recognize them raised the average to **0.383**. This is our grading model.
 
+> **Update from step 15:** the final test confirmed the lead over TF-IDF on new questions (0.514 against 0.351). On new subjects it is a tie. See [step 15](step-15.md).
+
 ## What we did
 
 1. Joined the reference and the student's answer into one input.

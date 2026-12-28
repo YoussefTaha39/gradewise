@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 14 are done. Step 15 is next.
+**Status:** steps 1 to 15 are done. Step 16 is next.
 
 ## Overview
 
@@ -303,14 +303,16 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Files:** `scripts/evaluate.py`, `notebooks/07_error_analysis.ipynb`, `src/gradewise/evaluation/errors.py`, `results/README.md`
 
-- [ ] Run the test splits once, after all choices are fixed
-- [ ] Report unseen answers, questions and domains separately
-- [ ] Read real errors and group them
-- [ ] Measure how reading errors change grades
+- [x] Run the test splits once, after all choices are fixed
+- [x] Report unseen answers, questions and domains separately
+- [x] Read real errors and group them
+- [x] Measure how reading errors change grades
 
 **Done when:** Every number in the README matches a saved result.
 
 **Keep for the discussion:** One real error, its likely cause and a test for that cause.
+
+**Documentation:** [steps/step-15.md](steps/step-15.md)
 
 ### Step 16: Finish and rehearse
 
@@ -345,7 +347,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 14 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 15 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

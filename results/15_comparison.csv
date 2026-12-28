@@ -1,0 +1,4 @@
+table,questions,gain,95% from,95% to,grader wins,confirmed
+test_ua,135,0.079,-0.008,0.1715,0.9645,True
+test_uq,15,0.1628,0.0393,0.2655,0.996,True
+test_ud,46,-0.0052,-0.0634,0.0543,0.404,False

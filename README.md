@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: all parts work, final evaluation next.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Online exams work from start to finish on the [website](docs/steps/step-11.md): a teacher creates an exam, students answer it, the system suggests marks and the teacher approves them. [Paper exams](docs/steps/step-13.md) work too: the teacher uploads photos, corrects the text that the system read, and sends it to the same grading. For [essays](docs/steps/step-14.md), the system learns from the teacher's own marks.
+> **Current stage: all parts work and the final evaluation is done.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Online exams work from start to finish on the [website](docs/steps/step-11.md): a teacher creates an exam, students answer it, the system suggests marks and the teacher approves them. [Paper exams](docs/steps/step-13.md) work too: the teacher uploads photos, corrects the text that the system read, and sends it to the same grading. For [essays](docs/steps/step-14.md), the system learns from the teacher's own marks.
 
 ## Contents
 
@@ -147,21 +147,31 @@ The files are not stored in this repository. See [data/README.md](data/README.md
 | Essays | Quadratic Weighted Kappa | Mean Absolute Error, Pearson correlation |
 | Feedback | Factual accuracy, scored with written rules | Coverage of missing concepts |
 
-Every model will be compared with a baseline on the same held-out test data. For feedback, the baseline is a fixed sentence template.
+Every model is compared with a baseline on the same held-out test data. For feedback, the baseline is a fixed sentence template.
 
-### Results so far
+### Final results
 
-Short answers, on 681 validation answers to questions the models never saw:
+The rules were committed before the test data was opened, and the test ran once.
 
-| Model | Macro-F1 | Accuracy |
-|---|---|---|
-| Majority class | 0.110 | 0.380 |
-| Sentence-BERT with an SVM | 0.332 | 0.367 |
-| DistilBERT, average of 3 runs | 0.309 | 0.455 |
-| TF-IDF with the reference answer and an SVM | 0.351 | 0.432 |
-| **DistilBERT that first learned contradiction (NLI), average of 3 runs** | **0.383** | **0.524** |
+**Short answers** (Macro-F1):
 
-A plain DistilBERT did not recognize contradictions and lost to TF-IDF. Starting from a version trained on Natural Language Inference fixed part of the problem, and it accepts about half as many contradictory answers as TF-IDF. The lead over TF-IDF is small and still has to be confirmed. [Step 6](docs/steps/step-06.md) has the details. The final test tables have not been used yet.
+| Model | New answers | New questions | New subjects |
+|---|---|---|---|
+| Majority class | 0.121 | 0.146 | 0.118 |
+| TF-IDF with the reference answer | 0.432 | 0.351 | **0.442** |
+| Sentence-BERT | 0.493 | 0.259 | 0.351 |
+| **DistilBERT that first learned contradiction (NLI)** | **0.511** | **0.514** | 0.437 |
+
+The lead on new questions is confirmed: our grader wins in 99.6% of 2,000 random draws of the questions. On new subjects it is a tie. With the official score of the dataset's organizers, it reaches 0.639, 0.514 and 0.546, against 0.581, 0.384 and 0.375 for the best system of 2013.
+
+**Essays** (average Kappa):
+
+| | Known topics | New topics | After 50 marked essays |
+|---|---|---|---|
+| Our models | 0.75 | 0.45 | 0.63 |
+| Two people | 0.76 | | |
+
+**What it cannot do:** 39% of contradictory answers still get marks, and with only 5% wrong letters from a photo, 38% of the marks change. This is why the teacher confirms every text and approves every mark. [Step 15](docs/steps/step-15.md) has the details and real examples.
 
 ## Tools
 
@@ -307,7 +317,8 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Paper exams on the website: upload, crop, read, correct and grade
 - [x] **Milestone C:** paper exams work from photos
 - [x] Essays: Kappa of 0.75 on known topics, the same as two people, but only 0.46 on new ones
-- [ ] **Milestone D:** final evaluation and report
+- [x] Final evaluation: 0.514 against 0.351 for TF-IDF on new questions, and a tie on new subjects
+- [ ] **Milestone D:** report and slides
 
 [docs/plan.md](docs/plan.md) lists all 16 steps with their files, tasks and checks.
 

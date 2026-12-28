@@ -36,3 +36,11 @@ Every result added here must state:
 | 14 | Essays, XGBoost with meaning | Known topics, 5-fold | Average Kappa | 0.75 | 0.75 (two people) |
 | 14 | Essays, XGBoost with meaning | New topics, one left out each time | Average Kappa | 0.46 | 0.32 (number of words) |
 | 14 | Essays, regression after 50 marked essays | 300 essays of the same topic, 20 draws | Average Kappa | 0.63 | None |
+| **15** | **DistilBERT, NLI start** | **Final test, new answers** | **Macro-F1** | **0.511** | 0.432 (TF-IDF with reference, SVM) |
+| **15** | **DistilBERT, NLI start** | **Final test, new questions** | **Macro-F1** | **0.514** | 0.351 (TF-IDF with reference, SVM) |
+| **15** | **DistilBERT, NLI start** | **Final test, new subjects** | **Macro-F1** | **0.437** | 0.442 (TF-IDF with reference, SVM) |
+| 15 | Essays, XGBoost with meaning | Final test, known topics | Average Kappa | 0.75 | 0.76 (two people) |
+| 15 | Essays, XGBoost with meaning | Final test, new topics | Average Kappa | 0.45 | 0.30 (number of words) |
+| 15 | Essays, regression after 50 marked essays | Final test | Average Kappa | 0.63 | 0.76 (two people) |
+
+`06_predictions.csv` and `15_predictions.csv` contain answers from [SciEntsBank](https://github.com/myrosia/semeval-2013-task7), which is shared under a Creative Commons Attribution-ShareAlike license.

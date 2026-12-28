@@ -1,0 +1,17 @@
+table,model,answers,Macro-F1,accuracy,contradictory,called correct
+test_ua,Majority class,540,0.1206,0.4315,58,58
+test_ua,"TF-IDF with reference, SVM",540,0.4321,0.5259,58,14
+test_ua,"Sentence-BERT, SVM",540,0.4927,0.4815,58,20
+test_ua,"DistilBERT, NLI start",540,0.5111,0.6667,58,6
+test_uq,Majority class,733,0.1456,0.4106,64,64
+test_uq,"TF-IDF with reference, SVM",733,0.3509,0.4229,64,30
+test_uq,"Sentence-BERT, SVM",733,0.2594,0.2892,64,25
+test_uq,"DistilBERT, NLI start",733,0.5138,0.5907,64,22
+test_ud,Majority class,4562,0.1184,0.4202,417,417
+test_ud,"TF-IDF with reference, SVM",4562,0.4422,0.4987,417,108
+test_ud,"Sentence-BERT, SVM",4562,0.3512,0.2876,417,116
+test_ud,"DistilBERT, NLI start",4562,0.437,0.5719,417,86
+test_ua without seen answers,Majority class,516,0.1176,0.4167,57,57
+test_ua without seen answers,"TF-IDF with reference, SVM",516,0.4349,0.5271,57,13
+test_ua without seen answers,"Sentence-BERT, SVM",516,0.4963,0.4826,57,20
+test_ua without seen answers,"DistilBERT, NLI start",516,0.5137,0.6667,57,6
