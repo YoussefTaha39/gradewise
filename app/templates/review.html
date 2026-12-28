@@ -6,7 +6,7 @@
   <a class="back" href="{{ url_for('exams.show', exam_id=exam.id) }}">{{ exam.title }}</a>
   <div class="exam-head">
     <h1>{{ paper.student.name }}</h1>
-    <p>Handed in {{ moment(paper.submitted_at) }}{% if paper.submitted_by_id != paper.student_id %}, when the exam closed{% endif %}.
+    <p>{% if exam.mode == "paper" %}Sent{% else %}Handed in{% endif %} {{ moment(paper.submitted_at) }}{% if exam.mode == "online" and paper.submitted_by_id != paper.student_id %}, when the exam closed{% endif %}.
       <span data-marked>{{ paper.marked_count }}</span> of {{ count(paper.answers|length, "answer") }} marked,
       <strong class="in-ink"><span data-total>{{ number(paper.final_marks) }}</span> of {{ number(exam.total_marks) }}</strong> so far.</p>
   </div>
@@ -22,6 +22,12 @@
       <div class="sheet-body">
         <h2 class="question keep-lines"><span class="question-number">{{ question.position }}.</span> {{ question.prompt }}</h2>
         {% if answer.text %}<p class="written keep-lines">{{ answer.text }}</p>{% else %}<p class="no-answer">No answer</p>{% endif %}
+        {% if answer.images %}
+        <details class="photos"{% if not review %} open{% endif %}>
+          <summary>Photo of the answer</summary>
+          {% for image in answer.images %}<a href="{{ url_for('photos.show', image_id=image.id) }}" target="_blank"><img src="{{ url_for('photos.show', image_id=image.id) }}" alt="Handwritten answer to question {{ question.position }}, photo {{ image.page }}" loading="lazy"></a>{% endfor %}
+        </details>
+        {% endif %}
         {% if answer.warning and answer.text %}<p class="warning-note"><strong>Look closely.</strong> {{ answer.warning }}</p>{% endif %}
         {% if answer.covered_concepts or answer.missing_concepts %}
         <ul class="concepts">

@@ -15,18 +15,35 @@
     {% if exam.instructions %}<p class="keep-lines">{{ exam.instructions }}</p>{% endif %}
     <div class="exam-actions">
       {% if exam.can_change %}
-        {% if exam.mode == "online" and exam.questions %}{{ status_button("open", "Open exam for students") }}{% endif %}
+        {% if exam.questions %}{{ status_button("open", "Open exam for students" if exam.mode == "online" else "Open exam to add papers") }}{% endif %}
         <a class="btn btn-outline" href="{{ url_for('exams.edit', exam_id=exam.id) }}">Edit title and instructions</a>
       {% elif exam.status == "open" %}
         {{ status_button("closed", "Close exam", "btn-pen") }}
         {% if not exam.submissions %}{{ status_button("draft", "Back to draft", "btn-outline") }}{% endif %}
-        <p>Closing hands in every unfinished exam as it is.</p>
+        <p>{% if exam.mode == "online" %}Closing hands in every unfinished exam as it is.{% else %}Close it when all papers are sent to grading.{% endif %}</p>
       {% elif exam.status == "closed" %}
         {{ status_button("open", "Reopen exam", "btn-outline") }}
         <p>Exams that are handed in stay handed in. Students cannot see marks while the exam is open.</p>
       {% endif %}
     </div>
   </div>
+
+  {% if exam.mode == "paper" and exam.status == "open" %}
+  <section class="add-paper">
+    <h2>Add a paper</h2>
+    {% if students %}
+    <form method="post" action="{{ url_for('paper.new', exam_id=exam.id) }}">
+      {{ csrf() }}
+      <label for="student">Student</label>
+      <select class="form-select" id="student" name="student" required>
+        <option value="">Choose a student</option>
+        {% for student in students %}<option value="{{ student.id }}">{{ student.name }} ({{ student.email }})</option>{% endfor %}
+      </select>
+      <button class="btn btn-ink">Add paper</button>
+    </form>
+    {% else %}<p>Every student with an account has a paper. New students need to create an account first.</p>{% endif %}
+  </section>
+  {% endif %}
 
   {% if exam.submissions %}
   <section class="students">
@@ -46,8 +63,10 @@
       {% if paper.status == "submitted" %}
       <li><a href="{{ url_for('review.paper', exam_id=exam.id, submission_id=paper.id) }}"><strong>{{ paper.student.name }}</strong></a>
         <span class="paper-marks">{% if paper.is_marked %}<strong class="in-ink">{{ number(paper.final_marks) }} of {{ number(exam.total_marks) }}</strong>{% else %}{{ paper.marked_count }} of {{ paper.answers|length }} marked{% endif %}</span>
-        <span>Handed in {{ moment(paper.submitted_at) }}{% if paper.submitted_by_id != paper.student_id %}, when the exam closed{% endif %}</span>
+        <span>{% if exam.mode == "paper" %}Sent{% else %}Handed in{% endif %} {{ moment(paper.submitted_at) }}{% if exam.mode == "online" and paper.submitted_by_id != paper.student_id %}, when the exam closed{% endif %}</span>
       </li>
+      {% elif exam.mode == "paper" %}
+      <li><a href="{{ url_for('paper.write', exam_id=exam.id, submission_id=paper.id) }}"><strong>{{ paper.student.name }}</strong></a><span>Not sent to grading yet</span></li>
       {% else %}
       <li><strong>{{ paper.student.name }}</strong><span>Still writing</span></li>
       {% endif %}

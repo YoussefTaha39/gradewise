@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "_parts.html" import csrf %}
+{% block title %}{{ paper.student.name }}, {{ exam.title }} | GradeWise{% endblock %}
+{% macro post(endpoint, text, style="btn-quiet") %}
+<form method="post" action="{{ url_for(endpoint, exam_id=exam.id, submission_id=paper.id, **kwargs) }}">{{ csrf() }}<button class="btn {{ style }}">{{ text }}</button></form>
+{% endmacro %}
+{% set waiting = paper.has_waiting_photos %}
+{% block content %}
+<form method="post" id="exam" class="visually-hidden" data-total="{{ paper.answers|length }}" action="{{ url_for('paper.save', exam_id=exam.id, submission_id=paper.id) }}">{{ csrf() }}</form>
+<div class="container desk" id="paper" {% if waiting %}data-progress-url="{{ url_for('paper.progress', exam_id=exam.id, submission_id=paper.id) }}"{% endif %}>
+  <a class="back" href="{{ url_for('exams.show', exam_id=exam.id) }}">{{ exam.title }}</a>
+  <div class="exam-head">
+    <h1>{{ paper.student.name }}</h1>
+    <p>Add a photo of each answer. GradeWise reads it, and you correct the text. Keep the student's mistakes, because they are part of the answer.</p>
+  </div>
+  <ol class="paper">
+    {% for answer in paper.answers_in_order %}
+    {% set question = answer.question %}
+    {% set busy = answer.images|selectattr("is_waiting")|list %}
+    <li class="sheet photo-sheet" id="answer-{{ answer.id }}">
+      <h2 class="question keep-lines" id="question-{{ question.id }}"><span class="question-number">{{ question.position }}.</span> {{ question.prompt }}</h2>
+      <div class="compare{% if not answer.images %} no-photo{% endif %}">
+        {% if answer.images %}
+        <div class="compare-photos">
+          {% for image in answer.images %}
+          <figure>
+            <a href="{{ url_for('photos.show', image_id=image.id) }}" target="_blank"><img src="{{ url_for('photos.show', image_id=image.id) }}" alt="Answer to question {{ question.position }}, photo {{ image.page }}"></a>
+            {% if image.is_waiting %}
+              {% if image.id in listed %}<figcaption class="is-reading" role="status">Reading the handwriting. The first photo takes longer, because the models have to load.</figcaption>
+              {% else %}<figcaption class="has-problem">The reading was interrupted.{{ post("paper.read_again", "Read again", image_id=image.id) }}</figcaption>{% endif %}
+            {% elif image.quality != "read" %}
+              <figcaption class="has-problem">{{ messages.get(image.quality, "") }}
+              {% if image.quality in can_insist %}{{ post("paper.read_again", "Read it anyway", image_id=image.id) }}
+              {% elif image.quality == "failed" %}{{ post("paper.read_again", "Read again", image_id=image.id) }}{% endif %}</figcaption>
+            {% endif %}
+          </figure>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <div class="compare-text">
+          {% if busy %}
+          <p class="no-answer">The text appears here when the photo is read.</p>
+          {% else %}
+          <label for="text-{{ question.id }}">{{ "Text of the answer. Compare every word with the photo" if answer.images else "Type the answer, or add a photo" }}</label>
+          <textarea class="ruled" form="exam" id="text-{{ question.id }}" name="answer-{{ question.id }}" rows="3" maxlength="{{ max_letters[question.type] }}" spellcheck="false">
+{{ answer.text }}</textarea>
+          {% set unsure = [] %}
+          {% for image in answer.images %}{% for line in image.lines if line.is_uncertain %}{% set _ = unsure.append(line.text) %}{% endfor %}{% endfor %}
+          {% if unsure %}
+          <div class="unsure">
+            <p>The reader was least sure about these lines. The others can be wrong too.</p>
+            <ul>{% for text in unsure %}<li>{{ text }}</li>{% endfor %}</ul>
+          </div>
+          {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      <div class="photo-tools">
+        {% if answer.images|length < max_photos %}
+        <form method="post" enctype="multipart/form-data" class="upload" data-upload action="{{ url_for('paper.upload', exam_id=exam.id, submission_id=paper.id, answer_id=answer.id) }}">
+          {{ csrf() }}
+          <label for="photo-{{ answer.id }}">{{ "Add another photo" if answer.images else "Add a photo" }}</label>
+          <input class="form-control" type="file" id="photo-{{ answer.id }}" name="photo" accept="image/jpeg,image/png" required>
+          <div class="crop" data-crop hidden>
+            <p>Drag over the answer, so that only this answer is read. Leave out notebook rings and other text.</p>
+            <div class="crop-stage"><img alt="Your photo" data-preview><div class="crop-box" data-box hidden></div></div>
+            <p class="crop-state" data-crop-state role="status"></p>
+          </div>
+          {% for side in ("left", "top", "right", "bottom") %}<input type="hidden" name="{{ side }}">{% endfor %}
+          <button class="btn btn-ink">Read this photo</button>
+        </form>
+        {% endif %}
+        {% if answer.images %}
+        <details><summary>Start this answer again</summary>{{ post("paper.clear", "Remove its photos and text", "btn-pen", answer_id=answer.id) }}</details>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <details class="delete-paper"><summary>Delete this paper</summary>{{ post("paper.delete", "Delete the paper with its photos", "btn-pen") }}</details>
+</div>
+<div class="writing-bar">
+  <div class="container">
+    <p class="progress-text" data-progress hidden></p>
+    <p class="save-state" data-state role="status"></p>
+    <button class="btn btn-outline" form="exam" data-save>Save</button>
+    <button class="btn btn-ink" form="exam" name="next" value="check"{% if waiting %} disabled{% endif %}>Check and send</button>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/write.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/paper.js') }}" defer></script>
+{% endblock %}

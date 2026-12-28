@@ -1,6 +1,6 @@
 # System architecture
 
-**Status:** the short-answer engine, the feedback, the database, the login, online exams, grade review and the photo reader exist in code ([steps 1 to 12](steps/)). The rest is planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
+**Status:** the short-answer engine, the feedback, the database, the login, online exams, grade review and paper exams exist in code ([steps 1 to 13](steps/)). Essays are planned. Source: [project plan](GradeWise_Project_Plan.pdf), sections 4, 7 and 10.
 
 ## Components
 
@@ -37,7 +37,7 @@ The teacher chooses a mode when creating the exam.
 | Step | Online | Paper |
 |---|---|---|
 | 1 | Student logs in and opens the exam | Teacher selects the student and question |
-| 2 | Student types answers, which are saved as drafts | Teacher uploads one photo per answer |
+| 2 | Student types answers, which are saved as drafts | Teacher uploads and crops photos of each answer |
 | 3 | Student hands in, or the teacher closes the exam | System reads the text and the teacher confirms it |
 | 4 | Grading starts | Grading starts |
 | 5 | Teacher approves or changes the grade | Teacher approves or changes the grade |
@@ -59,6 +59,7 @@ erDiagram
     QUESTIONS ||--o{ ANSWERS : has
     SUBMISSIONS ||--o{ ANSWERS : includes
     ANSWERS ||--o{ ANSWER_IMAGES : "is read from"
+    ANSWER_IMAGES ||--o{ PHOTO_LINES : contains
     ANSWERS ||--o{ GRADE_REVIEWS : "is reviewed in"
 ```
 
@@ -70,7 +71,8 @@ erDiagram
 | Rubric criteria | Question, one expected concept with its accepted wordings. All concepts count equally |
 | Submissions | Student, exam, status, who submitted it (student or teacher), time |
 | Answers | Submission, question, final answer text, text read from the photo (paper only), label, suggested marks, concepts, feedback, warning |
-| Answer images (paper only) | Answer, file location, page order, quality result |
+| Answer images (paper only) | Answer, file name, page order, quality result |
+| Photo lines (paper only) | Photo, text as TrOCR read it, confidence |
 | Grade reviews | Answer, suggested marks, teacher's marks and feedback, reviewer, time. The newest one counts |
 
 Suggested and teacher-approved scores are stored separately. This keeps the teacher's decision final and makes the override rate measurable.

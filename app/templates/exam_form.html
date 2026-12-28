@@ -9,7 +9,7 @@
     {{ form.csrf_token }}
     {{ field(form.title) }}
     {{ choice(form.mode) }}
-    <p class="field-hint only-paper">You will upload photos of the papers. Paper exams can be prepared now, and opened when photo upload is ready.</p>
+    <p class="field-hint only-paper">You upload photos of the papers, and GradeWise reads the handwriting. You check the text before it is graded.</p>
     {{ field(form.instructions, hint="Students see this on the cover and at the top of the exam.", rows=3) }}
     <div><button class="btn btn-ink btn-lg">{{ "Save changes" if exam else "Create exam" }}</button></div>
   </form>

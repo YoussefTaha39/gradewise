@@ -103,13 +103,13 @@ def test_a_missing_model_stops_nothing(app, teacher, student, exam, ask):
             raise FileNotFoundError
 
     desk = app.extensions["grading"]
-    working, desk.grader = desk.grader, Missing()
+    working, desk.model = desk.model, Missing()
     write_and_hand_in(student, exam)
     page = teacher.get(exam["teacher"]).text
     assert "The grading model was not found" in page and "Suggest marks" in page
     assert decide(teacher, exam, answers(ask)[0], "1").status_code == 302  # marking by hand
 
-    desk.grader = working
+    desk.model = working
     teacher.post(f"{exam['teacher']}/grade")
     assert answers(ask)[0][2:] == ("correct", 1.5)
     assert "The grading model was not found" not in teacher.get(exam["teacher"]).text
@@ -122,7 +122,7 @@ def test_one_bad_answer_does_not_stop_the_next_student(app, student, exam, ask):
                 raise RuntimeError
             return super().predict(table)
 
-    app.extensions["grading"].grader = Grader(classifier=Fragile())
+    app.extensions["grading"].model = Grader(classifier=Fragile())
     write_and_hand_in(student, exam, "break it")
     other = app.test_client()
     sign_up(other)
@@ -135,7 +135,7 @@ def test_the_background_thread_takes_each_paper_once(app):
     done, seen = Event(), []
 
     class Watched(GradingDesk):
-        def grade_safely(self, submission_id):
+        def handle_safely(self, submission_id):
             seen.append(submission_id)
             if submission_id == 6:
                 done.set()
@@ -269,7 +269,7 @@ def test_student_never_sees_the_suggestion(teacher, student, exam, ask):
 
 
 def test_progress_counts_waiting_answers(app, teacher, student, exam):
-    app.extensions["grading"].grader = None
+    app.extensions["grading"].model = None
     app.extensions["grading"].load = lambda: 1 / 0
     write_and_hand_in(student, exam)
     assert teacher.get(f"{exam['teacher']}/progress").json == {"waiting": 6, "running": False}

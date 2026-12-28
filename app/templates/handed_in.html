@@ -6,7 +6,7 @@
   <a class="back" href="{{ url_for('pages.student') }}">All exams</a>
   <div class="exam-head">
     <h1>{{ exam.title }}</h1>
-    <p>Handed in {{ moment(submission.submitted_at) }}{% if submission.submitted_by_id != submission.student_id %}, when the teacher closed the exam{% endif %}.{% if not submission.is_released %} Your marks appear here when the exam is closed and your teacher has approved all of them.{% endif %}</p>
+    <p>Handed in {{ moment(submission.submitted_at) }}{% if exam.mode == "online" and submission.submitted_by_id != submission.student_id %}, when the teacher closed the exam{% endif %}.{% if not submission.is_released %} Your marks appear here when the exam is closed and your teacher has approved all of them.{% endif %}</p>
     {% if submission.is_released %}<p class="total">You got <strong class="in-ink">{{ number(submission.final_marks) }} of {{ number(exam.total_marks) }}</strong> marks.</p>{% endif %}
   </div>
   <ol class="paper">
@@ -16,6 +16,12 @@
       <div class="sheet-body">
         <h2 class="question keep-lines"><span class="question-number">{{ question.position }}.</span> {{ question.prompt }}</h2>
         {% if answers.get(question.id) %}<p class="written keep-lines">{{ answers[question.id] }}</p>{% else %}<p class="no-answer">No answer</p>{% endif %}
+        {% if images.get(question.id) %}
+        <details class="photos">
+          <summary>Photo of your answer</summary>
+          {% for image in images[question.id] %}<img src="{{ url_for('photos.show', image_id=image.id) }}" alt="Your handwritten answer to question {{ question.position }}, photo {{ image.page }}" loading="lazy">{% endfor %}
+        </details>
+        {% endif %}
         {% if review and review.comment %}<p class="teacher-note keep-lines"><strong>Feedback:</strong> {{ review.comment }}</p>{% endif %}
       </div>
       <div class="sheet-margin">{% if review %}{{ mark(number(review.final_marks), number(question.max_marks), "ink") }}{% else %}<p class="max-marks"><strong>{{ number(question.max_marks) }}</strong> {{ "mark" if question.max_marks == 1 else "marks" }}</p>{% endif %}</div>

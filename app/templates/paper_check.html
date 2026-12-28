@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_parts.html" import count, csrf %}
+{% block title %}Send the paper of {{ paper.student.name }} | GradeWise{% endblock %}
+{% set empty = paper.answers_in_order|selectattr("text", "equalto", "")|map(attribute="question.position")|list %}
+{% block content %}
+<div class="container desk narrow">
+  <a class="back" href="{{ url_for('paper.write', exam_id=exam.id, submission_id=paper.id) }}">Back to the paper</a>
+  <h1>Send the paper of {{ paper.student.name }} to grading?</h1>
+  <div class="sheet empty">
+    {% if empty %}<p class="warning-note">{{ count(empty|length, "question") }} without an answer: {{ empty|join(", ") }}.</p>{% endif %}
+    <p>By sending it, you confirm that the text says what the student wrote. It cannot change after that.</p>
+    <div class="d-flex flex-wrap gap-3">
+      <form method="post" action="{{ url_for('paper.send', exam_id=exam.id, submission_id=paper.id) }}">{{ csrf() }}<button class="btn btn-ink btn-lg">Confirm and send</button></form>
+      <a class="btn btn-outline btn-lg" href="{{ url_for('paper.write', exam_id=exam.id, submission_id=paper.id) }}">Keep checking</a>
+    </div>
+  </div>
+  <ol class="paper mt-4">
+    {% for answer in paper.answers_in_order if answer.text %}
+    <li class="sheet check-sheet"><h2 class="question">{{ answer.question.position }}. {{ answer.question.prompt }}</h2><p class="written keep-lines">{{ answer.text }}</p></li>
+    {% endfor %}
+  </ol>
+</div>
+{% endblock %}

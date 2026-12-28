@@ -1,7 +1,7 @@
 """Things that several test files use. pytest finds this file by itself."""
 
 import pytest
-from website import PASSWORD, StandIn, log_in
+from website import PASSWORD, StandIn, StandInReader, log_in
 
 from app import create_app
 from app.commands import fill_demo
@@ -10,7 +10,7 @@ from gradewise.pipeline import Grader
 
 
 @pytest.fixture
-def app():
+def app(tmp_path):
     app = create_app(
         {
             "TESTING": True,
@@ -19,7 +19,9 @@ def app():
             "WTF_CSRF_ENABLED": False,
             "TEACHER_CODE": "staff-room",
             "GRADER": Grader(classifier=StandIn()),
-            "GRADE_IN_BACKGROUND": False,
+            "READER": StandInReader(),
+            "WORK_IN_BACKGROUND": False,
+            "UPLOAD_FOLDER": tmp_path / "uploads",
         }
     )
     with app.app_context():
