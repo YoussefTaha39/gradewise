@@ -1,9 +1,10 @@
 // The exam page: save by itself while the student types, and say clearly if that fails.
 (() => {
   const form = document.getElementById("exam");
-  const state = form.querySelector("[data-state]");
-  const progress = form.querySelector("[data-progress]");
-  const boxes = [...form.querySelectorAll("textarea")];
+  // On the paper page, the bar and the text boxes are not inside the form.
+  const state = document.querySelector("[data-state]");
+  const progress = document.querySelector("p[data-progress]");
+  const boxes = [...form.elements].filter((element) => element.tagName === "TEXTAREA");
   const total = Number(form.dataset.total);
   const WAIT = 1500;
   const RETRY = 5000;
@@ -15,6 +16,7 @@
   let locked = false;
 
   const show = (text, isProblem = false) => {
+    form.dataset.unsaved = version === savedVersion ? "" : "yes"; // paper.js waits for this
     state.textContent = text;
     state.classList.toggle("is-problem", isProblem);
   };
@@ -81,7 +83,7 @@
   window.addEventListener("beforeunload", (event) => {
     if (!leaving && version !== savedVersion) event.preventDefault();
   });
-  form.querySelector("[data-save]").addEventListener("click", (event) => {
+  document.querySelector("[data-save]").addEventListener("click", (event) => {
     event.preventDefault();
     if (version === savedVersion && !locked) show("Everything is saved");
     clearTimeout(timer);

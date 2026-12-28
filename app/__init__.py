@@ -3,7 +3,7 @@
 Input:  settings from .env
 Output: the website, started with `flask --app app run`
 
-The grading model is loaded in the background when the first exam is handed in (see grading.py),
+The models are loaded in the background when they are needed for the first time (see background.py),
 so the website starts quickly.
 """
 
@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from flask_wtf.csrf import CSRFError
 
 from app.extensions import csrf, db, login_manager
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Pages may only load files from this website, which limits what injected code could do.
 CONTENT_POLICY = (
-    "default-src 'self'; img-src 'self' data:; form-action 'self'; "
+    "default-src 'self'; img-src 'self' data: blob:; form-action 'self'; "
     "base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
 )
 
@@ -34,6 +34,7 @@ def create_app(settings: dict | None = None) -> Flask:
             "SECRET_KEY": os.getenv("SECRET_KEY"),
             "SQLALCHEMY_DATABASE_URI": os.getenv("DATABASE_URL"),
             "TEACHER_CODE": os.getenv("TEACHER_CODE", ""),
+            "UPLOAD_FOLDER": ROOT / (os.getenv("UPLOAD_FOLDER") or "uploads"),
         }
     app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
     # Forms stay valid until logout. The default of one hour is too short for an exam.
@@ -52,22 +53,31 @@ def create_app(settings: dict | None = None) -> Flask:
 
         return app
 
+    @app.before_request
+    def allow_photos():
+        """Only the upload page accepts large files. This must run before the CSRF check."""
+        if request.endpoint == "paper.upload":
+            request.max_content_length = paper.MAX_UPLOAD
+
     db.init_app(app)
     csrf.init_app(app)
     login_manager.init_app(app)
 
-    from app import auth, exams, online, pages, review
+    from app import auth, exams, online, pages, paper, review
     from app.grading import GradingDesk
+    from app.reading import ReadingDesk
 
-    app.extensions["grading"] = GradingDesk(
-        app, app.config.get("GRADER"), app.config.get("GRADE_IN_BACKGROUND", True)
-    )
+    in_background = app.config.get("WORK_IN_BACKGROUND", True)
+    app.extensions["grading"] = GradingDesk(app, app.config.get("GRADER"), in_background)
+    app.extensions["reading"] = ReadingDesk(app, app.config.get("READER"), in_background)
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(pages.bp)
     app.register_blueprint(exams.bp)
     app.register_blueprint(online.bp)
     app.register_blueprint(review.bp)
+    app.register_blueprint(paper.bp)
+    app.register_blueprint(paper.photos)
     add_error_pages(app)
 
     @app.after_request
@@ -85,6 +95,7 @@ def add_error_pages(app: Flask) -> None:
     messages = {
         403: ("This page is not for your account", "Teachers and students see different pages."),
         404: ("This page does not exist", "The link may be old, or the exam may not be yours."),
+        413: ("This file is too large", "Use a photo of at most 20 MB."),
         500: ("Something broke on our side", "Your last change may not be saved. Try again."),
     }
 

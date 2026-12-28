@@ -1,6 +1,6 @@
 # From photo to text
 
-**Status:** steps 2 to 5 are built and measured, see [step 12](steps/step-12.md). The upload and the teacher's check come in step 13.
+**Status:** built. [Step 12](steps/step-12.md) measures the reading, and [step 13](steps/step-13.md) brings it to the website.
 
 This page covers **paper exams** only. In online exams students type their answers, so these steps are skipped.
 
@@ -22,7 +22,7 @@ flowchart TD
 
 | Step | What happens | Tool |
 |---|---|---|
-| 1. Upload | The teacher picks the student and question, then adds one photo per answer | Flask, Pillow |
+| 1. Upload | The teacher picks the student, adds a photo for each answer and marks the part to read | Flask, Pillow |
 | 2. Quality check | Reject photos that are blurred, too dark or too small, and ask for a new one | OpenCV |
 | 3. Clean-up | Even out shadows and fix the rotation | OpenCV |
 | 4. Find lines | Detect words, group them into lines and sort them from top to bottom | docTR |

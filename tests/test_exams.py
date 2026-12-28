@@ -135,11 +135,9 @@ def test_an_open_exam_cannot_change(teacher):
     assert question_ids(exam_id("Physics")) == [question]
 
 
-def test_empty_and_paper_exams_cannot_open(teacher):
+def test_empty_exams_cannot_open(teacher):
     assert "Add a question" in set_status(teacher, new_exam(teacher, questions=0), "open")
-    on_paper = new_exam(teacher, title="Paper", mode="paper")
-    assert "photo upload is not ready" in set_status(teacher, on_paper, "open")
-    assert status_of("Physics") == status_of("Paper") == "draft"
+    assert status_of("Physics") == "draft"
 
 
 def test_an_exam_that_students_started_cannot_be_a_draft_again(teacher, student):

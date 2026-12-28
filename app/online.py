@@ -68,7 +68,11 @@ def texts(submission: Submission | None) -> dict[int, str]:
 @role_required("student")
 def write(exam_id: int):
     """Show the exam to write in, or the finished answers to read."""
-    exam, submission = online_exam(exam_id), own_submission(exam_id)
+    submission = own_submission(exam_id)
+    if submission is not None and submission.status == "submitted":
+        exam = submission.exam  # also a paper exam that the teacher uploaded
+    else:
+        exam = online_exam(exam_id)
     if is_writable(exam, submission):
         return render_template(
             "write.html", exam=exam, answers=texts(submission), max_letters=MAX_LETTERS
@@ -84,6 +88,7 @@ def write(exam_id: int):
         submission=submission,
         answers=texts(submission),
         reviews={answer.question_id: answer.review for answer in released},
+        images={answer.question_id: answer.images for answer in submission.answers},
     )
 
 

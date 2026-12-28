@@ -15,7 +15,7 @@ import numpy as np
 from gradewise.config import load_settings
 from gradewise.handwriting.cleanup import Cleaned, clean_photo
 from gradewise.handwriting.lines import Box, LineFinder, cut_out
-from gradewise.handwriting.quality import find_problem
+from gradewise.handwriting.quality import PROBLEMS, find_problem
 
 BATCH = 4
 
@@ -100,7 +100,7 @@ class PhotoReader:
         cleaned = self.clean(photo)
         boxes, cut = self.finder.find(cleaned)
         if not boxes:
-            return PhotoText(problem="No writing was found. Type the answer, or take a new photo.")
+            return PhotoText(problem=PROBLEMS["empty"])
 
         limit = self.settings["uncertain_below"]
         read = self.reader.read([cut_out(cleaned.image, box) for box in boxes])

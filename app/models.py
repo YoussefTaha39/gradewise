@@ -197,6 +197,10 @@ class Submission(db.Model):
         return sum(answer.needs_suggestion for answer in self.answers)
 
     @property
+    def has_waiting_photos(self) -> bool:
+        return any(image.is_waiting for answer in self.answers for image in answer.images)
+
+    @property
     def marked_count(self) -> int:
         return sum(answer.review is not None for answer in self.answers)
 
@@ -260,7 +264,11 @@ class Answer(db.Model):
 
 
 class AnswerImage(db.Model):
-    """A photo of a paper answer. Only its location is stored, never the photo itself."""
+    """A photo of a paper answer. The database stores only the name of the file.
+
+    quality says what happened to it: waiting, insist (the teacher wants it read although it was
+    rejected), read, failed, or a reason from gradewise.handwriting.quality.
+    """
 
     __tablename__ = "answer_images"
 
@@ -268,9 +276,34 @@ class AnswerImage(db.Model):
     answer_id = db.Column(db.ForeignKey("answers.id"), nullable=False, index=True)
     file_path = db.Column(db.String(300), nullable=False)
     page = db.Column(db.Integer, nullable=False, default=1)
-    quality = db.Column(db.String(40), nullable=False, default="")
+    quality = db.Column(db.String(40), nullable=False, default="waiting")
 
     answer = db.relationship("Answer", back_populates="images")
+    lines = db.relationship(
+        "PhotoLine",
+        back_populates="image",
+        order_by="PhotoLine.position",
+        cascade="all, delete-orphan",
+    )
+
+    @property
+    def is_waiting(self) -> bool:
+        return self.quality in ("waiting", "insist")
+
+
+class PhotoLine(db.Model):
+    """One line as TrOCR read it, before the teacher corrected it."""
+
+    __tablename__ = "photo_lines"
+
+    id = db.Column(db.Integer, primary_key=True)
+    image_id = db.Column(db.ForeignKey("answer_images.id"), nullable=False, index=True)
+    position = db.Column(db.Integer, nullable=False)
+    text = db.Column(db.Text, nullable=False)
+    confidence = db.Column(db.Float, nullable=False)
+    is_uncertain = db.Column(db.Boolean, nullable=False)
+
+    image = db.relationship("AnswerImage", back_populates="lines")
 
 
 class GradeReview(db.Model):

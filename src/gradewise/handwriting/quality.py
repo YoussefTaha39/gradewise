@@ -14,6 +14,13 @@ MIN_LONG_SIDE = 1000
 MIN_SHARPNESS = 15.0
 MIN_BRIGHTNESS = 80
 
+PROBLEMS = {
+    "small": "The photo is too small. Send the original photo, not a screenshot or a preview.",
+    "dark": "The photo is too dark. Take it again with more light.",
+    "blurred": "The photo is blurred, or the writing is very faint. Hold the camera still and retry.",
+    "empty": "No writing was found. Type the answer, or take a new photo.",
+}
+
 
 def to_gray(photo: np.ndarray) -> np.ndarray:
     return photo if photo.ndim == 2 else cv2.cvtColor(photo, cv2.COLOR_RGB2GRAY)
@@ -33,11 +40,9 @@ def sharpness(photo: np.ndarray) -> float:
 def find_problem(photo: np.ndarray) -> str:
     """Return what is wrong with the photo and what to do about it."""
     if max(photo.shape[:2]) < MIN_LONG_SIDE:
-        return "The photo is too small. Send the original photo, not a screenshot or a preview."
+        return PROBLEMS["small"]
     if np.median(to_gray(photo)) < MIN_BRIGHTNESS:
-        return "The photo is too dark. Take it again with more light."
+        return PROBLEMS["dark"]
     if sharpness(photo) < MIN_SHARPNESS:
-        return (
-            "The photo is blurred, or the writing is very faint. Hold the camera still and retry."
-        )
+        return PROBLEMS["blurred"]
     return ""

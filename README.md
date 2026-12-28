@@ -15,7 +15,7 @@
 GradeWise helps teachers grade written exams. Students answer online, or the teacher uploads photos of a paper exam. The system compares each answer with the teacher's reference answer and rubric, and suggests a grade with an explanation. The teacher always makes the final decision.
 
 > [!NOTE]
-> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Online exams work from start to finish on the [website](docs/steps/step-11.md): a teacher creates an exam, students answer it, the system suggests marks and the teacher approves them. The [photo reader](docs/steps/step-12.md) turns handwritten answers into text, and comes to the website next.
+> **Current stage: early development.** The data, text cleaning, handwriting trial, [baselines](docs/steps/step-04.md), [Sentence-BERT](docs/steps/step-05.md), [DistilBERT](docs/steps/step-06.md), [marks](docs/steps/step-07.md) and [feedback](docs/steps/step-08.md) are done. Online exams work from start to finish on the [website](docs/steps/step-11.md): a teacher creates an exam, students answer it, the system suggests marks and the teacher approves them. [Paper exams](docs/steps/step-13.md) work too: the teacher uploads photos, corrects the text that the system read, and sends it to the same grading. Essays come next.
 
 ## Contents
 
@@ -232,6 +232,8 @@ python -m flask --app app add-demo   # once: adds a demo teacher, a demo student
 python -m flask --app app run
 ```
 
+If you set up the website before step 13, run `python -m flask --app app init-db` once. It adds the new table and keeps your data.
+
 Then open http://127.0.0.1:5000. [Step 9](docs/steps/step-09.md) explains the accounts and the teacher code.
 
 ## Expected output
@@ -300,7 +302,8 @@ The Python files describe their job, input and output. Their code is added step 
 - [x] Suggested marks on the website, approved or changed by the teacher
 - [x] **Milestone B:** online exams work from start to finish
 - [x] Photo reader: 9% character errors on our seven photos, with automatic line finding
-- [ ] **Milestone C:** paper exams work from photos
+- [x] Paper exams on the website: upload, crop, read, correct and grade
+- [x] **Milestone C:** paper exams work from photos
 - [ ] **Milestone D:** essays, final evaluation and report
 
 [docs/plan.md](docs/plan.md) lists all 16 steps with their files, tasks and checks.

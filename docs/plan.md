@@ -2,7 +2,7 @@
 
 Follow the steps in order, or split into the two tracks described below. Each step ends with something that works, a check, and evidence to show in the final discussion.
 
-**Status:** steps 1 to 12 are done. Step 13 is next.
+**Status:** steps 1 to 13 are done. Step 14 is next.
 
 ## Overview
 
@@ -264,19 +264,21 @@ A step is not finished until its documentation is written. All branches were cre
 
 **Goal:** Let the teacher upload paper answers.
 
-**Files:** `app/paper.py`
+**Files:** `app/paper.py`, `app/reading.py`, `app/background.py`
 
-- [ ] Upload photos for a student and question
-- [ ] Crop the photo to the answer, because rings and other text cause mistakes
-- [ ] Show the photo beside the text for correction
-- [ ] Send confirmed text to the same grading pipeline
-- [ ] Accept image files only, with a size limit
+- [x] Upload photos for a student and question
+- [x] Crop the photo to the answer, because rings and other text cause mistakes
+- [x] Show the photo beside the text for correction
+- [x] Send confirmed text to the same grading pipeline
+- [x] Accept image files only, with a size limit
 
 **Done when:** A photographed answer reaches an approved grade.
 
 **Keep for the discussion:** The full paper demo.
 
-> **Milestone C:** paper exams work too.
+**Documentation:** [steps/step-13.md](steps/step-13.md)
+
+> **Milestone C, reached:** paper exams work too.
 
 ### Step 14: Score essays
 
@@ -341,7 +343,7 @@ Never leave out steps 15 and 16. Arabic, math, tables and drawings stay out of t
 
 | Required item | Where | Status |
 |---|---|---|
-| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 12 done |
+| Source code and notebooks | `src/`, `app/`, `scripts/`, `notebooks/` | Steps 1 to 13 done |
 | Required packages | `requirements.txt`, `requirements-dev.txt` | Ready |
 | Model configurations | `configs/models.yaml` | Starting values set |
 | Dataset access instructions | `data/README.md` | Ready |

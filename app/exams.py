@@ -18,7 +18,7 @@ from wtforms.validators import DataRequired, InputRequired, Length, NumberRange,
 from app.auth import role_required
 from app.extensions import db
 from app.grading import desk
-from app.models import Exam, Question, RubricCriterion, now
+from app.models import Exam, Question, RubricCriterion, User, now
 from app.text import clean
 
 bp = Blueprint("exams", __name__, url_prefix="/teacher/exams")
@@ -148,6 +148,7 @@ def show(exam_id: int):
         waiting=sum(paper.waiting_count for paper in exam.handed_in),
         running=any(paper.id in desk().listed for paper in exam.handed_in),
         problem=desk().problem,
+        students=students_without_paper(exam) if exam.mode == "paper" else [],
     )
 
 
@@ -260,7 +261,10 @@ def change_status(exam_id: int):
     unfinished = []
     if wanted == "open":
         exam.opens_at, exam.closes_at = exam.opens_at or now(), None
-        flash("The exam is open. Students can answer it now.")
+        online = exam.mode == "online"
+        flash(
+            "The exam is open. " + ("Students can answer it now." if online else "Add the papers.")
+        )
     elif wanted == "closed":
         exam.closes_at = now()
         unfinished = [paper for paper in exam.submissions if paper.status == "draft"]
@@ -277,6 +281,13 @@ def change_status(exam_id: int):
     return redirect(url_for("exams.show", exam_id=exam.id))
 
 
+def students_without_paper(exam: Exam) -> list[User]:
+    """List the students that a paper can still be added for."""
+    taken = [paper.student_id for paper in exam.submissions]
+    query = db.select(User).where(User.role == "student", User.id.not_in(taken))
+    return list(db.session.scalars(query.order_by(db.func.lower(User.name), User.email)))
+
+
 def status_problem(exam: Exam, wanted: str | None) -> str:
     """Explain why the exam cannot get this status. An empty text means that it can."""
     allowed = {"draft": ("open",), "open": ("closed", "draft"), "closed": ("open",)}
@@ -284,8 +295,9 @@ def status_problem(exam: Exam, wanted: str | None) -> str:
         return "The exam has changed since you opened this page. Look at it again."
     if wanted == "open" and not exam.questions:
         return "Add a question before you open the exam."
-    if wanted == "open" and exam.mode == "paper":
-        return "Paper exams cannot be opened yet, because photo upload is not ready."
+    drafts = sum(paper.status == "draft" for paper in exam.submissions)
+    if wanted == "closed" and exam.mode == "paper" and drafts:
+        return f"Papers not sent to grading yet: {drafts}. Send or delete them first."
     if wanted == "draft" and exam.submissions:
         return "Students have started, so this exam cannot be a draft again."
     return ""

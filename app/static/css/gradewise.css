@@ -248,6 +248,45 @@ details form { margin-top: 0.6rem; }
 .stepper button:not([hidden]) + input { border-left-width: 1px; border-right-width: 1px; }
 .btn:disabled { opacity: 0.55; }
 
+/* Paper exams */
+.add-paper { margin-bottom: 2.5rem; }
+.add-paper h2 { font-size: 1.6rem; margin-bottom: 0.9rem; }
+.add-paper form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.add-paper label { font-weight: 700; }
+.form-select { width: auto; max-width: 100%; flex: 0 1 26rem; border: 2px solid #7389a0; border-radius: 4px; padding-top: 0.5rem; padding-bottom: 0.5rem; color: var(--navy); background-color: #fff; }
+.form-select:focus { border-color: var(--navy); box-shadow: 0 0 0 3px var(--cover); }
+.paper .photo-sheet, .paper .check-sheet { display: block; padding: 1.75rem clamp(1.1rem, 4vw, 1.75rem); scroll-margin-top: 1rem; }
+.compare { display: grid; gap: 1.5rem 2rem; margin-top: 1.25rem; align-items: start; }
+.compare figure { margin: 0 0 1rem; }
+.compare figure img, .photos img { display: block; width: 100%; height: auto; background: var(--desk); }
+.compare figure img { max-height: 34rem; object-fit: contain; object-position: left top; }
+.compare-text label { font-weight: 700; }
+.compare-text .ruled { margin-top: 0.5rem; }
+figcaption { padding: 0.6rem 0.9rem; font-weight: 600; }
+figcaption form { margin-top: 0.5rem; }
+.is-reading { background: var(--cover); }
+.has-problem { background: #fdeef0; color: var(--pen-dark); }
+.unsure { margin-top: 1rem; border-left: 5px solid var(--marker); padding-left: 0.9rem; }
+.unsure p { margin: 0; }
+.unsure ul { margin: 0.3rem 0 0; padding-left: 1.2rem; list-style: disc; }
+.photo-tools { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: 1.25rem; display: grid; gap: 1rem; }
+.upload { display: grid; gap: 0.6rem; justify-items: start; }
+.upload label { font-weight: 700; }
+.upload .form-control { max-width: 30rem; }
+.crop { width: 100%; }
+.crop p { max-width: none; margin: 0.4rem 0; }
+.crop-stage { position: relative; width: fit-content; max-width: 100%; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; }
+.crop-stage img { display: block; max-width: 100%; max-height: 32rem; pointer-events: none; }
+.crop-box { position: absolute; outline: 3px solid var(--pen); box-shadow: 0 0 0 200rem rgb(23 50 77 / 0.5); }
+.crop-state { font-weight: 600; }
+.photos { margin-bottom: 1rem; }
+.photos img { max-width: 40rem; margin-top: 0.6rem; }
+.delete-paper { margin-top: 2rem; }
+
+@media (min-width: 768px) {
+  .compare:not(.no-photo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
 @media (min-width: 992px) {
   .hero { padding: 3.5rem 0 6rem; }
   .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; align-items: center; }
