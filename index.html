@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GradeWise. Beyond Keywords. Towards Understanding.</title>
+    <meta name="description" content="A cinematic 3D presentation of GradeWise, an AI-assisted written exam assessment system." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 5C17 1 4 8 4 23c0 13 11 21 23 20 11-1 18-9 17-20C43 11 33 4 20 6' stroke='%2328D7EA' stroke-width='3.5'/%3E%3Cpath d='M14 24l8 9 16-22' stroke='%23FF4865' stroke-width='5'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DMfFnxkl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Csehv3lB.css">
+  </head>
+  <body>
+    <canvas id="stage" aria-label="3D presentation"></canvas>
+    <main id="overlay"></main>
+
+    <section id="gate">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="ring" pathLength="1" d="M30 5C17 1 4 8 4 23c0 13 11 21 23 20 11-1 18-9 17-20C43 11 33 4 20 6" />
+        <path class="tick" pathLength="1" d="M14 24l8 9 16-22" />
+      </svg>
+      <h1>GradeWise</h1>
+      <p id="status" role="status">Loading the classroom</p>
+      <div class="ways" hidden>
+        <button id="begin">Start presentation<small>33 scenes, with the NLP laboratory</small></button>
+        <button id="short" class="quiet">Short version<small>15 scenes, about 9 minutes</small></button>
+      </div>
+      <p id="hint" hidden><kbd>Enter</kbd> start <kbd>S</kbd> short version <kbd>F</kbd> fullscreen <kbd>M</kbd> sound <kbd>?</kbd> all keys</p>
+    </section>
+
+    <div id="progress"></div>
+    <div id="tools">
+      <button data-do="notes" title="Presenter notes (N)">Notes</button>
+      <button data-do="sound" title="Sound (M)"><span class="on">Sound on</span><span class="mute">Sound off</span></button>
+      <button data-do="help" title="Keys (?)">Keys</button>
+      <button data-do="restart" title="Start again (Home)">Start again</button>
+      <button data-do="fullscreen" title="Fullscreen (F)">Fullscreen</button>
+    </div>
+    <nav id="steps-nav" aria-label="Move through the presentation">
+      <button data-do="previous" aria-label="Back">‹</button>
+      <button data-do="next" aria-label="Next">›</button>
+    </nav>
+    <p id="turn">Turn your phone sideways for a larger picture.</p>
+    <aside id="notes" aria-label="Presenter notes" hidden></aside>
+    <aside id="help" aria-label="Keys" hidden></aside>
+    <p id="problem" role="alert" hidden></p>
+  </body>
+</html>
