@@ -24,3 +24,4 @@ Tests are added in the same step as the code they check. Run them with `pytest`.
 | `test_essays.py` | 14 | Kappa matches a hand calculation; no suggestion before 50 marked essays; every essay suggestion has a warning |
 | `test_evaluation.py` | 15 | Errors are grouped correctly; a better model wins; test essays never influence a model |
 | `test_train_script.py` | 16 | A fresh copy can create the grading model; a tested model is never replaced |
+| `test_ai_exams.py` | after 16 | The five AI exams are complete; old exams are deleted only after a yes |

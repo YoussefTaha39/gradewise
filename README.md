@@ -259,6 +259,8 @@ python -m flask --app app add-demo   # once: adds a demo teacher, a demo student
 python -m flask --app app run
 ```
 
+`python -m flask --app app add-ai-exams` adds five exams about machine learning and AI for testing. [Test exams](docs/ai_exams.md) explains them.
+
 `python -m flask --app app add-essay-demo` adds an exam with 50 marked essays. It needs the essays from Kaggle, see [step 14](docs/steps/step-14.md).
 
 If you set up the website before step 13, run `python -m flask --app app init-db` once. It adds the new table and keeps your data.
@@ -309,6 +311,7 @@ gradewise/
     ├── methodology.md         NLP method and evaluation design
     ├── photo_to_text.md       Reading handwritten answers
     ├── tools.md               Tool choices and reasons
+    ├── ai_exams.md            Five exams for testing the website
     └── report/                Technical report and slides
 ```
 

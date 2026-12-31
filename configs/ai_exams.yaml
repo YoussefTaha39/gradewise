@@ -1,0 +1,525 @@
+# Five exams about machine learning and AI, for testing the website: add-ai-exams puts them in it.
+#
+# A concept can have several wordings, separated by " | ". The first one is shown to people.
+# "answers" are three students: a strong one, one who knows half, and one who is wrong.
+# The labels are what a person expects. Questions, references and answers by Claude.
+
+- title: "AI 1: Machine learning basics"
+  mode: online
+  questions:
+    - question: What is machine learning?
+      reference_answer: Machine learning means that a computer learns patterns from data, instead of following rules that a person wrote by hand.
+      max_marks: 2
+      concepts:
+        - learns from data | learns patterns | learns from examples | finds patterns in data
+        - rules are not written by hand | instead of following rules | instead of rules | without being programmed | nobody writes the rules
+      answers:
+        - {label: correct, text: "The computer learns from examples in the data, and nobody writes the rules for it."}
+        - {label: partially_correct_incomplete, text: "It is when a computer learns from data."}
+        - {label: contradictory, text: "A programmer writes every rule by hand and the computer never learns from data."}
+    - question: What is the difference between supervised and unsupervised learning?
+      reference_answer: Supervised learning uses data with labels, so the model knows the right answers. Unsupervised learning uses data without labels and finds groups or patterns by itself.
+      max_marks: 2
+      concepts:
+        - supervised learning uses labels | supervised learning uses data with labels | supervised learning uses data that has labels | supervised uses labeled data | supervised has labels | supervised data has labels
+        - unsupervised learning has no labels | unsupervised uses data without labels | unsupervised does not use labels | unsupervised uses unlabeled data
+      answers:
+        - {label: correct, text: "Supervised learning uses labeled data. Unsupervised learning has no labels and looks for groups by itself."}
+        - {label: partially_correct_incomplete, text: "Supervised learning uses data that has labels."}
+        - {label: contradictory, text: "Unsupervised learning uses labels, and supervised learning has no labels."}
+    - question: What is overfitting?
+      reference_answer: Overfitting means that the model memorizes the training data. It works well on the training data but badly on new data.
+      max_marks: 2
+      concepts:
+        - memorizes the training data | learns the training data by heart | fits the training data too closely | good on training data | works well on the training data
+        - bad on new data | works badly on new data | fails on new data | poor results on new data | wrong on new data | does not work on new data
+      answers:
+        - {label: correct, text: "The model memorizes the training data, so it fails on new data."}
+        - {label: partially_correct_incomplete, text: "The model memorizes the training data."}
+        - {label: contradictory, text: "The model works very well on new data because it did not memorize the training data."}
+    - question: Why do we split the data into a training set and a test set?
+      reference_answer: The model learns from the training set. The test set contains data that the model has never seen, so it shows how well the model works on new data.
+      max_marks: 2
+      concepts:
+        - model learns from the training set | training set is used to learn | trains on the training set | training set teaches the model
+        - test set is new data | test set contains data that the model has never seen | test on new data | test on unseen data | test set checks the model | never seen the test set | results on new data
+      answers:
+        - {label: correct, text: "The model learns from the training set, and then we test on unseen data to see if it really works."}
+        - {label: partially_correct_incomplete, text: "The training set is used to learn."}
+        - {label: contradictory, text: "The model should learn from the test set too, because it is not important to use new data."}
+    - question: What is the difference between classification and regression?
+      reference_answer: Classification predicts a category, such as spam or not spam. Regression predicts a number, such as the price of a house.
+      max_marks: 2
+      concepts:
+        - classification predicts a category | classification predicts a class | classification gives a label | classification chooses a group
+        - regression predicts a number | regression predicts a value | regression gives a number | regression predicts a price
+      answers:
+        - {label: correct, text: "Classification predicts a class like cat or dog, but regression predicts a number like a price."}
+        - {label: partially_correct_incomplete, text: "Regression predicts a number."}
+        - {label: contradictory, text: "Classification predicts a number and regression predicts a category."}
+    - question: What are features and labels in a dataset?
+      reference_answer: Features are the input information that the model uses. The label is the correct answer that the model should predict.
+      max_marks: 2
+      concepts:
+        - features are the input | features are the information the model uses | model uses the features
+        - label is the correct answer | label is the output | label is the answer | model predicts the label | label is what we want to predict
+      answers:
+        - {label: correct, text: "Features are the input of the model, and the label is the answer that it should predict."}
+        - {label: partially_correct_incomplete, text: "The features are the input columns."}
+        - {label: contradictory, text: "The label is the input, and the features are the correct answers that we predict."}
+    - question: How does the k-nearest neighbors algorithm classify a new point?
+      reference_answer: It finds the k closest points in the training data. Then the new point gets the class that most of these neighbors have.
+      max_marks: 2
+      concepts:
+        - finds the closest points | finds the nearest points | looks at the nearest neighbors | looks at the closest points | nearest points
+        - majority of the neighbors | most common class | most of the neighbors | neighbors vote | majority vote
+      answers:
+        - {label: correct, text: "It looks at the nearest neighbors and takes the most common class."}
+        - {label: partially_correct_incomplete, text: "It finds the nearest points."}
+        - {label: contradictory, text: "It looks at the farthest points and picks the class that is the least common."}
+    - question: What is a decision tree?
+      reference_answer: A decision tree is a model that asks questions about the features one after another. Each answer leads to a branch, and the last leaf gives the prediction.
+      max_marks: 2
+      concepts:
+        - asks questions about the features | asks questions | splits the data with questions | tests the features | splits on a feature
+        - leaf gives the prediction | leaf is the decision | leaf gives the answer | leaf contains the result | prediction in the leaf
+      answers:
+        - {label: correct, text: "It asks questions about the features step by step, and the leaf gives the answer."}
+        - {label: partially_correct_incomplete, text: "It is a model that asks questions about the data."}
+        - {label: irrelevant, text: "A tree is a plant that needs water and light."}
+    - question: What is clustering, and does it need labels?
+      reference_answer: Clustering puts similar data points into groups. It does not need labels, because it is unsupervised learning.
+      max_marks: 2
+      concepts:
+        - puts similar points into groups | groups similar data | groups similar points | similar things together | puts similar data into groups
+        - does not need labels | no labels | without labels | it is unsupervised
+      answers:
+        - {label: correct, text: "It groups similar data together, and it does not need labels."}
+        - {label: partially_correct_incomplete, text: "Clustering groups similar points."}
+        - {label: contradictory, text: "Clustering needs labels for every point because it is supervised learning."}
+    - question: Why can a model give bad results when the training data is bad?
+      reference_answer: The model learns only from its training data. If the data has errors or is not balanced, the model learns these mistakes and repeats them.
+      max_marks: 2
+      concepts:
+        - model learns from the data | learns only from the data | learns from its training data | model depends on the data
+        - learns the mistakes | repeats the mistakes | learns the errors | copies the errors | repeats the errors | learns wrong things
+      answers:
+        - {label: correct, text: "The model learns from the data, so it repeats the errors that are in it."}
+        - {label: partially_correct_incomplete, text: "Because the model depends on the data."}
+        - {label: contradictory, text: "Bad data is not a problem, because the model corrects all the mistakes by itself."}
+
+- title: "AI 2: Neural networks"
+  mode: online
+  questions:
+    - question: What is an artificial neural network made of?
+      reference_answer: A neural network is made of many small units called neurons. The neurons are arranged in layers and connected with weights.
+      max_marks: 2
+      concepts:
+        - made of neurons | has neurons | many neurons | consists of neurons | units called neurons
+        - neurons are in layers | layers | arranged in layers | connected in layers
+      answers:
+        - {label: correct, text: "It has many neurons that are connected in layers."}
+        - {label: partially_correct_incomplete, text: "It is made of neurons."}
+        - {label: contradictory, text: "It has only one rule and no neurons or layers."}
+    - question: What does a weight do in a neural network?
+      reference_answer: A weight decides how strong the effect of an input is. The network changes its weights during training to make better predictions.
+      max_marks: 2
+      concepts:
+        - shows how important an input is | how strong an input is | strength of the input | strength of the connection | importance of the input | effect of an input
+        - weights change during training | changes the weights | weights are learned | updates the weights | weights are updated | training changes the weights
+      answers:
+        - {label: correct, text: "It shows how important an input is, and the weights change during training."}
+        - {label: partially_correct_incomplete, text: "The weight is the strength of the connection."}
+        - {label: contradictory, text: "All weights stay the same during training and have no effect on the input."}
+    - question: Why do neural networks need activation functions?
+      reference_answer: Activation functions add nonlinearity, so the network can learn complex patterns. Without them, many layers would act like one linear layer.
+      max_marks: 2
+      concepts:
+        - add nonlinearity | make the network nonlinear | nonlinear | not linear
+        - learn complex patterns | complex patterns | complicated patterns | complex relationships | difficult patterns
+      answers:
+        - {label: correct, text: "They make the network nonlinear, so it can learn complex patterns."}
+        - {label: partially_correct_incomplete, text: "They help the network to learn complicated patterns."}
+        - {label: contradictory, text: "They keep the network linear, so it cannot learn complex patterns."}
+    - question: What does a loss function measure?
+      reference_answer: The loss function measures how far the predictions of the model are from the correct answers. Training tries to make the loss small.
+      max_marks: 2
+      concepts:
+        - difference between prediction and correct answer | how wrong the prediction is | how far the predictions are from the answers | error of the model | measures the error | measures the mistakes
+        - training makes the loss small | loss should be small | minimize the loss | reduce the loss | lower loss is better | make it smaller
+      answers:
+        - {label: correct, text: "It measures the error of the model, and we try to reduce the loss in training."}
+        - {label: partially_correct_incomplete, text: "It measures how wrong the prediction is."}
+        - {label: contradictory, text: "It measures how fast the computer is, and training makes the loss as big as possible."}
+    - question: How does gradient descent train a model?
+      reference_answer: Gradient descent changes the weights in small steps. Each step goes in the direction that makes the loss smaller.
+      max_marks: 2
+      concepts:
+        - changes the weights in small steps | small steps | changes the weights step by step | updates the weights
+        - makes the loss smaller | reduces the loss | lowers the loss | loss gets smaller | loss goes down | decreases the loss | reduces the error
+      answers:
+        - {label: correct, text: "It updates the weights step by step so that the loss goes down."}
+        - {label: partially_correct_incomplete, text: "It changes the weights in small steps."}
+        - {label: contradictory, text: "It never changes the weights, and the loss gets bigger with every step."}
+    - question: What happens if the learning rate is too high or too low?
+      reference_answer: If the learning rate is too high, the steps are too big and the training becomes unstable. If it is too low, the training is very slow.
+      max_marks: 2
+      concepts:
+        - too high makes training unstable | too high the training is unstable | too high the steps are too big | high rate is unstable | too high jumps over the minimum | too high misses the best point | high steps are too big | too high never settles
+        - too low makes training slow | too low the training is slow | too low the training is very slow | low rate is slow | too low takes a long time | too low learns slowly | too low needs more time
+      answers:
+        - {label: correct, text: "If it is too high the training is unstable, and if it is too low the training is slow."}
+        - {label: partially_correct_incomplete, text: "If it is too low, it takes a long time to learn."}
+        - {label: contradictory, text: "A high learning rate makes training very slow and a low rate makes it unstable."}
+    - question: What is the purpose of backpropagation?
+      reference_answer: Backpropagation sends the error backwards through the network. It calculates how much each weight caused the error, so that the weights can be corrected.
+      max_marks: 2
+      concepts:
+        - sends the error backwards | error goes back | error moves backward | passes the error back | goes backwards through the network
+        - how much each weight caused the error | calculates the gradients | gradient of each weight | weights can be corrected | shows how to change the weights | corrects the weights
+      answers:
+        - {label: correct, text: "The error goes back through the network and we find how much each weight caused the error."}
+        - {label: partially_correct_incomplete, text: "It sends the error backwards from the output."}
+        - {label: contradictory, text: "It sends the input forward and does not use the error or change the weights."}
+    - question: Why are convolutional neural networks good for images?
+      reference_answer: They use small filters that move over the image. The filters find local patterns such as edges and shapes anywhere in the picture.
+      max_marks: 2
+      concepts:
+        - filters move over the image | use small filters | filters slide over the image | uses filters | kernels move over the image
+        - find edges and shapes | find local patterns | detect edges | find patterns in the image | detect shapes | recognize shapes
+      answers:
+        - {label: correct, text: "Small filters slide over the image and detect edges and shapes."}
+        - {label: partially_correct_incomplete, text: "They can find edges and shapes in a picture."}
+        - {label: contradictory, text: "They have no filters and they cannot find patterns in an image."}
+    - question: What is dropout, and why do we use it?
+      reference_answer: Dropout switches off random neurons during training. This reduces overfitting, because the network cannot depend on only a few neurons.
+      max_marks: 2
+      concepts:
+        - switches off random neurons | turns off random neurons | turns off some neurons | removes random neurons | ignores some neurons | neurons are switched off
+        - reduces overfitting | prevents overfitting | against overfitting | less overfitting | stops overfitting
+      answers:
+        - {label: correct, text: "It turns off some neurons at random while training, and this prevents overfitting."}
+        - {label: partially_correct_incomplete, text: "We use it to reduce overfitting."}
+        - {label: contradictory, text: "Dropout adds more neurons to increase overfitting."}
+    - question: What is an epoch in training?
+      reference_answer: One epoch means that the model has seen all the training data once. Training usually needs several epochs.
+      max_marks: 2
+      concepts:
+        - sees all the training data once | one pass through the data | goes through all the data once | uses all the data once | one time over the whole dataset | complete pass
+        - training needs several epochs | several epochs | many epochs | more than one epoch | repeat it many times | multiple epochs
+      answers:
+        - {label: correct, text: "It is one pass through the whole training data, and we usually need many epochs."}
+        - {label: partially_correct_incomplete, text: "The model goes through all the data once."}
+        - {label: irrelevant, text: "It is the name of the last layer in the network."}
+
+- title: "AI 3: Language and Transformers"
+  mode: online
+  questions:
+    - question: What is tokenization?
+      reference_answer: Tokenization splits a text into small pieces called tokens, such as words or parts of words. Each token gets a number that the model can read.
+      max_marks: 2
+      concepts:
+        - splits text into pieces | splits text into tokens | splits text into words | cuts the text into pieces | divides the text into words | breaks the text into tokens | splits a sentence into words
+        - each token gets a number | tokens become numbers | changes tokens to numbers | gives every token an id | words become numbers | each word gets a number
+      answers:
+        - {label: correct, text: "It breaks the text into tokens, and each token gets a number."}
+        - {label: partially_correct_incomplete, text: "It splits a sentence into words."}
+        - {label: contradictory, text: "It joins all words into one long piece and removes the numbers."}
+    - question: What is a word embedding?
+      reference_answer: A word embedding is a list of numbers, called a vector, that represents a word. Words with similar meanings have vectors that are close together.
+      max_marks: 2
+      concepts:
+        - vector that represents a word | list of numbers for a word | word as a vector | word is a vector | represents a word with numbers | turns a word into numbers
+        - similar words are close | similar words have similar vectors | similar meanings are close | words with similar meaning are near
+      answers:
+        - {label: correct, text: "It represents a word with numbers, and similar words have similar vectors."}
+        - {label: partially_correct_incomplete, text: "It is a vector that represents a word."}
+        - {label: contradictory, text: "Words with similar meanings are far apart, and no numbers are used."}
+    - question: What does attention do in a Transformer?
+      reference_answer: Attention lets each word look at the other words in the text. It gives more weight to the words that are important for its meaning.
+      max_marks: 2
+      concepts:
+        - each word looks at the other words | word looks at other words | looks at all the words | connects words with each other | compares each word with the others
+        - more weight to important words | more weight to the words that are important | focuses on important words | focuses on the important parts | finds the important words | important words get more weight
+      answers:
+        - {label: correct, text: "Every word looks at the other words and focuses on the important ones, so important words get more weight."}
+        - {label: partially_correct_incomplete, text: "The model focuses on the important words."}
+        - {label: contradictory, text: "Each word ignores the other words, and all words always get the same weight."}
+    - question: What is the difference between an encoder and a decoder?
+      reference_answer: An encoder reads the input text and turns it into numbers that hold its meaning. A decoder writes new text, one token after another.
+      max_marks: 2
+      concepts:
+        - encoder reads the input | encoder understands the input | encoder reads the text | encoder understands the text | encoder represents the meaning
+        - decoder writes text | decoder generates text | decoder produces the output | decoder generates the output | decoder writes one token after another | decoder creates text
+      answers:
+        - {label: correct, text: "The encoder reads and understands the text, while the decoder generates the output word by word."}
+        - {label: partially_correct_incomplete, text: "The decoder generates text."}
+        - {label: contradictory, text: "The encoder writes new text, and the decoder only reads the input."}
+    - question: What is fine-tuning?
+      reference_answer: Fine-tuning takes a model that was already trained on a lot of data and trains it a little more on a small dataset for a special task.
+      max_marks: 2
+      concepts:
+        - starts from a trained model | model that was already trained | uses a pretrained model | takes a pretrained model | pretrained model
+        - trains it more for a special task | trains it on a new task | special task | specific task | trains on a small dataset | our own task | new task
+      answers:
+        - {label: correct, text: "We take a pretrained model and train it again on a small dataset for our own task."}
+        - {label: partially_correct_incomplete, text: "It means using a pretrained model."}
+        - {label: contradictory, text: "We build a new model from zero and never train it on a special task."}
+    - question: What does TF-IDF measure?
+      reference_answer: TF-IDF measures how important a word is in a document. A word gets a high value when it appears often in this document but rarely in the other documents.
+      max_marks: 2
+      concepts:
+        - how important a word is | importance of a word | important words in a document
+        - often in this document but rarely in the other documents | often in this document but rare in others | rare in other documents | rare words get a higher value | not common in other documents | appears often in one document
+      answers:
+        - {label: correct, text: "It shows how important a word is. The value is high if the word is rare in other documents."}
+        - {label: partially_correct_incomplete, text: "It measures the importance of a word in a text."}
+        - {label: contradictory, text: "It gives the highest value to words that appear in every document, like the and is."}
+    - question: Why is negation difficult for simple text models?
+      reference_answer: A small word such as "not" changes the whole meaning of a sentence. Models that count words see almost the same words, so they miss the opposite meaning.
+      max_marks: 2
+      concepts:
+        - negation changes the meaning | one word changes the meaning | small word changes the meaning | meaning becomes the opposite | opposite meaning
+        - sentences have almost the same words | words are almost the same | only count words | counts words | same words | sentences look similar
+      answers:
+        - {label: correct, text: "One small word changes the meaning, but the two sentences have almost the same words."}
+        - {label: partially_correct_incomplete, text: "Because negation changes the meaning of the sentence."}
+        - {label: contradictory, text: "Negation is easy, because it never changes the meaning of a sentence."}
+    - question: What is a hallucination in a large language model?
+      reference_answer: A hallucination is an answer that sounds right but is false or invented. It happens because the model predicts likely words and does not check facts.
+      max_marks: 2
+      concepts:
+        - answer is false | sounds right but is false | wrong information | invented information | invents facts | makes up facts | false information | gives a wrong answer
+        - does not check facts | predicts likely words | predicts the next word | does not know the truth | does not check the truth | sounds right | sounds correct
+      answers:
+        - {label: correct, text: "The model makes up facts that sound right, because it only predicts the next word."}
+        - {label: partially_correct_incomplete, text: "It is when the model gives false information."}
+        - {label: contradictory, text: "It is an answer that is always true, because the model checks every fact."}
+    - question: What are stop words, and why can removing them be a problem?
+      reference_answer: Stop words are very common words such as "the", "is" and "not". Removing them can change the meaning of a sentence, for example when "not" disappears.
+      max_marks: 2
+      concepts:
+        - very common words | common words | words that appear often | frequent words
+        - removing them changes the meaning | meaning can change | changes the meaning | meaning is lost | lose the meaning
+      answers:
+        - {label: correct, text: "They are very common words like the and is. If we remove not, the meaning can change."}
+        - {label: partially_correct_incomplete, text: "Stop words are common words like the and a."}
+        - {label: contradictory, text: "Stop words are very rare words, and removing them never changes the meaning."}
+    - question: How does a language model write a sentence?
+      reference_answer: The model predicts the next token from the words before it. It adds this token to the text and repeats the step until the sentence is finished.
+      max_marks: 2
+      concepts:
+        - predicts the next word | predicts the next token | guesses the next word | chooses the next word
+        - repeats the step | one word after another | word by word | token by token | again and again | adds it to the text | until the sentence is finished | until the end
+      answers:
+        - {label: correct, text: "It predicts the next word, adds it to the text and does this again until the sentence is finished."}
+        - {label: partially_correct_incomplete, text: "It predicts the next word."}
+        - {label: contradictory, text: "It copies one complete sentence from a book and does not predict any word."}
+
+- title: "AI 4: Ideas of artificial intelligence"
+  mode: paper
+  questions:
+    - question: What is artificial intelligence?
+      reference_answer: Artificial intelligence means that machines do tasks that normally need human intelligence, such as understanding language or making decisions.
+      max_marks: 2
+      concepts:
+        - machines do tasks | computers do tasks | machines can do things | computers solve problems | machines solve problems | machine acts
+        - need human intelligence | human intelligence | think like humans | like a human | human thinking
+      answers:
+        - {label: correct, text: "Computers do tasks that need human intelligence."}
+        - {label: partially_correct_incomplete, text: "Computers solve problems."}
+        - {label: irrelevant, text: "It is the screen of a computer."}
+    - question: How are AI, machine learning and deep learning related?
+      reference_answer: Machine learning is a part of artificial intelligence. Deep learning is a part of machine learning that uses neural networks with many layers.
+      max_marks: 2
+      concepts:
+        - machine learning is a part of AI | machine learning is part of artificial intelligence | machine learning is inside AI | machine learning belongs to AI | machine learning is a type of AI
+        - deep learning is a part of machine learning | deep learning is inside machine learning | deep learning is a type of machine learning | deep learning uses neural networks
+      answers:
+        - {label: correct, text: "Machine learning is a part of AI, and deep learning is a part of machine learning."}
+        - {label: partially_correct_incomplete, text: "Deep learning is a type of machine learning."}
+        - {label: contradictory, text: "AI is a small part of deep learning, and machine learning has no relation to them."}
+    - question: What is the difference between narrow AI and general AI?
+      reference_answer: Narrow AI can do only one special task. General AI could do any task that a human can do, but it does not exist yet.
+      max_marks: 2
+      concepts:
+        - narrow AI does one task | narrow does one task | narrow is for one task | narrow AI does a specific task | narrow does a special task
+        - general AI does any task | general does any task | general can do all tasks | general does every task | general does many tasks | general does everything
+      answers:
+        - {label: correct, text: "Narrow AI does one task, but general AI can do any task like a human."}
+        - {label: partially_correct_incomplete, text: "Narrow AI does one task."}
+        - {label: contradictory, text: "General AI does one task, and narrow AI can do everything."}
+    - question: What is bias in an AI system, and where does it come from?
+      reference_answer: Bias means that the system treats some groups of people unfairly. It often comes from training data that is not balanced or contains unfair decisions.
+      max_marks: 2
+      concepts:
+        - treats groups unfairly | unfair to some people | unfair to some groups | unfair results | unfair decisions | not fair
+        - comes from the data | comes from the training data | data is not balanced | because of the data | unbalanced data
+      answers:
+        - {label: correct, text: "The system is unfair to some people, and this comes from the training data."}
+        - {label: partially_correct_incomplete, text: "Bias means unfair decisions."}
+        - {label: contradictory, text: "Bias means that the system is fair to everyone."}
+    - question: How does an agent learn in reinforcement learning?
+      reference_answer: The agent tries actions and gets rewards or punishments from the environment. It learns to choose the actions that bring the most reward.
+      max_marks: 2
+      concepts:
+        - tries actions | tries different actions | takes actions | does an action | trial and error
+        - gets rewards | learns from rewards | gets a reward | reward or punishment | most reward
+      answers:
+        - {label: correct, text: "The agent tries actions and gets a reward when the action is good."}
+        - {label: partially_correct_incomplete, text: "It learns from rewards."}
+        - {label: contradictory, text: "The agent never tries an action and gets no rewards."}
+    - question: What was the idea of the Turing test?
+      reference_answer: A person talks to a machine and a human by text. If the person cannot tell which one is the machine, the machine passes the test.
+      max_marks: 2
+      concepts:
+        - person talks to a machine | human talks to a machine | person asks a machine | talks to a computer | person chats with a machine | conversation with a machine
+        - cannot tell which is the machine | cannot tell the difference | does not know it is a machine | thinks it is a human | cannot recognize the machine
+      answers:
+        - {label: correct, text: "A person talks to a machine and cannot tell the difference from a human."}
+        - {label: partially_correct_incomplete, text: "A person talks to a computer."}
+        - {label: irrelevant, text: "It tests how fast a computer can calculate."}
+    - question: Why should a teacher check the marks that an AI suggests?
+      reference_answer: The AI can make mistakes, because it does not really understand the answers. A person must be responsible for decisions about students.
+      max_marks: 2
+      concepts:
+        - AI can make mistakes | AI makes mistakes | can be wrong | model makes mistakes | makes errors
+        - person is responsible | teacher is responsible | human makes the decision | teacher makes the decision | teacher decides | human should decide
+      answers:
+        - {label: correct, text: "The AI can make mistakes, and the teacher is responsible for the marks."}
+        - {label: partially_correct_incomplete, text: "Because the AI can be wrong."}
+        - {label: contradictory, text: "The AI is never wrong, so the teacher does not need to check."}
+    - question: Why is privacy important when we collect data for AI?
+      reference_answer: The data can contain personal information about people. It must be protected and used only with their permission.
+      max_marks: 2
+      concepts:
+        - personal information | private information | personal data | private data | information about people
+        - needs permission | with their permission | ask for permission | must be protected | protect the data | must agree
+      answers:
+        - {label: correct, text: "The data has personal information, so we need permission to use it."}
+        - {label: partially_correct_incomplete, text: "The data can contain private information."}
+        - {label: contradictory, text: "Privacy is not important, and everyone can use the data without permission."}
+    - question: What is a chatbot, and give one use for it?
+      reference_answer: A chatbot is a program that talks with people in natural language. It can answer the questions of customers or help students.
+      max_marks: 2
+      concepts:
+        - program that talks with people | talks with people | program that talks | computer that talks | chats with people | program that chats | talks to users
+        - answers questions | helps customers | helps students | customer service | answers customers | gives information
+      answers:
+        - {label: correct, text: "It is a program that talks with people, and it answers questions of customers."}
+        - {label: partially_correct_incomplete, text: "It is a program that talks."}
+        - {label: irrelevant, text: "It is a robot that cleans the floor."}
+    - question: Why do AI systems need a lot of data?
+      reference_answer: The system learns from many different examples. More examples help it to work well on new cases that it has not seen before.
+      max_marks: 2
+      concepts:
+        - learns from many examples | learns from examples | needs many examples | learns from the data | sees many examples
+        - works well on new cases | better on new data | works on new data | better results | more accurate | works better | fewer mistakes
+      answers:
+        - {label: correct, text: "It learns from many examples, and then it works better on new cases."}
+        - {label: partially_correct_incomplete, text: "It learns from examples."}
+        - {label: contradictory, text: "AI does not learn from data, and more data makes it worse."}
+
+- title: "AI 5: Testing a model"
+  mode: paper
+  questions:
+    - question: What does accuracy measure?
+      reference_answer: Accuracy is the share of all predictions that are correct. We divide the number of correct predictions by the number of all predictions.
+      max_marks: 2
+      concepts:
+        - correct predictions | right predictions | correct answers | how many are correct | how many are right
+        - divided by all predictions | out of all predictions | share of all predictions | percentage of all | divide by the total | of all answers | percentage
+      answers:
+        - {label: correct, text: "It is the number of correct predictions divided by all predictions."}
+        - {label: partially_correct_incomplete, text: "It counts the correct predictions."}
+        - {label: contradictory, text: "It is the number of wrong predictions."}
+    - question: Why can accuracy be misleading when the classes are not balanced?
+      reference_answer: A model can always predict the biggest class and still get a high accuracy. But it never finds the rare class.
+      max_marks: 2
+      concepts:
+        - always predicts the biggest class | always predicts the common class | predicts only the big class | always says the same class | predicts the majority class | always predicts one class
+        - misses the rare class | never finds the rare class | ignores the small class | rare class is missed | does not find the rare class | small class is ignored
+      answers:
+        - {label: correct, text: "The model always predicts the biggest class and never finds the rare class."}
+        - {label: partially_correct_incomplete, text: "The model always predicts the common class."}
+        - {label: contradictory, text: "Accuracy is best when one class is rare, because the model finds every rare case."}
+    - question: What is precision?
+      reference_answer: Precision tells us how many of the cases that the model called positive are really positive. High precision means few false alarms.
+      max_marks: 2
+      concepts:
+        - predicted positives that are really positive | how many positive predictions are correct | positive predictions are correct | positive predictions are right | predicted positive is really positive | called positive are really positive
+        - few false positives | few false alarms | false positives | false alarms
+      answers:
+        - {label: correct, text: "It shows how many positive predictions are correct. High precision means few false alarms."}
+        - {label: partially_correct_incomplete, text: "High precision means few false positives."}
+        - {label: irrelevant, text: "It is the speed of the model."}
+    - question: What is recall?
+      reference_answer: Recall tells us how many of the real positive cases the model found. High recall means that the model misses few of them.
+      max_marks: 2
+      concepts:
+        - how many real positives were found | how many of the real positive cases the model found | finds the real positive cases | found the positive cases | real positive cases found | positive cases that the model found | finds all positives
+        - misses few cases | few missed cases | few false negatives | does not miss cases | false negatives | misses only a few
+      answers:
+        - {label: correct, text: "It tells how many of the real positive cases the model found. High recall means few missed cases."}
+        - {label: partially_correct_incomplete, text: "High recall means few false negatives."}
+        - {label: contradictory, text: "High recall means that the model misses almost all positive cases."}
+    - question: What is the F1 score?
+      reference_answer: The F1 score combines precision and recall in one number. It is high only when both of them are high.
+      max_marks: 2
+      concepts:
+        - combines precision and recall | precision and recall together | mean of precision and recall | average of precision and recall | uses precision and recall
+        - high when both are high | both must be high | both are high | both are good | low when one is low
+      answers:
+        - {label: correct, text: "It combines precision and recall, and it is high only when both are high."}
+        - {label: partially_correct_incomplete, text: "It combines precision and recall."}
+        - {label: contradictory, text: "It does not use precision or recall."}
+    - question: What does a confusion matrix show?
+      reference_answer: A confusion matrix is a table that compares the predicted classes with the real classes. It shows which classes the model mixes up.
+      max_marks: 2
+      concepts:
+        - compares predicted and real classes | compares the predicted classes with the real classes | predicted and real classes | predicted and true labels | predictions with the real classes | predictions and real labels | real and predicted
+        - which classes are mixed up | which classes the model mixes up | classes that the model confuses | which classes are confused | where the model makes mistakes | kinds of mistakes | mixes up classes
+      answers:
+        - {label: correct, text: "It is a table with the predicted and real classes, and it shows where the model makes mistakes."}
+        - {label: partially_correct_incomplete, text: "It shows where the model makes mistakes."}
+        - {label: irrelevant, text: "It is a matrix that confuses the students."}
+    - question: What is cross-validation?
+      reference_answer: The data is divided into several parts. The model is trained several times, and each time another part is used for testing.
+      max_marks: 2
+      concepts:
+        - data is divided into parts | divides the data into parts | splits the data into parts | split into folds | divide the data into groups | data is split
+        - each time another part is for testing | each part is used for testing | every part is tested once | different part for testing | test on another part | each part is the test
+      answers:
+        - {label: correct, text: "We split the data into parts, and each part is used for testing once."}
+        - {label: partially_correct_incomplete, text: "The data is divided into parts."}
+        - {label: contradictory, text: "The data is never split, and we test on the training data."}
+    - question: What is data leakage?
+      reference_answer: Data leakage means that information from the test data is used in training. The results then look better than they really are.
+      max_marks: 2
+      concepts:
+        - test data is used in training | test data in the training | model sees the test data | information from the test set | test answers are in the training data | trains on the test data
+        - results look better | results are too good | score is too high | false good results | results are not real | accuracy is too high
+      answers:
+        - {label: correct, text: "The model sees the test data in training, so the results are too good."}
+        - {label: partially_correct_incomplete, text: "The test data is used in training."}
+        - {label: contradictory, text: "The model never sees the test data, so the results are honest."}
+    - question: Why do we compare a model with a simple baseline?
+      reference_answer: The baseline shows the result of a very simple method. If the new model is not better than the baseline, it is not worth using.
+      max_marks: 2
+      concepts:
+        - baseline is a simple method | very simple method | simple method | simple model | easy method | simple baseline
+        - shows if the model is better | if the new model is not better | model is really better | must be better than the baseline | model should be better | better than the baseline | worth using
+      answers:
+        - {label: correct, text: "The baseline is a simple method, and it shows if our model is really better."}
+        - {label: partially_correct_incomplete, text: "A baseline is a very simple model."}
+        - {label: contradictory, text: "The baseline is always the best model, so we do not need to compare."}
+    - question: What is the difference between a false positive and a false negative?
+      reference_answer: A false positive means that the model says yes but the truth is no. A false negative means that the model says no but the truth is yes.
+      max_marks: 2
+      concepts:
+        - false positive says yes but the truth is no | false positive means that the model says yes | false positive says yes | false positive is a false alarm | false positive finds something that is not there | false positive predicts yes
+        - false negative says no but the truth is yes | false negative means that the model says no | false negative says no | false negative misses a case | false negative is a missed case | false negative predicts no
+      answers:
+        - {label: correct, text: "A false positive is a false alarm. A false negative misses a real case."}
+        - {label: partially_correct_incomplete, text: "A false positive is a false alarm."}
+        - {label: contradictory, text: "A false positive is a correct answer, and a false negative is also correct."}

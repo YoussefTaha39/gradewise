@@ -1,4 +1,4 @@
-"""Commands to prepare the website: setup, init-db, add-demo and add-essay-demo."""
+"""Commands to prepare the website: setup, init-db, add-demo, add-essay-demo and add-ai-exams."""
 
 import secrets
 from pathlib import Path
@@ -7,6 +7,7 @@ import click
 import psycopg
 import yaml
 from flask import Flask
+from flask.cli import with_appcontext
 from psycopg import sql
 from sqlalchemy.engine import URL
 
@@ -21,7 +22,7 @@ DEMO_EXAMS = (
 
 
 def add_commands(app: Flask) -> None:
-    for command in (setup, init_db, add_demo, add_essay_demo):
+    for command in (setup, init_db, add_demo, add_essay_demo, add_ai_exams):
         app.cli.add_command(command)
 
 
@@ -102,7 +103,7 @@ def add_demo(password):
 
 
 def fill_demo(password: str) -> None:
-    from app.models import Exam, Question, RubricCriterion, User
+    from app.models import Exam, User
 
     if db.session.scalar(db.select(User).filter_by(email="teacher@gradewise.test")):
         raise click.ClickException("The demo accounts already exist.")
@@ -119,19 +120,26 @@ def fill_demo(password: str) -> None:
         exam.instructions = "Answer every question in one or two full sentences."
         chosen = [sample for sample in samples if sample.get("set", 1) == number]
         for position, sample in enumerate(chosen, start=1):
-            question = Question(
-                position=position,
-                prompt=sample["question"],
-                reference_answer=sample["reference_answer"],
-                max_marks=sample["max_marks"],
-            )
-            question.criteria = [
-                RubricCriterion(position=i, wordings=wordings)
-                for i, wordings in enumerate(sample["concepts"], start=1)
-            ]
-            exam.questions.append(question)
+            exam.questions.append(build_question(position, sample))
         db.session.add(exam)
     db.session.commit()
+
+
+def build_question(position: int, sample: dict):
+    """Turn a question from a YAML file into a database row with its rubric."""
+    from app.models import Question, RubricCriterion
+
+    question = Question(
+        position=position,
+        prompt=sample["question"],
+        reference_answer=sample["reference_answer"],
+        max_marks=sample["max_marks"],
+    )
+    question.criteria = [
+        RubricCriterion(position=i, wordings=wordings)
+        for i, wordings in enumerate(sample["concepts"], start=1)
+    ]
+    return question
 
 
 @click.command("add-essay-demo")
@@ -185,3 +193,110 @@ def fill_essay_demo(essays) -> None:
         paper.submitted_by, paper.submitted_at = writer, now()
         db.session.add(paper)
     db.session.commit()
+
+
+# The order is the same as the answers of every question in configs/ai_exams.yaml.
+AI_STUDENTS = (
+    ("Strong Student", "strong@gradewise.test"),
+    ("Halfway Student", "halfway@gradewise.test"),
+    ("Wrong Student", "wrong@gradewise.test"),
+)
+
+
+@click.command("add-ai-exams")
+@click.option("--clean", is_flag=True, help="Delete all old exams, papers and photos first.")
+@with_appcontext
+def add_ai_exams(clean):
+    """Add five exams about machine learning and AI, with three students who answered."""
+    from app.grading import desk
+    from app.models import Exam
+
+    demo_account("teacher")  # stop before anything is deleted
+    demo_account("student")
+    if clean:
+        exams = db.session.scalars(db.select(Exam).order_by(Exam.id)).all()
+        for exam in exams:
+            click.echo(f"  {exam.title} ({exam.mode}, {len(exam.submissions)} papers)")
+        question = f"Delete these {len(exams)} exams with all their answers and marks?"
+        if exams and not click.confirm(question):
+            raise click.Abort
+        delete_exams(exams)
+    papers = fill_ai_exams()
+    click.echo("Added 5 exams. Now the model grades the papers, this can take a minute.")
+    try:
+        for number in papers:
+            desk().handle(number)
+    except FileNotFoundError as error:
+        click.echo(f"{error}\nThe exams are ready, but the papers have no suggestions yet.")
+    click.echo("Ready. The three students have the same password as student@gradewise.test.")
+
+
+def demo_account(role: str):
+    from app.models import User
+
+    user = db.session.scalar(db.select(User).filter_by(email=f"{role}@gradewise.test"))
+    if user is None:
+        raise click.ClickException("Run add-demo first.")
+    return user
+
+
+def delete_exams(exams) -> None:
+    """Delete exams with their papers and photos, and the writers of the demo essays."""
+    from app.models import NO_LOGIN, User
+    from app.reading import delete_files
+
+    photos = [
+        image.file_path
+        for exam in exams
+        for paper in exam.submissions
+        for answer in paper.answers
+        for image in answer.images
+    ]
+    for exam in exams:
+        db.session.delete(exam)
+    db.session.flush()
+    db.session.execute(db.delete(User).where(User.password_hash == NO_LOGIN))
+    db.session.commit()
+    delete_files(photos)
+
+
+def fill_ai_exams() -> list[int]:
+    """Store the exams and the papers of the online exams. Return the IDs of the papers."""
+    from app.models import Answer, Exam, Submission, User, now
+
+    path = ROOT / "configs/ai_exams.yaml"
+    samples = yaml.safe_load(path.read_text(encoding="utf-8"))
+    titles = [sample["title"] for sample in samples]
+    if db.session.scalar(db.select(Exam).where(Exam.title.in_(titles))):
+        raise click.ClickException("These exams already exist. Use --clean to start again.")
+
+    teacher, demo = demo_account("teacher"), demo_account("student")
+    students = []
+    for name, email in AI_STUDENTS:
+        student = db.session.scalar(db.select(User).filter_by(email=email))
+        if student is None:
+            student = User(name=name, email=email, role="student")
+            db.session.add(student)
+        student.password_hash = demo.password_hash
+        students.append(student)
+
+    papers = []
+    for sample in samples:
+        exam = Exam(teacher=teacher, title=sample["title"], mode=sample["mode"], status="open")
+        exam.instructions = "Answer every question in one or two full sentences."
+        exam.opens_at = now()
+        exam.questions = [build_question(i, q) for i, q in enumerate(sample["questions"], start=1)]
+        db.session.add(exam)
+        if exam.mode == "paper":
+            continue  # the teacher adds these papers with photos
+        for number, student in enumerate(students):
+            paper = Submission(exam=exam, student=student, status="submitted")
+            paper.submitted_by, paper.submitted_at = student, now()
+            paper.answers = [
+                Answer(question=question, text=source["answers"][number]["text"])
+                for question, source in zip(exam.questions, sample["questions"], strict=True)
+            ]
+            db.session.add(paper)
+            papers.append(paper)
+    db.session.commit()
+    return [paper.id for paper in papers]

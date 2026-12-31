@@ -43,4 +43,6 @@ Every result added here must state:
 | 15 | Essays, XGBoost with meaning | Final test, new topics | Average Kappa | 0.45 | 0.30 (number of words) |
 | 15 | Essays, regression after 50 marked essays | Final test | Average Kappa | 0.63 | 0.76 (two people) |
 
+`16_ai_exams.csv` holds the marks for 150 answers of our [test exams about AI](../docs/ai_exams.md). It is an extra check, not a final test.
+
 `06_predictions.csv` and `15_predictions.csv` contain answers from [SciEntsBank](https://github.com/myrosia/semeval-2013-task7), which is shared under a Creative Commons Attribution-ShareAlike license.
